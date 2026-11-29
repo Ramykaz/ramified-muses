@@ -26,7 +26,7 @@ const LESSON_FORM = {
   title: 'Ders Başvurusu: İngilizce özel ders',
   description: 'Applications from ramyfied.me/English (short links: ramyfied.me/basvuru and ramyfied.me/apply).',
   slug: LESSON_FORM_ID,
-  v: 2,  // raise this when the questions change, so the saved copy is updated
+  v: 3,  // raise this when the questions change, so the saved copy is updated
   theme: '#1f6f6b',
   thankYou: 'Teşekkürler! 24 saat içinde WhatsApp üzerinden size ulaşacağım.',
   sections: [
@@ -41,6 +41,7 @@ const LESSON_FORM = {
     ] },
     { title: 'Ders tercihleri / Lesson preferences', questions: [
       { id: 'format', type: 'single', title: 'Format', options: ['Online', 'Yüz yüze (Ankara)', 'Fark etmez'] },
+      { id: 'hoursPerWeek', type: 'single', title: 'Haftada kaç saat? / Hours per week', required: true, options: ['1 saat (1 ders)', '2 saat', '4 saat', '6 saat', '8 saat'], other: 'Diğer' },
       { id: 'availableDays', type: 'multiple', title: 'Uygun zamanlar / Available times', options: ['Hafta içi akşam', 'Hafta sonu sabah', 'Hafta sonu öğleden sonra', 'Hafta sonu akşam'], optional: true },
       { id: 'referral', type: 'dropdown', title: 'Beni nereden duydu? / How did they hear about you?', options: ['Arkadaş tavsiyesi', 'Instagram', 'Web sitesi', 'Diğer'] },
       { id: 'notes', type: 'long', title: 'Ek not / Anything else' },
