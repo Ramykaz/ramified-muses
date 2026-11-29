@@ -26,6 +26,7 @@ const LESSON_FORM = {
   title: 'Ders Başvurusu: İngilizce özel ders',
   description: 'Applications from ramyfied.me/English (short links: ramyfied.me/basvuru and ramyfied.me/apply).',
   slug: LESSON_FORM_ID,
+  v: 2,  // raise this when the questions change, so the saved copy is updated
   theme: '#1f6f6b',
   thankYou: 'Teşekkürler! 24 saat içinde WhatsApp üzerinden size ulaşacağım.',
   sections: [
@@ -40,7 +41,7 @@ const LESSON_FORM = {
     ] },
     { title: 'Ders tercihleri / Lesson preferences', questions: [
       { id: 'format', type: 'single', title: 'Format', options: ['Online', 'Yüz yüze (Ankara)', 'Fark etmez'] },
-      { id: 'availableDays', type: 'multiple', title: 'Uygun günler / Available days', options: ['Hafta içi sabah', 'Hafta içi öğleden sonra', 'Hafta içi akşam', 'Hafta sonu'], optional: true },
+      { id: 'availableDays', type: 'multiple', title: 'Uygun zamanlar / Available times', options: ['Hafta içi akşam', 'Hafta sonu sabah', 'Hafta sonu öğleden sonra', 'Hafta sonu akşam'], optional: true },
       { id: 'referral', type: 'dropdown', title: 'Beni nereden duydu? / How did they hear about you?', options: ['Arkadaş tavsiyesi', 'Instagram', 'Web sitesi', 'Diğer'] },
       { id: 'notes', type: 'long', title: 'Ek not / Anything else' },
     ] },
@@ -66,7 +67,7 @@ function ensureSchema() {
     .then(() => db.execute(sql`CREATE INDEX IF NOT EXISTS form_responses_form_idx ON form_responses (form_id, created_at)`))
     .then(() => db.execute(sql`CREATE TABLE IF NOT EXISTS forms_admin (k text PRIMARY KEY, v text NOT NULL)`))
     .then(() => db.execute(sql`CREATE TABLE IF NOT EXISTS forms_sessions (token text PRIMARY KEY, created_at bigint NOT NULL)`))
-    .then(() => db.execute(sql`INSERT INTO forms (id, data, status, created_at, updated_at) VALUES (${LESSON_FORM_ID}, ${JSON.stringify(LESSON_FORM)}::jsonb, 'open', ${Date.now()}, ${Date.now()}) ON CONFLICT (id) DO NOTHING`))
+    .then(() => db.execute(sql`INSERT INTO forms (id, data, status, created_at, updated_at) VALUES (${LESSON_FORM_ID}, ${JSON.stringify(LESSON_FORM)}::jsonb, 'open', ${Date.now()}, ${Date.now()}) ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = EXCLUDED.updated_at WHERE (forms.data->>'v') IS DISTINCT FROM (EXCLUDED.data->>'v')`))
     .catch(err => { schemaReady = null; throw err })
   return schemaReady
 }
