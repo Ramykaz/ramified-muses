@@ -152,6 +152,14 @@
       "destination": "/English/jeopardy/unit4-practice/index.html"
     },
     {
+      "source": "/English/jeopardy/unit7-practice",
+      "destination": "/English/jeopardy/unit7-practice/index.html"
+    },
+    {
+      "source": "/English/jeopardy/unit7-practice/",
+      "destination": "/English/jeopardy/unit7-practice/index.html"
+    },
+    {
       "source": "/English/jeopardy/unit6-practice",
       "destination": "/English/jeopardy/unit6-practice/index.html"
     },

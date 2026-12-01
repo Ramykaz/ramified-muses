@@ -576,7 +576,7 @@ window.PRACTICE = {
      "q": "Why do people migrate to London?",
      "a": "For work and opportunities.",
      "kw": [
-      "work|job|opportunit"
+      "work|job|jobs|opportunity|opportunities"
      ],
      "why": "\"Immigrants have always been attracted to London for work and opportunities.\""
     },
@@ -592,7 +592,7 @@ window.PRACTICE = {
      "q": "What are the most common ethnic minority groups in London?",
      "a": "Asians and British Asians.",
      "kw": [
-      "asian"
+      "asian|asians"
      ],
      "why": "\"The most significant ethnic minority groups in London are Asians and British Asians.\""
     }
@@ -788,7 +788,7 @@ window.PRACTICE = {
      "q": "You want your colleague to take you to the city centre. (would)",
      "a": "Would you take me to the city centre?",
      "kw": [
-      "would you take me to the city cent"
+      "would you take me to the city centre|would you take me to the city center"
      ],
      "why": "Would you + verb + me: a polite request.",
      "o": [

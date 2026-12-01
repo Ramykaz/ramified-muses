@@ -67,7 +67,7 @@
     .replace(/\bwon't\b/g, "will not").replace(/\bcan't\b/g, "can not").replace(/\bcannot\b/g, "can not").replace(/n't\b/g, " not")
     .replace(/'ve\b/g, " have").replace(/'ll\b/g, " will").replace(/'re\b/g, " are").replace(/'m\b/g, " am")
     .replace(/[.,!?;:"()]/g, " ").replace(/\s+/g, " ").trim();
-  const kwOk = (q, p) => { const t = " " + norm(p).replace(/-/g, " ") + " "; return q.kw.every(g => g.split("|").some(k => t.includes(norm(k).replace(/-/g, " ")))); };
+  const kwOk = (q, p) => { const t = " " + norm(p).replace(/-/g, " ") + " "; return q.kw.every(g => g.split("|").some(k => t.includes(" " + norm(k).replace(/-/g, " ") + " "))); };
   const isRight = (q, p) => p != null && ([q.a, ...(q.alt || [])].some(x => norm(x) === norm(p)) || (q.kw ? kwOk(q, p) : false));
 
   /* ---------- one section, one question at a time ---------- */
@@ -99,7 +99,7 @@
       const check = e => { if (e) e.preventDefault(); const v = inp.value.trim(); if (!v) { inp.focus(); return; } picks[qi] = v; show(); };
       const hint = ask ? null : el("div", { class: "hint-row" }, el("span", {}, "Use one:"), order.map(o => el("b", {}, o)));
       const bank = s.bank ? el("div", { class: "card bank" }, el("span", { class: "bank-t" }, s.bankTitle || "Word box"),
-        el("div", { class: "bank-w" }, s.bank.map(w => el(inp ? "button" : "span", { class: "bw", type: inp ? "button" : null, onclick: inp ? () => { inp.value = w; inp.focus(); } : null }, w)))) : null;
+        el("div", { class: "bank-w" }, s.bank.map(w => { const tap = inp && s.bankTap !== false; return el(tap ? "button" : "span", { class: "bw", type: tap ? "button" : null, onclick: tap ? () => { inp.value = w; inp.focus(); } : null }, w); }))) : null;
       const showBtn = ask === "type" && q.o && !done ? el("button", { class: "btn mode-btn", type: "button", onclick: () => { mem.show = !mem.show; save(mem); show(); } }, mem.show ? "Hide the choices" : "Show the choices") : null;
       app.replaceChildren(el("div", { class: "qwrap" },
         el("div", { class: "qtop" },
