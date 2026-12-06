@@ -228,6 +228,7 @@
     { name: "Unit 6 · My city", cats: [["u6p", "Places in a city", "places in a city"], ["u6w", "Where is it?", "place words (in, on, under)"]] },
     { name: "Unit 7 · Amazing animals", cats: [["u7a", "Animals", "animals"], ["u7e", "What do they eat?", "food words"], ["u7d", "Describing animals", "describing words"], ["u7h", "Where do they live?", "places where animals live"]] },
   ];
+  window.JR4 = { W, UNITS };
   const cats = [], units = [];
   for (const u of UNITS) {
     units.push({ name: u.name.split(" · ")[0], cats: u.cats.map(c => c[0]) });

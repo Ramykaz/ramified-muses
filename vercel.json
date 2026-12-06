@@ -205,6 +205,14 @@
       "destination": "/English/jeopardy/b1-quiz2/index.html"
     },
     {
+      "source": "/English/jeopardy/junior4-play",
+      "destination": "/English/jeopardy/junior4-play/index.html"
+    },
+    {
+      "source": "/English/jeopardy/junior4-play/",
+      "destination": "/English/jeopardy/junior4-play/index.html"
+    },
+    {
       "source": "/English/jeopardy/junior4",
       "destination": "/English/jeopardy/junior4/index.html"
     },
