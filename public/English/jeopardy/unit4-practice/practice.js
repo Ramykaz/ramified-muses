@@ -56,7 +56,10 @@
             el("span", { class: "num" }, String(i + 1)),
             el("span", {}, el("b", {}, s.title), el("small", {}, `${s.qs.length} questions`)),
             el("span", { class: "score" }, b != null ? `${b}/${s.qs.length}` : ""));
-        }))))));
+        }))))),
+      P.extras ? el("div", { class: "list extras" }, P.extras.map(g => el("section", { class: "part" },
+        el("h2", {}, g.title), g.lede ? el("p", { class: "lede" }, g.lede) : null,
+        g.cards.map(c => { const d = el("details", { class: "card xcard" }, el("summary", {}, c.title)); const b = el("div", { class: "revise-body" }); b.innerHTML = c.html; d.append(b); return d; })))) : null);
     scrollTo(0, 0);
   }
   const go = i => { location.hash = "#/s/" + (i + 1); };
@@ -69,6 +72,37 @@
     .replace(/[.,!?;:"()]/g, " ").replace(/\s+/g, " ").trim();
   const kwOk = (q, p) => { const t = " " + norm(p).replace(/-/g, " ") + " "; return q.kw.every(g => g.split("|").some(k => t.includes(" " + norm(k).replace(/-/g, " ") + " "))); };
   const isRight = (q, p) => p != null && ([q.a, ...(q.alt || [])].some(x => norm(x) === norm(p)) || (q.kw ? kwOk(q, p) : false));
+
+  /* ---------- listening: the browser reads the script aloud, one voice per speaker ---------- */
+  let slow = false;
+  const listenBox = L => {
+    const lines = L.split("\n").map(t => t.trim()).filter(Boolean);
+    const can = "speechSynthesis" in window;
+    const play = () => {
+      if (!can) return;
+      speechSynthesis.cancel();
+      const all = speechSynthesis.getVoices().filter(v => /^en[-_]/i.test(v.lang));
+      const vs = [...all.filter(v => /GB/i.test(v.lang)), ...all.filter(v => !/GB/i.test(v.lang))];
+      const who = {};
+      for (const t of lines) {
+        const m = t.match(/^([A-Z][A-Za-z .]{0,24}):\s(.*)$/);
+        const name = m ? m[1] : "", text = (m ? m[2] : t).replace(/\([^)]*\)/g, " ");
+        if (!(name in who)) who[name] = Object.keys(who).length;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-GB"; u.rate = slow ? .75 : .92;
+        if (vs.length) u.voice = vs[(who[name] * 3) % vs.length];
+        u.pitch = who[name] % 2 ? 1.15 : .95;
+        speechSynthesis.speak(u);
+      }
+    };
+    return el("section", { class: "card listen" },
+      can ? el("div", { class: "listen-row" },
+        el("button", { class: "btn teal big", type: "button", onclick: play }, svg('<path d="M7 5l12 7-12 7z"/>'), "Play"),
+        el("button", { class: "btn big", type: "button", onclick: () => speechSynthesis.cancel() }, svg('<rect x="6" y="6" width="12" height="12" rx="1"/>'), "Stop"),
+        el("button", { class: "btn big", type: "button", "aria-pressed": String(slow), onclick: e => { slow = !slow; e.currentTarget.setAttribute("aria-pressed", String(slow)); e.currentTarget.lastChild.textContent = slow ? "Speed: slow" : "Speed: normal"; } }, svg('<circle cx="12" cy="13" r="8"/><path d="M12 13V9"/>'), slow ? "Speed: slow" : "Speed: normal"))
+        : el("p", {}, "This browser can't read aloud. The teacher reads the script."),
+      el("details", { class: "script" }, el("summary", {}, "Show the script (after listening)"), lines.map(t => el("p", {}, t))));
+  };
 
   /* ---------- one section, one question at a time ---------- */
   function section(si) {
@@ -109,6 +143,7 @@
         el("div", { class: "bar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": total, "aria-valuenow": before(si) + qi + 1, "aria-label": "Progress in the unit" }, el("i", { style: `width:${((before(si) + qi + (done ? 1 : 0)) / total) * 100}%` })),
         el("p", { class: "task" }, s.task),
         bank,
+        s.listen ? listenBox(s.listen) : null,
         s.reading ? el("details", { class: "card story", open: readOpen, ontoggle: e => { readOpen = e.target.open; } }, el("summary", {}, "The text"), s.reading.split(/\n\n+/).map(t => el("p", {}, t))) : null,
         passage,
         q.text ? el("div", { class: "reading" }, q.text) : null,

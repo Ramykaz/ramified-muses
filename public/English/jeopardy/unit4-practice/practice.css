@@ -89,3 +89,19 @@
 .bank-w { display: flex; flex-wrap: wrap; gap: 8px; }
 .bw { font: inherit; font-size: 16px; font-weight: 600; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--line, #d9d3c4); background: #fff; color: inherit; max-width: 100%; overflow-wrap: anywhere; }
 button.bw { cursor: pointer; } button.bw:hover { border-color: var(--teal); color: var(--teal); }
+
+/* listening and extra cards */
+.listen { padding: 14px 16px; }
+.listen-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.listen-row .btn svg { width: 18px; height: 18px; }
+.listen .script { margin-top: 10px; }
+.listen .script summary { font-weight: 800; color: var(--teal); cursor: pointer; }
+.listen .script p { margin: 6px 0 0; line-height: 1.55; }
+.extras .lede { margin: 0 0 12px; }
+.xcard { padding: 14px 16px; margin-bottom: 10px; }
+.xcard summary { font-weight: 800; font-size: 18px; cursor: pointer; color: var(--teal); }
+.xcard .revise-body { margin-top: 8px; }
+.revise-body h4 { margin: 14px 0 4px; font-size: 16px; }
+.revise-body table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.revise-body td, .revise-body th { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.revise-body .model { background: var(--cream); border-radius: 12px; padding: 10px 14px; }

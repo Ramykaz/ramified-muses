@@ -35,6 +35,11 @@
       "source": "/recap",
       "destination": "/English/files/timeless-b1-grammar-recap-units-1-8.pdf",
       "permanent": false
+    },
+    {
+      "source": "/final",
+      "destination": "/English/jeopardy/b1-final/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -163,6 +168,14 @@
     {
       "source": "/English/jeopardy/recap/",
       "destination": "/English/jeopardy/recap/index.html"
+    },
+    {
+      "source": "/English/jeopardy/b1-final",
+      "destination": "/English/jeopardy/b1-final/index.html"
+    },
+    {
+      "source": "/English/jeopardy/b1-final/",
+      "destination": "/English/jeopardy/b1-final/index.html"
     },
     {
       "source": "/English/jeopardy/unit8-practice",
