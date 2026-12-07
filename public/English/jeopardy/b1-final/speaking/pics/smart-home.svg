@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="A smart home controlled by a phone">
+<rect width="800" height="500" fill="#E8F1F6"/>
+<path d="M60 220l200-150 200 150v240H60z" fill="#F4F1EB" stroke="#1a6b72" stroke-width="8" stroke-linejoin="round"/>
+<path d="M60 460h400" stroke="#1a6b72" stroke-width="8"/><path d="M60 300h400" stroke="#C9C2B0" stroke-width="4"/>
+<path d="M150 150v40" stroke="#555" stroke-width="3"/><path d="M128 190h44l-8 26h-28z" fill="#FFE08A"/><path d="M110 230l-20 30M190 230l20 30M150 228v36" stroke="#FFE08A" stroke-width="5" stroke-linecap="round"/>
+<rect x="320" y="200" width="60" height="70" rx="10" fill="#fff" stroke="#1a6b72" stroke-width="4"/><text x="350" y="245" font-family="sans-serif" font-weight="700" font-size="22" text-anchor="middle" fill="#1a6b72">22°</text>
+<circle cx="410" cy="170" r="14" fill="#2B2B3A"/><circle cx="410" cy="170" r="6" fill="#57C7FF"/>
+<rect x="110" y="360" width="110" height="60" rx="8" fill="#7C5CBF"/><rect x="110" y="340" width="110" height="26" rx="8" fill="#9C82D6"/>
+<rect x="290" y="330" width="90" height="130" fill="#C8955B"/><circle cx="366" cy="396" r="6" fill="#2B2B3A"/><rect x="342" y="370" width="20" height="16" rx="3" fill="#57C7FF"/>
+<g transform="translate(560 90)"><rect width="180" height="340" rx="26" fill="#2B2B3A"/><rect x="12" y="24" width="156" height="292" rx="12" fill="#fff"/>
+<text x="90" y="56" font-family="sans-serif" font-weight="700" font-size="18" text-anchor="middle" fill="#1A1A2E">My Home</text>
+<g font-family="sans-serif" font-size="15" fill="#1A1A2E"><text x="26" y="104">Lights</text><text x="26" y="154">Heating</text><text x="26" y="204">Door</text><text x="26" y="254">Camera</text></g>
+<g><rect x="108" y="88" width="44" height="22" rx="11" fill="#2E9E6B"/><circle cx="141" cy="99" r="9" fill="#fff"/><rect x="108" y="138" width="44" height="22" rx="11" fill="#2E9E6B"/><circle cx="141" cy="149" r="9" fill="#fff"/><rect x="108" y="188" width="44" height="22" rx="11" fill="#C9C2B0"/><circle cx="119" cy="199" r="9" fill="#fff"/><rect x="108" y="238" width="44" height="22" rx="11" fill="#2E9E6B"/><circle cx="141" cy="249" r="9" fill="#fff"/></g></g>
+<g fill="none" stroke="#1a6b72" stroke-width="6" stroke-linecap="round"><path d="M480 140c20-20 50-20 70 0M492 160c12-10 34-10 46 0"/></g><circle cx="515" cy="178" r="6" fill="#1a6b72"/>
+</svg>

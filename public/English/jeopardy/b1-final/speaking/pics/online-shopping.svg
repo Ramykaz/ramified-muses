@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Shopping online with a laptop next to a real shop">
+<rect width="800" height="500" fill="#FFF6DE"/>
+<g><rect x="40" y="70" width="320" height="300" fill="#F4F1EB" stroke="#1a6b72" stroke-width="6"/><path d="M30 70h340l-20-50H50z" fill="#E2725B"/><g fill="#fff" opacity=".6"><path d="M70 20l-10 50M120 20v50M180 20v50M240 20v50M300 20l10 50"/></g>
+<text x="200" y="110" font-family="sans-serif" font-weight="700" font-size="28" text-anchor="middle" fill="#1a6b72">SHOP</text>
+<rect x="70" y="140" width="140" height="130" fill="#CFE8EF"/><rect x="230" y="140" width="100" height="230" fill="#C8955B"/><circle cx="314" cy="260" r="6" fill="#2B2B3A"/>
+<g fill="#E39B2B"><rect x="84" y="200" width="30" height="70"/><rect x="124" y="180" width="30" height="90" fill="#7C5CBF"/><rect x="164" y="220" width="30" height="50" fill="#5E8C4F"/></g></g>
+<rect y="370" width="800" height="130" fill="#C9C2B0"/>
+<g transform="translate(560 160)"><rect x="-150" y="-100" width="300" height="190" rx="12" fill="#3A3A4F"/><rect x="-136" y="-86" width="272" height="162" fill="#fff"/><path d="M-180 90h360l-20 26h-320z" fill="#B9C2CC"/>
+<g fill="#F4F1EB" stroke="#C9C2B0"><rect x="-120" y="-60" width="70" height="70"/><rect x="-35" y="-60" width="70" height="70"/><rect x="50" y="-60" width="70" height="70"/></g>
+<g fill="#E2725B"><circle cx="-85" cy="-25" r="18"/></g><rect x="-50" y="-40" width="40" height="40" fill="#7C5CBF"/><path d="M70-10l15-35 15 35z" fill="#5E8C4F"/>
+<g><path d="M60 40h10l10 24h40l10-18H80" fill="none" stroke="#1a6b72" stroke-width="5" stroke-linejoin="round"/><circle cx="88" cy="72" r="5" fill="#1a6b72"/><circle cx="114" cy="72" r="5" fill="#1a6b72"/></g>
+<rect x="-120" y="34" width="110" height="30" rx="8" fill="#1a6b72"/><text x="-65" y="55" font-family="sans-serif" font-weight="700" font-size="15" text-anchor="middle" fill="#fff">Buy now</text></g>
+<g><rect x="470" y="380" width="90" height="70" fill="#C8955B"/><path d="M470 400h90" stroke="#A9773F" stroke-width="4"/><rect x="580" y="400" width="70" height="50" fill="#D9A86C"/><rect x="664" y="410" width="60" height="40" fill="#C8955B"/></g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Robot arms building cars in a factory">
+<rect width="800" height="500" fill="#E3E7EC"/><g fill="#CBD2DA"><rect x="0" y="0" width="800" height="40"/><rect x="60" y="40" width="20" height="300"/><rect x="720" y="40" width="20" height="300"/></g>
+<rect y="380" width="800" height="120" fill="#5A6170"/><rect y="350" width="800" height="34" fill="#3A3F4B"/><g fill="#7A8190"><circle cx="40" cy="367" r="10"/><circle cx="140" cy="367" r="10"/><circle cx="240" cy="367" r="10"/><circle cx="340" cy="367" r="10"/><circle cx="440" cy="367" r="10"/><circle cx="540" cy="367" r="10"/><circle cx="640" cy="367" r="10"/><circle cx="740" cy="367" r="10"/></g>
+<path d="M60 350c0-26 20-38 46-40l40-36c10-8 22-12 36-12h110c18 0 30 6 42 16l40 34c34 4 60 14 60 38z" fill="#E2725B"/><path d="M190 270h60v34h-96zM262 270h56c10 0 18 4 24 10l26 24h-106z" fill="#B9C7D3"/>
+<path d="M460 350c0-26 20-38 46-40l40-36c10-8 22-12 36-12h110c18 0 30 6 42 16l40 34c34 4 60 14 60 38z" fill="#F4F1EB" stroke="#B9C2CC" stroke-width="3"/>
+<g fill="#E39B2B" stroke="#B87B14" stroke-width="3"><rect x="390" y="320" width="60" height="30" rx="6"/><path d="M420 320l-40-120" stroke-width="26" stroke-linecap="round"/><circle cx="380" cy="200" r="18"/><path d="M380 200l70-50" stroke-width="20" stroke-linecap="round"/></g>
+<path d="M452 148l26-8" stroke="#3A3F4B" stroke-width="10" stroke-linecap="round"/>
+<g stroke="#FFD23F" stroke-width="4" stroke-linecap="round"><path d="M490 140l20-16M492 146l26 0M490 152l18 16M484 134l4-20"/></g>
+<g fill="#E39B2B" stroke="#B87B14" stroke-width="3"><rect x="150" y="320" width="60" height="30" rx="6" transform="translate(-140 0)"/><path d="M40 320l30-130" stroke-width="26" stroke-linecap="round"/><circle cx="70" cy="190" r="18"/><path d="M70 190l90 40" stroke-width="20" stroke-linecap="round"/></g>
+<g stroke="#FFD23F" stroke-width="4" stroke-linecap="round"><path d="M176 244l14 14M180 236l22 2M172 252l4 18"/></g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="A self-driving taxi with nobody in the driver seat">
+<rect width="800" height="500" fill="#DDEBF3"/>
+<g fill="#B9C7D3"><rect x="20" y="120" width="110" height="230"/><rect x="150" y="80" width="90" height="270"/><rect x="600" y="100" width="80" height="250"/><rect x="700" y="150" width="100" height="200"/></g>
+<rect y="350" width="800" height="150" fill="#4A4F5C"/><path d="M0 425h800" stroke="#F4F1EB" stroke-width="8" stroke-dasharray="50 40"/>
+<path d="M150 330c0-40 30-60 70-64l60-62c14-14 30-20 50-20h190c24 0 42 10 56 26l56 58c50 4 88 22 88 62v40H150z" fill="#F2C230"/>
+<path d="M300 210h110v66H244zM430 210h100c14 0 26 6 34 16l44 50H430z" fill="#9FD3FF"/>
+<rect x="420" y="206" width="10" height="72" fill="#F2C230"/>
+<circle cx="520" cy="250" r="14" fill="none" stroke="#2B2B3A" stroke-width="5"/>
+<path d="M500 278v-20h40v20" fill="#5A5A6E"/>
+<circle cx="350" cy="246" r="18" fill="#8D5524"/><path d="M326 278c0-18 10-26 24-26s24 8 24 26z" fill="#7C5CBF"/>
+<rect x="390" y="170" width="70" height="22" rx="6" fill="#2B2B3A"/><rect x="408" y="150" width="34" height="22" rx="6" fill="#3A3A4F"/>
+<text x="425" y="187" font-family="sans-serif" font-weight="700" font-size="16" text-anchor="middle" fill="#F2C230">TAXI</text>
+<g fill="none" stroke="#1a6b72" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M470 140c20-14 44-14 64 0M480 118c26-20 58-20 84 0"/></g>
+<circle cx="260" cy="372" r="40" fill="#2B2B3A"/><circle cx="260" cy="372" r="16" fill="#B9C7D3"/><circle cx="560" cy="372" r="40" fill="#2B2B3A"/><circle cx="560" cy="372" r="16" fill="#B9C7D3"/>
+<rect x="660" y="300" width="22" height="16" rx="4" fill="#FFF6B0"/>
+</svg>

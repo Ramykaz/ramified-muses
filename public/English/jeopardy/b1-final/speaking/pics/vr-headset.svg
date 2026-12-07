@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="A girl using a virtual reality headset">
+<rect width="800" height="500" fill="#20224A"/>
+<g fill="#7C5CBF" opacity=".55"><circle cx="140" cy="110" r="40"/><circle cx="680" cy="120" r="26"/></g>
+<g fill="none" stroke="#57C7FF" stroke-width="3" opacity=".6"><rect x="560" y="260" width="90" height="90" rx="10" transform="rotate(20 605 305)"/><path d="M110 300l40-70 40 70z"/><circle cx="640" cy="120" r="60"/></g>
+<g fill="#FFE08A"><circle cx="230" cy="80" r="4"/><circle cx="560" cy="60" r="3"/><circle cx="700" cy="230" r="4"/><circle cx="90" cy="220" r="3"/></g>
+<path d="M300 500c0-100 44-150 100-150s100 50 100 150z" fill="#E2725B"/>
+<rect x="378" y="300" width="44" height="60" fill="#C68642"/>
+<circle cx="400" cy="250" r="72" fill="#C68642"/><path d="M328 240c0-60 40-84 76-84 42 0 70 30 70 80-20-30-70-40-146 4z" fill="#2B1B10"/>
+<rect x="332" y="222" width="136" height="54" rx="20" fill="#F4F1EB"/><rect x="342" y="232" width="116" height="34" rx="14" fill="#3A3A4F"/><path d="M350 240h40" stroke="#57C7FF" stroke-width="4" stroke-linecap="round"/>
+<path d="M310 410c-40-30-70-80-80-130M490 410c40-30 70-80 80-130" stroke="#E2725B" stroke-width="34" stroke-linecap="round" fill="none"/>
+<circle cx="228" cy="270" r="20" fill="#C68642"/><circle cx="572" cy="270" r="20" fill="#C68642"/>
+</svg>

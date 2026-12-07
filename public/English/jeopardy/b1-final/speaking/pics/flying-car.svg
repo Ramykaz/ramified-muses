@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="A flying car above a city of the future">
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C98A"/><stop offset="1" stop-color="#E7E1D6"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#s)"/><circle cx="620" cy="140" r="60" fill="#FFE7B0"/>
+<g fill="#8C97A6" opacity=".7"><rect x="20" y="230" width="60" height="270"/><rect x="90" y="150" width="50" height="350"/><rect x="150" y="260" width="70" height="240"/><rect x="560" y="200" width="60" height="300"/><rect x="630" y="120" width="44" height="380"/><rect x="684" y="250" width="70" height="250"/><rect x="760" y="180" width="40" height="320"/></g>
+<g fill="#6E7A8A"><rect x="250" y="300" width="80" height="200"/><rect x="340" y="240" width="54" height="260"/><rect x="404" y="320" width="90" height="180"/><path d="M357 240l10-60 10 60z"/></g>
+<rect y="440" width="800" height="60" fill="#E7E1D6" opacity=".8"/>
+<g transform="translate(380 190) rotate(-6)">
+<path d="M-140 20c20-40 70-58 140-58s130 20 150 58c-10 22-60 34-150 34S-130 42-140 20z" fill="#D8E1EA"/>
+<path d="M-60-30c20-26 60-34 100-30 30 4 50 14 62 30z" fill="#57C7FF" opacity=".85"/>
+<ellipse cx="0" cy="54" rx="120" ry="10" fill="#57C7FF" opacity=".7"/><ellipse cx="0" cy="64" rx="80" ry="8" fill="#9FE6FF" opacity=".5"/>
+<path d="M-150 10h-90M-150 30h-60" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></g>
+</svg>

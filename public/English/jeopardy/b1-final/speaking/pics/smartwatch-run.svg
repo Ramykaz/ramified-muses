@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="A runner checking a smartwatch">
+<rect width="800" height="500" fill="#D9EFE4"/><path d="M0 380c120-30 260-40 400-20s280 20 400-10v150H0z" fill="#A7D49B"/><path d="M0 440c200-20 600-20 800 0v60H0z" fill="#C8955B" opacity=".6"/>
+<g fill="#5E8C4F"><circle cx="90" cy="260" r="50"/><rect x="84" y="290" width="12" height="90" fill="#8B5A2B"/><circle cx="700" cy="250" r="44"/><rect x="694" y="280" width="12" height="90" fill="#8B5A2B"/></g>
+<g stroke-linecap="round" fill="none"><circle cx="280" cy="150" r="34" fill="#C68642"/><path d="M276 190l-20 110" stroke="#E2725B" stroke-width="40"/>
+<path d="M256 300l50 50 -10 60M252 300l-50 40 -40-10" stroke="#2B4A7A" stroke-width="24"/>
+<path d="M270 214l60 30 40-36M266 210l-50 40 -30 0" stroke="#C68642" stroke-width="16"/></g>
+<rect x="356" y="196" width="22" height="22" rx="5" fill="#2B2B3A"/>
+<path d="M378 210l120-30" stroke="#2B2B3A" stroke-width="2" stroke-dasharray="6 6"/>
+<g transform="translate(590 170)"><circle r="120" fill="#fff" stroke="#1a6b72" stroke-width="6"/><rect x="-70" y="-80" width="140" height="160" rx="30" fill="#2B2B3A"/><rect x="-58" y="-68" width="116" height="136" rx="22" fill="#111"/>
+<path d="M-30-30c-10-14 10-24 16-10 6-14 26-4 16 10l-16 16z" fill="#E2725B"/><text x="14" y="-20" font-family="sans-serif" font-weight="700" font-size="20" fill="#fff">128</text>
+<text x="0" y="16" font-family="sans-serif" font-size="14" fill="#9FE6FF" text-anchor="middle">steps</text><text x="0" y="44" font-family="sans-serif" font-weight="700" font-size="24" fill="#fff" text-anchor="middle">8,540</text></g>
+</svg>

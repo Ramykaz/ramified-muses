@@ -170,6 +170,14 @@
       "destination": "/English/jeopardy/recap/index.html"
     },
     {
+      "source": "/English/jeopardy/b1-final/speaking",
+      "destination": "/English/jeopardy/b1-final/speaking/index.html"
+    },
+    {
+      "source": "/English/jeopardy/b1-final/speaking/",
+      "destination": "/English/jeopardy/b1-final/speaking/index.html"
+    },
+    {
       "source": "/English/jeopardy/b1-final",
       "destination": "/English/jeopardy/b1-final/index.html"
     },

@@ -59,6 +59,7 @@
         }))))),
       P.extras ? el("div", { class: "list extras" }, P.extras.map(g => el("section", { class: "part" },
         el("h2", {}, g.title), g.lede ? el("p", { class: "lede" }, g.lede) : null,
+        g.link ? el("a", { class: "sec", href: g.link.href, style: "text-decoration:none;color:inherit;margin-bottom:12px" }, el("span", { class: "num" }, g.link.num || "\u2192"), el("span", {}, el("b", {}, g.link.text), el("small", {}, g.link.sub || "")), el("span", { class: "score" }, "Open \u2192")) : null,
         g.cards.map(c => { const d = el("details", { class: "card xcard" }, el("summary", {}, c.title)); const b = el("div", { class: "revise-body" }); b.innerHTML = c.html; d.append(b); return d; })))) : null);
     scrollTo(0, 0);
   }

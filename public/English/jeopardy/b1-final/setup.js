@@ -17,6 +17,7 @@
     extras: [
       {
         title: "Speaking cards",
+        link: { href: "/English/jeopardy/b1-final/speaking/", num: "16", text: "Picture speaking", sub: "16 pictures (13 about technology) with easy tips, words, a timer and example answers" },
         lede: "Like the exam: look at the topic and talk about the advantages and disadvantages, alone or in pairs. Two minutes each, then share with the class.",
         cards: [
           { title: "Useful phrases for speaking", html: `<table><tr><th>Opinion</th><td>In my opinion… · I think… · Personally, I'd say… · I believe…</td></tr><tr><th>Advantages</th><td>One advantage is that… · Another good thing is… · The best thing about it is…</td></tr><tr><th>Disadvantages</th><td>One disadvantage is that… · The problem is… · On the other hand…</td></tr><tr><th>Adding</th><td>Also… · What's more… · Not only… but also…</td></tr><tr><th>Agreeing</th><td>I agree. · You're right. · Exactly!</td></tr><tr><th>Disagreeing</th><td>I see what you mean, but… · I'm not sure about that. · I don't agree, because…</td></tr><tr><th>Examples</th><td>For example… · For instance… · such as…</td></tr><tr><th>Ending</th><td>All in all… · To sum up… · So, I think the advantages are bigger than the disadvantages.</td></tr></table>` },
