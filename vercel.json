@@ -178,6 +178,14 @@
       "destination": "/English/jeopardy/b1-final/speaking/index.html"
     },
     {
+      "source": "/English/jeopardy/b1-final/words",
+      "destination": "/English/jeopardy/b1-final/words/index.html"
+    },
+    {
+      "source": "/English/jeopardy/b1-final/words/",
+      "destination": "/English/jeopardy/b1-final/words/index.html"
+    },
+    {
       "source": "/English/jeopardy/b1-final",
       "destination": "/English/jeopardy/b1-final/index.html"
     },

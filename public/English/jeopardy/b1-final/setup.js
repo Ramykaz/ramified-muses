@@ -16,6 +16,12 @@
     sections: S,
     extras: [
       {
+        title: "Exam words",
+        lede: "Every word from the final exam that students may find hard, from the instructions to the listening: a simple meaning, the Turkish, and the exam sentence. Hide the meanings to test yourself, or print it.",
+        link: { href: "/English/jeopardy/b1-final/words/", num: "W", text: "Exam word list", sub: "All the words from the exam, with meanings and Turkish" },
+        cards: [],
+      },
+      {
         title: "Speaking cards",
         link: { href: "/English/jeopardy/b1-final/speaking/", num: "16", text: "Picture speaking", sub: "16 pictures (13 about technology) with easy tips, words, a timer and example answers" },
         lede: "Like the exam: look at the topic and talk about the advantages and disadvantages, alone or in pairs. Two minutes each, then share with the class.",

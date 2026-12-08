@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Every word from the B1 final exam that students may not know, with a simple meaning, Turkish, and the sentence from the exam.">
+<title>Exam Word List</title>
+<link rel="icon" type="image/svg+xml" href="/English/jeopardy/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=DM+Serif+Display&display=swap">
+<link rel="stylesheet" href="/English/jeopardy/unit1/unit1.css">
+<link rel="stylesheet" href="/English/jeopardy/b1-final/speaking/speaking.css">
+<style>
+.bar { position: sticky; top: 0; z-index: 5; background: var(--bg, #F4F1EB); padding: 10px 0; max-width: 860px; margin: 0 auto; }
+.search { width: 100%; box-sizing: border-box; font: 600 17px var(--sans); padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); color: inherit; }
+.bar .filters { margin: 10px 0 0; justify-content: flex-start; }
+.bar .filters .btn { padding: 6px 12px; font-size: 14px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+.opts .count { margin-left: auto; font-size: 14px; }
+.sec-h { font: 400 26px/1.15 var(--serif); margin: 22px auto 6px; max-width: 860px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.sec-h small { font: 700 14px var(--sans); color: var(--muted); white-space: nowrap; }
+.wl { max-width: 860px; margin: 0 auto; display: grid; gap: 8px; }
+.w { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .9fr); gap: 4px 14px; align-items: start; }
+.w .en b { font-size: 18px; }
+.w .en i { display: block; font-style: normal; font-size: 12px; font-weight: 800; color: var(--c1); text-transform: uppercase; letter-spacing: .04em; }
+.w .mean { font-size: 16px; }
+.w .ex { grid-column: 1 / -1; color: var(--muted); font-size: 14px; font-style: italic; }
+.w .tr { font-weight: 700; color: var(--teal); font-size: 16px; }
+.w .tr::before { content: "TR "; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .05em; }
+.hidemean .w .mean, .hidemean .w .tr { filter: blur(6px); cursor: pointer; user-select: none; }
+.hidemean .w.show .mean, .hidemean .w.show .tr { filter: none; }
+.notr .w .tr { display: none; }
+.empty { text-align: center; color: var(--muted); margin: 30px 0; }
+@media (max-width: 640px) { .bar { position: static; } .w { grid-template-columns: 1fr; } .sec-h { font-size: 22px; } }
+@media print {
+  .topbar, .bar, .hero .lede, .hero .eyebrow { display: none !important; }
+  body { background: #fff; }
+  .w { break-inside: avoid; box-shadow: none; padding: 5px 8px; border-radius: 6px; grid-template-columns: 1fr 1.3fr .9fr; }
+  .w .en b { font-size: 14px; } .w .mean, .w .tr { font-size: 13px; } .w .ex { font-size: 11px; }
+  .hidemean .w .mean, .hidemean .w .tr { filter: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="#1a6b72"/><path d="M14 12h14l6 6v18a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V14a2 2 0 0 1 2-2z" fill="#F4F1EB"/><path d="M17 21h14M17 26h14M17 31h9" stroke="#C9A84C" stroke-width="2.6" stroke-linecap="round"/></svg>
+      <span><b>Exam Word List</b><small>B1 Final Revision</small></span>
+    </a>
+    <div class="tools">
+      <a class="link" href="/English/jeopardy/b1-final/">← B1 Final Revision</a>
+      <button class="btn" id="printBtn" type="button">Print</button>
+    </div>
+  </header>
+  <main id="app"></main>
+</div>
+<script src="/English/jeopardy/b1-final/words/words.js"></script>
+<script>
+(() => {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const groups = [];
+  for (const line of window.EXAM_WORDS.split("\n")) {
+    const t = line.trim(); if (!t) continue;
+    if (t.startsWith("## ")) { groups.push({ title: t.slice(3), words: [] }); continue; }
+    const [w, pos, mean, tr, ex] = t.split("|").map(x => x.trim());
+    groups.at(-1).words.push({ w, pos, mean, tr, ex });
+  }
+  const total = groups.reduce((n, g) => n + g.words.length, 0);
+  let filter = "All", q = "";
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  let hide = store("b1w-hide") === "1", notr = store("b1w-notr") === "1";
+  const app = document.getElementById("app");
+  app.innerHTML = `
+    <section class="hero">
+      <div class="eyebrow">B1 Final Exam · every section</div>
+      <h1>Exam <em>words</em></h1>
+      <p class="lede">${total} words from the final exam: the instructions, grammar, vocabulary, reading, listening and writing. Each word has a simple meaning, the Turkish, and the sentence where it is in the exam. Hide the meanings to test yourself, then tap a word to check.</p>
+    </section>
+    <div class="bar">
+      <input class="search" id="q" type="search" placeholder="Search a word, a meaning or Turkish…" autocomplete="off">
+      <div class="filters" id="f">${["All", ...groups.map(g => g.title)].map(t => `<button class="btn${t === "All" ? " on" : ""}" type="button" data-f="${esc(t)}">${esc(t.replace(/ \(.*\)|: .*/, ""))}</button>`).join("")}</div>
+      <div class="opts">
+        <button class="btn" id="hideB" type="button"></button>
+        <button class="btn" id="trB" type="button"></button>
+        <span class="count" id="count"></span>
+      </div>
+    </div>
+    <div id="list"></div>`;
+  const list = document.getElementById("list");
+  const btns = () => {
+    document.getElementById("hideB").textContent = hide ? "Show the meanings" : "Hide the meanings (test yourself)";
+    document.getElementById("trB").textContent = notr ? "Show Turkish" : "Hide Turkish";
+    list.classList.toggle("hidemean", hide); list.classList.toggle("notr", notr);
+  };
+  const norm = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
+  const draw = () => {
+    const nq = norm(q.trim()); let shown = 0;
+    list.innerHTML = groups.filter(g => filter === "All" || g.title === filter).map(g => {
+      const ws = g.words.filter(x => !nq || norm([x.w, x.mean, x.tr].join(" ")).includes(nq));
+      shown += ws.length;
+      return ws.length ? `<h2 class="sec-h">${esc(g.title)}<small>${ws.length} words</small></h2><div class="wl">${ws.map(x => `
+        <div class="w"><div class="en"><i>${esc(x.pos)}</i><b>${esc(x.w)}</b></div><div class="mean">${esc(x.mean)}</div><div class="tr">${esc(x.tr)}</div>${x.ex ? `<div class="ex">${esc(x.ex)}</div>` : ""}</div>`).join("")}</div>` : "";
+    }).join("") || `<p class="empty">No words found.</p>`;
+    document.getElementById("count").textContent = `${shown} of ${total} words`;
+  };
+  document.getElementById("q").addEventListener("input", e => { q = e.target.value; draw(); });
+  document.getElementById("f").addEventListener("click", e => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    filter = b.dataset.f; document.querySelectorAll("#f .btn").forEach(x => x.classList.toggle("on", x === b)); draw();
+  });
+  document.getElementById("hideB").onclick = () => { hide = !hide; store("b1w-hide", hide ? "1" : "0"); btns(); list.querySelectorAll(".w.show").forEach(x => x.classList.remove("show")); };
+  document.getElementById("trB").onclick = () => { notr = !notr; store("b1w-notr", notr ? "1" : "0"); btns(); };
+  list.addEventListener("click", e => { const w = e.target.closest(".w"); if (w && hide) w.classList.toggle("show"); });
+  document.getElementById("printBtn").onclick = () => print();
+  btns(); draw();
+})();
+</script>
+</body>
+</html>
