@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Every word from the B1 final exam that students may not know, with a simple meaning, Turkish, and the sentence from the exam.">
+<meta name="description" content="Every word from the B1 final exam that students may not know, from A to Z, with a simple meaning and the Turkish.">
 <title>Exam Word List</title>
 <link rel="icon" type="image/svg+xml" href="/English/jeopardy/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,7 +21,7 @@
 .sec-h { font: 400 26px/1.15 var(--serif); margin: 22px auto 6px; max-width: 860px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .sec-h small { font: 700 14px var(--sans); color: var(--muted); white-space: nowrap; }
 .wl { max-width: 860px; margin: 0 auto; display: grid; gap: 8px; }
-.w { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .9fr); gap: 4px 14px; align-items: start; }
+.w { background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 14px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, .9fr); gap: 4px 14px; align-items: center; }
 .w .en b { font-size: 18px; }
 .w .en i { display: block; font-style: normal; font-size: 12px; font-weight: 800; color: var(--c1); text-transform: uppercase; letter-spacing: .04em; }
 .w .mean { font-size: 16px; }
@@ -31,8 +31,13 @@
 .hidemean .w .mean, .hidemean .w .tr { filter: blur(6px); cursor: pointer; user-select: none; }
 .hidemean .w.show .mean, .hidemean .w.show .tr { filter: none; }
 .notr .w .tr { display: none; }
+.letter { font: 400 26px/1 var(--serif); color: var(--teal); margin: 14px 0 2px; }
+.qr-box { max-width: 860px; margin: 14px auto 0; background: var(--card); border: 1.5px solid var(--line); border-radius: 20px; padding: 14px; display: flex; gap: 16px; align-items: center; box-shadow: var(--shadow); }
+.qr-box img { width: 150px; height: 150px; border-radius: 10px; flex: none; image-rendering: pixelated; }
+.qr-box div { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.qr-box b { font-size: 20px; } .qr-box span { color: var(--muted); font-weight: 700; }
 .empty { text-align: center; color: var(--muted); margin: 30px 0; }
-@media (max-width: 640px) { .bar { position: static; } .w { grid-template-columns: 1fr; } .sec-h { font-size: 22px; } }
+@media (max-width: 640px) { .qr-box { flex-direction: column; text-align: center; } .qr-box div { align-items: center; } .bar { position: static; } .w { grid-template-columns: 1fr; } .sec-h { font-size: 22px; } }
 @media print {
   .topbar, .bar, .hero .lede, .hero .eyebrow { display: none !important; }
   body { background: #fff; }
@@ -61,27 +66,23 @@
 <script>
 (() => {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const groups = [];
-  for (const line of window.EXAM_WORDS.split("\n")) {
-    const t = line.trim(); if (!t) continue;
-    if (t.startsWith("## ")) { groups.push({ title: t.slice(3), words: [] }); continue; }
-    const [w, pos, mean, tr, ex] = t.split("|").map(x => x.trim());
-    groups.at(-1).words.push({ w, pos, mean, tr, ex });
-  }
-  const total = groups.reduce((n, g) => n + g.words.length, 0);
-  let filter = "All", q = "";
+  const L = window.examWordList();
+  let q = "";
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   let hide = store("b1w-hide") === "1", notr = store("b1w-notr") === "1";
   const app = document.getElementById("app");
   app.innerHTML = `
     <section class="hero">
-      <div class="eyebrow">B1 Final Exam · every section</div>
+      <div class="eyebrow">B1 Final Exam</div>
       <h1>Exam <em>words</em></h1>
-      <p class="lede">${total} words from the final exam: the instructions, grammar, vocabulary, reading, listening and writing. Each word has a simple meaning, the Turkish, and the sentence where it is in the exam. Hide the meanings to test yourself, then tap a word to check.</p>
+      <p class="lede">${L.length} words from A to Z, each with a simple meaning and the Turkish. Hide the meanings to test yourself, then tap a word to check.</p>
     </section>
+    <div class="qr-box">
+      <img src="/English/jeopardy/b1-final/words/qr.svg" alt="QR code for the word list PDF" width="150" height="150">
+      <div><b>Scan for the PDF</b><span>ramyfied.me/words</span><a class="btn teal" href="/English/jeopardy/b1-final/words/B1_Exam_Words.pdf" download>Download the PDF</a></div>
+    </div>
     <div class="bar">
       <input class="search" id="q" type="search" placeholder="Search a word, a meaning or Turkish…" autocomplete="off">
-      <div class="filters" id="f">${["All", ...groups.map(g => g.title)].map(t => `<button class="btn${t === "All" ? " on" : ""}" type="button" data-f="${esc(t)}">${esc(t.replace(/ \(.*\)|: .*/, ""))}</button>`).join("")}</div>
       <div class="opts">
         <button class="btn" id="hideB" type="button"></button>
         <button class="btn" id="trB" type="button"></button>
@@ -95,22 +96,18 @@
     document.getElementById("trB").textContent = notr ? "Show Turkish" : "Hide Turkish";
     list.classList.toggle("hidemean", hide); list.classList.toggle("notr", notr);
   };
-  const norm = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
+  const norm = s => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ı/g, "i");
   const draw = () => {
-    const nq = norm(q.trim()); let shown = 0;
-    list.innerHTML = groups.filter(g => filter === "All" || g.title === filter).map(g => {
-      const ws = g.words.filter(x => !nq || norm([x.w, x.mean, x.tr].join(" ")).includes(nq));
-      shown += ws.length;
-      return ws.length ? `<h2 class="sec-h">${esc(g.title)}<small>${ws.length} words</small></h2><div class="wl">${ws.map(x => `
-        <div class="w"><div class="en"><i>${esc(x.pos)}</i><b>${esc(x.w)}</b></div><div class="mean">${esc(x.mean)}</div><div class="tr">${esc(x.tr)}</div>${x.ex ? `<div class="ex">${esc(x.ex)}</div>` : ""}</div>`).join("")}</div>` : "";
-    }).join("") || `<p class="empty">No words found.</p>`;
-    document.getElementById("count").textContent = `${shown} of ${total} words`;
+    const nq = norm(q.trim());
+    const ws = L.filter(x => !nq || norm([x.w, x.mean, x.tr].join(" ")).includes(nq));
+    let letter = "";
+    list.innerHTML = ws.length ? `<div class="wl">${ws.map(x => {
+      const f = x.w[0].toUpperCase(); const h = f !== letter ? `<div class="letter">${esc(f)}</div>` : ""; letter = f;
+      return h + `<div class="w"><div class="en"><i>${esc(x.pos)}</i><b>${esc(x.w)}</b></div><div class="mean">${esc(x.mean)}</div><div class="tr">${esc(x.tr)}</div></div>`;
+    }).join("")}</div>` : `<p class="empty">No words found.</p>`;
+    document.getElementById("count").textContent = `${ws.length} of ${L.length} words`;
   };
   document.getElementById("q").addEventListener("input", e => { q = e.target.value; draw(); });
-  document.getElementById("f").addEventListener("click", e => {
-    const b = e.target.closest("[data-f]"); if (!b) return;
-    filter = b.dataset.f; document.querySelectorAll("#f .btn").forEach(x => x.classList.toggle("on", x === b)); draw();
-  });
   document.getElementById("hideB").onclick = () => { hide = !hide; store("b1w-hide", hide ? "1" : "0"); btns(); list.querySelectorAll(".w.show").forEach(x => x.classList.remove("show")); };
   document.getElementById("trB").onclick = () => { notr = !notr; store("b1w-notr", notr ? "1" : "0"); btns(); };
   list.addEventListener("click", e => { const w = e.target.closest(".w"); if (w && hide) w.classList.toggle("show"); });

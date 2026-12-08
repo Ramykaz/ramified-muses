@@ -17,8 +17,8 @@
     extras: [
       {
         title: "Exam words",
-        lede: "Every word from the final exam that students may find hard, from the instructions to the listening: a simple meaning, the Turkish, and the exam sentence. Hide the meanings to test yourself, or print it.",
-        link: { href: "/English/jeopardy/b1-final/words/", num: "W", text: "Exam word list", sub: "All the words from the exam, with meanings and Turkish" },
+        lede: "Every word from the final exam that students may find hard, from A to Z, with a simple meaning and the Turkish. Scan the QR code on the page to get the PDF.",
+        link: { href: "/English/jeopardy/b1-final/words/", num: "W", text: "Exam word list", sub: "273 words A–Z with meanings, Turkish, a PDF and a QR code" },
         cards: [],
       },
       {

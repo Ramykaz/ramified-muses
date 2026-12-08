@@ -22,28 +22,22 @@ tbody tr:nth-child(even) td { background: #f7f4ee; }
 td.w { font-weight: 800; font-size: 11.5px; }
 td.p { color: var(--c1); font-size: 9px; font-weight: 600; text-transform: uppercase; }
 td.t { color: var(--teal); font-weight: 600; }
-td.e { color: var(--muted); font-style: italic; font-size: 9.5px; }
-.c1 { width: 17%; } .c2 { width: 9%; } .c3 { width: 29%; } .c4 { width: 17%; } .c5 { width: 28%; }
+.c0 { width: 5%; } .c1 { width: 21%; } .c2 { width: 11%; } .c3 { width: 38%; } .c4 { width: 25%; }
+td.n { color: var(--muted); font-size: 9px; }
+.top { margin-bottom: 8px; }
 @media screen { body { padding: 16px; max-width: 900px; margin: 0 auto; } }
 </style>
 </head>
 <body>
 <div class="top"><h1>B1 Final Exam <em>words</em></h1><p id="sub"></p></div>
-<div id="out"></div>
+<table><colgroup><col class="c0"><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+<thead><tr><th>#</th><th>Word</th><th>Type</th><th>Meaning</th><th>Turkish</th></tr></thead><tbody id="out"></tbody></table>
 <script src="/English/jeopardy/b1-final/words/words.js"></script>
 <script>
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const groups = [];
-for (const line of EXAM_WORDS.split("\n")) {
-  const t = line.trim(); if (!t) continue;
-  if (t.startsWith("## ")) { groups.push({ title: t.slice(3), words: [] }); continue; }
-  const [w, pos, mean, tr, ex] = t.split("|").map(x => x.trim()); groups.at(-1).words.push({ w, pos, mean, tr, ex });
-}
-document.getElementById("sub").textContent = groups.reduce((n, g) => n + g.words.length, 0) + " words · meaning · Turkish · the sentence in the exam";
-document.getElementById("out").innerHTML = groups.map(g => `<h2>${esc(g.title)} <small>${g.words.length} words</small></h2>
-<table><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
-<thead><tr><th>Word</th><th>Type</th><th>Meaning</th><th>Turkish</th><th>In the exam</th></tr></thead>
-<tbody>${g.words.map(x => `<tr><td class="w">${esc(x.w)}</td><td class="p">${esc(x.pos)}</td><td>${esc(x.mean)}</td><td class="t">${esc(x.tr)}</td><td class="e">${esc(x.ex)}</td></tr>`).join("")}</tbody></table>`).join("");
+const L = examWordList();
+document.getElementById("sub").textContent = L.length + " words · A–Z · meaning · Turkish";
+document.getElementById("out").innerHTML = L.map((x, i) => `<tr><td class="n">${i + 1}</td><td class="w">${esc(x.w)}</td><td class="p">${esc(x.pos)}</td><td>${esc(x.mean)}</td><td class="t">${esc(x.tr)}</td></tr>`).join("");
 </script>
 </body>
 </html>

@@ -40,6 +40,11 @@
       "source": "/final",
       "destination": "/English/jeopardy/b1-final/",
       "permanent": false
+    },
+    {
+      "source": "/words",
+      "destination": "/English/jeopardy/b1-final/words/B1_Exam_Words.pdf",
+      "permanent": false
     }
   ],
   "rewrites": [

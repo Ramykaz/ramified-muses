@@ -287,3 +287,16 @@ positive | adjective | good | olumlu | the positive effects
 negative | adjective | bad | olumsuz | the negative effects
 effect | noun | a result, a change | etki | positive and negative effects
 `;
+
+/* One A–Z list, no sections. The same word twice is merged into one line. */
+window.examWordList = () => {
+  const map = new Map();
+  for (const line of window.EXAM_WORDS.split("\n")) {
+    const t = line.trim(); if (!t || t.startsWith("## ")) continue;
+    const [w, pos, mean, tr] = t.split("|").map(x => x.trim());
+    const old = map.get(w.toLowerCase());
+    if (old) { if (!old.mean.includes(mean)) old.mean += " / " + mean; if (!old.tr.includes(tr)) old.tr += "; " + tr; }
+    else map.set(w.toLowerCase(), { w, pos, mean, tr });
+  }
+  return [...map.values()].sort((a, b) => a.w.localeCompare(b.w, "en", { sensitivity: "base" }));
+};
