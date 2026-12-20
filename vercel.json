@@ -263,6 +263,14 @@
       "destination": "/prep/math/index.html"
     },
     {
+      "source": "/arabic",
+      "destination": "/arabic/index.html"
+    },
+    {
+      "source": "/arabic/",
+      "destination": "/arabic/index.html"
+    },
+    {
       "source": "/prep",
       "destination": "/prep/index.html"
     },

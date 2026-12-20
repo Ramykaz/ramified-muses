@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khaleeji in 90 days</title>
+<meta name="claude:search" content="A day-by-day study app for learning spoken Gulf (Saudi Najdi) Arabic over 90 days. It follows the course book Colloquial Arabic of the Gulf one unit a week. Each day has four blocks to tick off: a book section with notes, drills and example sentences you can play aloud, a listening link, a speaking task and an optional series or podcast episode. Progress is saved in the browser, later phases are locked, and there is a phrasebook and resource list. Language course tracker, study planner, dialect program.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6ecd9,#0e1c20);--card:light-dark(#fffaf0,#152a30);--ink:light-dark(#1b2a2e,#efe6d4);--soft:light-dark(#5c6a68,#a9b5b1);--line:light-dark(#e4d4b5,#24414a);--sea:#0e4d5c;--sea2:#13697a;--sun:#e08a2c;--learn:light-dark(#6b3fa0,#c3a2ee);--learnbg:light-dark(#f1e8fb,#2a2240);--listen:light-dark(#0a6f7d,#6fd3df);--listenbg:light-dark(#e1f3f4,#123a40);--speak:light-dark(#b8571a,#f0a66c);--speakbg:light-dark(#fcebdc,#3a2617);--extra:light-dark(#2f6f3e,#8fd3a0);--extrabg:light-dark(#e6f3e8,#16301d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.ar{font-family:"Readex Pro",sans-serif;direction:rtl;unicode-bidi:isolate}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);color:#f6ecd9;position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1;padding-block:28px 22px}
+header svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:58%;z-index:0}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.05;margin:0;font-weight:700}
+.sub{font-size:22px;margin:6px 0 0;color:#ffd9a8}
+.meta{display:flex;flex-wrap:wrap;gap:22px;margin-top:20px;align-items:flex-end}
+.big{font-size:40px;font-weight:600;line-height:1}
+.lab{font-size:14px;color:#cfe3e4}
+.bar{height:10px;background:rgba(255,255,255,.18);border-radius:6px;margin-top:16px;overflow:hidden;max-width:560px}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:20px}
+.ph{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.3}
+.ph b{display:block;font-size:15px}
+.ph.on{background:var(--sun);color:#1b1206}
+.ph.lock{opacity:.75}
+.ph svg{width:14px;height:14px;vertical-align:-2px;margin-inline-end:4px}
+@media(max-width:560px){.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header>
+<svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <circle cx="960" cy="110" r="58" fill="#e08a2c" opacity=".9"/>
+ <path d="M0 210 Q200 150 420 200 T820 185 T1200 170 V300 H0Z" fill="#13697a"/>
+ <g fill="#0b3f4b"><rect x="760" y="120" width="26" height="90"/><rect x="796" y="90" width="18" height="120"/><path d="M820 210 V70 l14 -30 14 30 V210z"/><rect x="860" y="130" width="30" height="80"/><rect x="900" y="150" width="22" height="60"/><path d="M640 210 v-60 h14 v-18 a10 10 0 0 1 20 0 v18 h14 v60z"/></g>
+ <path d="M0 245 Q260 195 520 238 T1000 228 T1200 236 V300 H0Z" fill="#d9b27c"/>
+ <path d="M0 270 Q300 238 640 268 T1200 262 V300 H0Z" fill="#c4975e"/>
+ <g transform="translate(150 198)"><path d="M0 40 q-4 -26 6 -40" stroke="#7a4f22" stroke-width="5" fill="none"/><path d="M6 0 q-20 -4 -34 8 M6 0 q16 -12 34 -4 M6 0 q-8 -16 -24 -18 M6 0 q10 -16 26 -14 M6 0 q2 -14 -4 -26" stroke="#2f6f3e" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+</svg>
+<div class="wrap">
+ <h1>Khaleeji in 90 days</h1>
+ <p class="sub ar" lang="ar">نتكلّم خليجي، يوم بيوم</p>
+ <div class="meta">
+  <div><div class="big" id="mDay">1</div><div class="lab">today's day</div></div>
+  <div><div class="big" id="mDone">0</div><div class="lab">days finished of 90</div></div>
+  <div><div class="big" id="mPct">0%</div><div class="lab">of Phase 1 blocks</div></div>
+ </div>
+ <div class="bar"><i id="barFill"></i></div>
+ <div class="phases" id="phases"></div>
+</div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;text-decoration:none;padding:12px 14px;min-height:44px;font-weight:500;color:var(--soft);border-bottom:3px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--sun)}
+main{padding-block:22px 60px}
+.view{display:none}.view.on{display:block}
+</style>
+<nav><div class="wrap">
+ <a href="#today" data-v="today">Today</a>
+ <a href="#days" data-v="days">All 90 days</a>
+ <a href="#phrases" data-v="phrases">Phrasebook</a>
+ <a href="#resources" data-v="resources">Resources</a>
+ <a href="#how" data-v="how">How it works</a>
+</div></nav>
+
+<style>
+.daybar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.daybar h2{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.1;flex:1 1 220px}
+.daybar small{display:block;font-size:15px;font-weight:400;color:var(--soft);margin-top:4px}
+.nb{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;background:var(--sea);color:#fff;margin-top:8px}
+.blocks{display:grid;gap:14px;margin-top:18px}
+.blk{background:var(--card);border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.bh{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.bh h3{margin:0;font-size:18px;flex:1}
+.bh h3 span{font-weight:400;font-size:14px;color:var(--soft);margin-inline-start:6px}
+.chk{width:44px;height:44px;border-radius:12px;border:2px solid currentColor;background:transparent;display:grid;place-items:center;flex:none}
+.chk svg{width:22px;height:22px;opacity:0}
+.chk[aria-pressed=true]{background:currentColor}.chk[aria-pressed=true] svg{opacity:1}
+.bb{padding:4px 16px 16px}
+.learn .bh{background:var(--learnbg);color:var(--learn)}.listen .bh{background:var(--listenbg);color:var(--listen)}.speak .bh{background:var(--speakbg);color:var(--speak)}.extra .bh{background:var(--extrabg);color:var(--extra)}
+.bh h3{color:var(--ink)}
+.focus{font-weight:600;font-size:17px;margin:10px 0 6px}
+.gram{margin:6px 0 10px;padding-inline-start:20px}
+.gram li{margin:4px 0}
+.ex{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.ex li{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:8px 10px}
+.ex .t{flex:1}
+.ex .a{font-size:19px;display:block}
+.ex .e{font-size:14px;color:var(--soft);display:block}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:var(--sea);color:#fff;flex:none;display:grid;place-items:center}
+.play svg{width:16px;height:16px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:12px;background:var(--sea);color:#fff;text-decoration:none;font-weight:500;margin:6px 8px 0 0}
+.go.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.steps{margin:10px 0 0;padding-inline-start:20px;color:var(--soft);font-size:15px}
+.prompt{font-size:18px;font-weight:500;margin:10px 0 4px}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+.drill{margin-top:14px}.drill summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}.drill ol{margin:4px 0 0;padding-inline-start:20px}.drill li{margin:8px 0}.ans{display:block;font-size:19px;color:var(--learn)}.bookbox{background:var(--learnbg);border-radius:12px;padding:12px 14px;margin:12px 0}.bookbox b{display:block}.saudi{font-size:15px;color:var(--soft);margin:8px 0}
+.copy{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+.tasklist{display:grid;gap:10px;margin-top:16px}
+.task{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--sea2)}
+.task p{margin:0;color:var(--ink);flex:1}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-today">
+ <div class="daybar">
+  <button class="nb" id="prev" aria-label="Previous day">‹</button>
+  <h2 id="dTitle">Day 1</h2>
+  <button class="nb" id="next" aria-label="Next day">›</button>
+ </div>
+ <div id="dBody"></div>
+</section>
+
+<style>
+.wk{margin:0 0 22px}
+.wk h3{margin:0 0 8px;font-size:17px}
+.wk h3 span{font-weight:400;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cell{min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:15px;position:relative}
+.cell .p{position:absolute;left:6px;right:6px;bottom:5px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.cell .p i{display:block;height:100%;background:var(--sun)}
+.cell.full{background:var(--sea);color:#fff;border-color:var(--sea)}
+.cell.cur{outline:3px solid var(--sun);outline-offset:1px}
+.locked{margin-top:30px;display:grid;gap:12px}
+.lk{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.lk svg{width:28px;height:28px;flex:none;color:var(--soft)}
+.lk h4{margin:0;font-size:17px}.lk p{margin:4px 0 0;color:var(--soft);font-size:15px}
+</style>
+<section class="view" id="v-days">
+ <h2 style="margin-top:0">All 90 days</h2>
+ <p class="note" style="margin-top:-6px">Tap a day to open it. The bar under each day fills as you tick its blocks.</p>
+ <div id="allDays"></div>
+ <div class="locked" id="locked"></div>
+</section>
+
+<style>
+.pb h3{margin:24px 0 8px}
+.search{width:100%;font-size:16px;min-height:44px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+</style>
+<section class="view pb" id="v-phrases">
+ <h2 style="margin-top:0">Phrasebook</h2>
+ <p class="note" style="margin-top:-6px">Every sentence and expression in Phase 1. Tap play to hear it, or copy a week straight into Anki.</p>
+ <input class="search" id="q" type="search" placeholder="Search Arabic or English" aria-label="Search phrases">
+ <div id="pbList"></div>
+</section>
+
+<style>
+.res{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column}
+.rc h4{margin:0;font-size:17px}.rc p{margin:6px 0 10px;color:var(--soft);font-size:15px;flex:1}
+.rc .k{font-size:13px;color:var(--sea2);font-weight:600}
+</style>
+<section class="view" id="v-resources">
+ <h2 style="margin-top:0">Resources</h2>
+ <div class="res" id="resList"></div>
+</section>
+
+<style>
+.how{max-width:68ch}
+.how h3{margin:24px 0 6px}
+.how table{width:100%;border-collapse:collapse;font-size:15px}
+.how td,.how th{text-align:start;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+</style>
+<section class="view how" id="v-how">
+ <h2 style="margin-top:0">How it works</h2>
+ <p>Your Fusha and listening are already strong. Phase 1 turns them into Saudi (Najdi) speaking. Every day has the same four blocks, in this order.</p>
+ <div style="overflow-x:auto"><table>
+  <tr><th>Block</th><th>Time</th><th>What you do</th></tr>
+  <tr><td style="color:var(--learn);font-weight:600">Learn</td><td>20 min</td><td>5 min Anki review, then the day's section of the book with its audio. Then the notes, examples and drill on this site.</td></tr>
+  <tr><td style="color:var(--listen);font-weight:600">Listen and shadow</td><td>25 min</td><td>Listen once with no text, then with Arabic subtitles, then repeat sentence by sentence copying the speaker.</td></tr>
+  <tr><td style="color:var(--speak);font-weight:600">Speak</td><td>15 min</td><td>Do the speaking task out loud and record it as a voice note. Keep every recording.</td></tr>
+  <tr><td style="color:var(--extra);font-weight:600">Extra watch</td><td>Optional</td><td>Replaces your English watching that day. Arabic subtitles or none, never English.</td></tr>
+ </table></div>
+ <h3>The book you follow</h3>
+ <p>Phase 1 follows <a href="https://www.routledge.com/Colloquial-Arabic-of-the-Gulf/Holes/p/book/9781138958128" target="_blank" rel="noopener"><b>Colloquial Arabic of the Gulf</b> by Clive Holes</a> (Routledge), Units 1 to 12, one unit a week. Each unit has dialogues recorded by native speakers, grammar notes, exercises with an answer key, and Gulf culture notes. The audio is a free MP3 download from <a href="https://www.routledge.com/cw/colloquials" target="_blank" rel="noopener">routledge.com/cw/colloquials</a>. You need the book itself (paperback or ebook).</p>
+ <p>Holes records the Gulf Arabic of Kuwait, Bahrain, eastern Saudi Arabia, Qatar and the UAE. Riyadh speech is very close. Where the two differ, the notes on this site give the Najdi form.</p>
+ <h3>Fixed days every week</h3>
+ <p>Days 2 and 5 of each week are tutor sessions (30 to 45 min, a Saudi tutor on italki). The tutor replaces the Speak block. Day 7 is review: redo the hardest clip and record the weekly 3-minute test, "My week".</p>
+ <h3>Rules</h3>
+ <ol>
+  <li>Only Saudi content in Phase 1. No Egyptian or Levantine, so forms don't mix.</li>
+  <li>Every new phrase you like goes into Anki the same day, as a whole sentence.</li>
+  <li>Stay in dialect in every conversation. Stuck? Ask <span class="ar" lang="ar">وش تقولون لـ...؟</span></li>
+  <li>Missed a day? Carry on from where you are. Never skip ahead to catch up.</li>
+ </ol>
+ <h3>About the links</h3>
+ <p>Episode buttons open a YouTube, Spotify or Netflix search for that exact episode, so you always land on the current upload. The play buttons use a computer voice, written out in Gulf pronunciation (g for ق, no case endings). Use it to check a sentence. For real accents, copy the book's native audio, the clips and your tutor.</p>
+ <p class="note">Your ticks are saved in this browser on this device.</p>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// Khaleeji Phase 1 content. Each phrase: [arabic, english, romanization-for-audio]
+// Romanization: ` = stress, aa ii uu ee oo long, 9=ع 7=ح '=ء x=خ gh=غ sh=ش th=ث dh=ذ D S T Z emphatics, g=گ (Gulf ق), j=ج
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const sp=q=>'https://open.spotify.com/search/'+encodeURIComponent(q);
+const nf=q=>'https://www.netflix.com/search?q='+encodeURIComponent(q);
+const PLAY='https://playaling.com/dialects/gulf-arabic/';
+const SAL=(n,sh)=>({t:'Saudi Arabic Lite (سعودي على خفيف), episode '+n+(sh?', shadow it':''),u:yt('Saudi Arabic Lite سعودي على خفيف'),u2:sp('Saudi Arabic Lite')});
+const PLA=n=>({t:'Playaling: '+n+' Saudi clip'+(n>1?'s':'')+', intermediate',u:PLAY});
+const FNJ=(title,a,b,sh)=>({t:'Fnjan, "'+title+'": minutes '+a+' to '+b+(sh?', shadow it':''),u:yt('فنجان '+title)});
+const KH=n=>({t:'Khawater 11, episode '+n,u:yt('خواطر 11 الحلقة '+n)});
+const TMT={t:'Tash Ma Tash, 1 episode',u:yt('طاش ما طاش حلقة كاملة')};
+const NF=(name,q)=>({t:name+' (Netflix), 1 episode',u:nf(q||name)});
+const REDO={t:'Redo the hardest clip of the week, no subtitles',u:''};
+const REST={t:'Rest, or 1 episode you enjoy',u:''};
+const F1='كيف نجعل القرآن أسلوب حياة',F2='لماذا خلق العباسيون فتنة خلق القرآن',F3='كيف تنجح العلاقات مع ياسر الحزيمي',F4='ليش فنجان زار عائض القرني في بيته',F5='لماذا تخلى علماء الإسلام عن عروبتهم';
+
+const BOOK={
+ title:'Colloquial Arabic of the Gulf',author:'Clive Holes (Routledge, 2nd edition)',
+ page:'https://www.routledge.com/Colloquial-Arabic-of-the-Gulf/Holes/p/book/9781138958128',
+ audio:'https://www.routledge.com/cw/colloquials',
+ note:'Holes records the educated Gulf Arabic of Kuwait, Bahrain, eastern Saudi Arabia, Qatar and the UAE. Riyadh speech is very close. Where the two differ, the notes on this site give the Najdi (Riyadh) form, so read the book for structure and use the notes and your tutor for the Saudi word.'
+};
+
+// Book days: what to read each day of a unit week
+const bookDays=n=>[
+ 'Unit '+n+': read the first dialogue and its notes. Play its audio track 3 times, once with the book closed',
+ 'Unit '+n+': learn the vocabulary list. Put 10 words into Anki inside full sentences',
+ 'Unit '+n+': read the second dialogue and the grammar notes. Play its audio track 3 times',
+ 'Unit '+n+': do the exercises in writing. Check them with the answer key at the back',
+ 'Unit '+n+': read the Cultural Point and Reading Arabic sections',
+ 'Unit '+n+': redo the exercises you got wrong, then do this week\'s drill on this page',
+ 'Review: reread the whole unit, play all its audio, and review your Anki cards'];
+
+const W=[
+{u:1,t:'Shopping, asking and thanking',
+ g:['Orders to a man: عط (give), جيب (bring), خذ (take), تعال (come). To a woman add ي: عطي، جيبي، خذي، تعالي. To a group add وا: عطوا، جيبوا.',
+ 'Add ني or لي for "me": عطني (give me), جيب لي (bring me).',
+ 'Amounts: كيلو، نص كيلو، علبة (box, carton), قوطي (tin), درزن (dozen), شوي (a little), وايد (a lot).',
+ 'Please and thanks: لو سمحت، الله يخليك (be so kind), مشكور / مشكورة, الله يعطيك العافية. In Riyadh تكفى is a strong, warm please.'],
+ ex:[['عطني كيلو طماط لو سمحت.','Give me a kilo of tomatoes, please.','`9aTni `kiilo Ta`maaT law `sama7t.'],
+ ['جيب لي قهوة الله يخليك.','Bring me a coffee, please.','`jiib li `gahwa, allaah y`xalliik.'],
+ ['أبي درزن بيض وعلبة حليب.','I want a dozen eggs and a carton of milk.','`abi `darzan `beeD w`9ilbat 7a`liib.'],
+ ['شوي سكر بس.','Just a little sugar.','sh`wayy `sukkar bas.'],
+ ['مشكور، الله يعطيك العافية.','Thanks, God give you strength.','`mashkuur, allaah `y9Tiik il`9aafya.'],
+ ['تكفى ساعدني.','Please, help me.','`tikfa `saa9idni.']],
+ drill:[['Ask a man to bring you water','جيب لي ماي لو سمحت.'],['Ask a woman to give you the book','عطيني الكتاب لو سمحت.'],['Ask for half a kilo of meat','أبي نص كيلو لحم.'],['Thank someone who is working','الله يعطيك العافية.']],
+ d:[[SAL(1),'At a grocery: ask for 8 items, each with an amount',KH(1)],
+ [SAL(1,1),'Tutor: role-play buying food at a Riyadh shop',KH(2)],
+ [SAL(2),'Give 10 orders to an imagined friend: جيب، عط، خذ، تعال',KH(3)],
+ [PLA(1),'Give the same 10 orders to a woman, then to a group',KH(4)],
+ [SAL(2,1),'Tutor: order food at a restaurant, pay, and thank the waiter',KH(5)],
+ [SAL(3),'Introduce yourself for 2 minutes: name, origin, studies, work',KH(6)],
+ [REDO,'Weekly test: "My week", 3 minutes, recorded',REST]]},
+{u:2,t:'The, two, and many',
+ g:['ال joins the next word. Before the sun letters (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) the l disappears: السوق = is-suug, الشمس = ish-shams.',
+ 'Two of something: add ين. كتابين (two books), يومين (two days), سنتين (two years). You don\'t need اثنين.',
+ 'Plurals: people and jobs often take ين: مدرسين، مهندسين. Many words keep their Fusha broken plural: بيت ← بيوت، كتاب ← كتب.',
+ 'After 3 to 10 use the plural: ثلاث سنين، خمس كتب. After 11 and up use the singular: عشرين ريال.'],
+ ex:[['السوق زحمة اليوم.','The market is crowded today.','is-`suug `za7ma il`yoom.'],
+ ['جلست في الرياض يومين.','I stayed in Riyadh for two days.','`jilast fir-ri`yaaD yoo`meen.'],
+ ['عندي أخوين وأخت.','I have two brothers and a sister.','`9indi Qax`ween w`Quxt.'],
+ ['المدرسين وصلوا الصبح.','The teachers arrived in the morning.','il-mudarri`siin `waSalaw iS-`Sub7.'],
+ ['شريت ثلاث كتب.','I bought three books.','sha`reet `thalaath `kutub.'],
+ ['الكتاب بعشرين ريال.','The book is twenty riyals.','il-ki`taab bi`9ishriin ri`yaal.']],
+ drill:[['Two years','سنتين'],['Two hours','ساعتين'],['Five days','خمس أيام'],['Is the l of القهوة said?','Yes: il-gahwa. ق is a moon letter, so the l stays.']],
+ d:[[SAL(3,1),'Describe your family: how many brothers and sisters, where they live',KH(7)],
+ [PLA(2),'Tutor: your university: students, teachers, buildings',KH(8)],
+ [SAL(4),'Say 10 things you have two of: عندي جوالين...',KH(9)],
+ [SAL(4,1),'Count the objects in your room aloud, with the right plural',KH(10)],
+ [PLA(2),'Tutor: a trip you took: how many days, how many people',KH(11)],
+ [SAL(5),'Your English classes: how many students, how many lessons',KH(12)],
+ [REDO,'Weekly test: "My week", 3 minutes. Compare with Day 7',REST]]},
+{u:3,t:'Prices, numbers, greetings',
+ g:['How much: بكم؟ (for how much?), كم؟ (how many?). بكم هذا؟ = How much is this?',
+ 'Numbers 1 to 10: واحد، ثنين، ثلاث، أربع، خمس، ست، سبع، ثمان، تسع، عشر',
+ 'Price words: غالي (expensive), رخيص (cheap), خصم (discount), آخر سعر؟ (final price?)',
+ 'Greetings have fixed replies: السلام عليكم ← وعليكم السلام. صباح الخير ← صباح النور. شلونك؟ / كيف حالك؟ ← الحمد لله، بخير.'],
+ ex:[['بكم هذا الثوب؟','How much is this thobe?','`bikam `haadha ith-`thoob?'],
+ ['غالي مرة، آخر سعر كم؟','Very expensive. What\'s the final price?','`ghaali `marra, `Qaaxir `si9r `kam?'],
+ ['عطني ثنين لو سمحت.','Give me two, please.','`9aTni `thneen law `sama7t.'],
+ ['صباح الخير، شلونك؟','Good morning, how are you?','Sa`baa7 il`xeer, sh`loonak?'],
+ ['الحمد لله، بخير. وإنت؟','Praise God, fine. And you?','il`7amdu lillaah, bi`xeer. w`Qinta?'],
+ ['هلا والله، حيّاك الله.','Hello! Welcome.','`hala `wallaah, 7ay`yaak allaah.']],
+ drill:[['How much is the kilo?','بكم الكيلو؟'],['Reply to صباح الخير','صباح النور'],['Say 7, 8, 9','سبع، ثمان، تسع'],['It\'s cheap','رخيص']],
+ d:[[SAL(5,1),'Count from 1 to 10 three times, then say prices: 5 riyals, 10 riyals',KH(13)],
+ [PLA(2),'Tutor: bargain for a thobe and a phone at a Riyadh shop',KH(14)],
+ [SAL(6),'Greet 5 people: in the morning, in the evening, an old man, a friend, a shopkeeper',KH(15)],
+ [SAL(6,1),'Ask the price of 10 things and react: غالي، رخيص، زين',KH(16)],
+ [PLA(2),'Tutor: greetings and small talk for 10 minutes',KH(17)],
+ [SAL(7),'Your plan for the next 3 months of Arabic',KH(18)],
+ [REDO,'Weekly test: "My week", 3 minutes',REST]]},
+{u:4,t:'Describing things',
+ g:['There is no word for "is": البيت كبير = The house is big. أنا تعبان = I am tired.',
+ 'Noun, then adjective: بيت كبير (a big house), البيت الكبير (the big house).',
+ 'Feminine adds ة: سيارة جديدة. Plural things usually take the feminine singular: السيارات غالية.',
+ 'Origin words end in ي: سعودي، إثيوبي، تركي. Feminine: سعودية، إثيوبية.'],
+ ex:[['الجو حار مرة اليوم.','The weather is very hot today.','ij-`jaww `7aarr `marra il`yoom.'],
+ ['عندي سيارة جديدة.','I have a new car.','`9indi say`yaara ja`diida.'],
+ ['أنقرة باردة في الشتا.','Ankara is cold in winter.','`angara `baarda fish-`shita.'],
+ ['أنا إثيوبي، وأمي إثيوبية.','I\'m Ethiopian, and my mother is Ethiopian.','`Qana Qi`thyoobi, w`Qummi Qithyoo`biyya.'],
+ ['المطعم الجديد زين.','The new restaurant is good.','il-`maT9am ij-ja`diid `zeen.'],
+ ['البيوت هنا غالية.','The houses here are expensive.','il-bu`yuut `hina `ghaalya.']],
+ drill:[['The coffee is cold','القهوة باردة.'],['A small room','غرفة صغيرة'],['She is Saudi','هي سعودية.'],['The phones are expensive','الجوالات غالية.']],
+ d:[[SAL(7,1),'Describe your room: 10 things and their adjectives',KH(19)],
+ [PLA(2),'Tutor: describe Ankara to a Saudi who has never been',KH(20)],
+ [SAL(8),'Describe 5 people you know: where they\'re from, tall or short, kind',KH(21)],
+ [SAL(8,1),'Describe the weather in Ankara, Istanbul and Addis',KH(22)],
+ [PLA(2),'Tutor: describe your favourite place in Ethiopia',KH(23)],
+ [SAL(9),'Describe your phone, laptop and bag in detail',KH(24)],
+ [REDO,'Weekly test: "My week". Listen to Day 7 and Day 28 back to back',REST]]},
+{u:5,t:'Numbers, age, time, who and what',
+ g:['Big numbers: عشرين، ثلاثين، مية (100)، ميتين (200)، ألف، ألفين، مليون',
+ 'Age: كم عمرك؟ ← عمري ... سنة',
+ 'Time: كم الساعة؟ الساعة ثلاث وربع (3:15)، ثلاث ونص (3:30)، أربع إلا ربع (3:45)، ثمان الصبح، ثمان بالليل',
+ 'Pronouns: أنا، إنت (m)، إنتي (f)، هو، هي، إحنا، إنتو، هم',
+ 'Question words: مين (who; Kuwaitis say منو), وش / إيش (what), وين (where), متى (when), ليش (why), شلون / كيف (how)'],
+ ex:[['كم الساعة الحين؟','What time is it now?','`kam is-`saa9a il`7iin?'],
+ ['الساعة أربع ونص.','It\'s half past four.','is-`saa9a `Qarba9 w`nuSS.'],
+ ['كم عمرك؟','How old are you?','`kam `9umrak?'],
+ ['مين هذا الرجّال؟','Who is this man?','`miin `haadha ir-raj`jaal?'],
+ ['وش اسمك؟ ووين ساكن؟','What\'s your name? And where do you live?','`wish `ismak? w`ween `saakin?'],
+ ['المحاضرة الساعة ثمان الصبح.','The lecture is at eight in the morning.','il-mu`7aaDra is-`saa9a `thamaan iS-`Sub7.']],
+ drill:[['3:45','الساعة أربع إلا ربع'],['200 riyals','ميتين ريال'],['Who are you? (to a man)','مين إنت؟'],['Where do you live?','وين ساكن؟']],
+ d:[[SAL(9,1),'Your daily timetable with exact times, from Fajr to sleep',KH(25)],
+ [PLA(2),'Tutor: ask each other 20 questions with who, what, where, when, why',KH(26)],
+ [SAL(10),'Say the prices of 10 things in Turkey, using big numbers',KH(27)],
+ [SAL(10,1),'Introduce 5 people: name, age, where they live',KH(28)],
+ [PLA(2),'Tutor: your weekly schedule: classes, teaching, football',KH(29)],
+ [PLA(1),'Retell a Khawater episode you watched, in dialect',KH(30)],
+ [REDO,'Weekly test: "My week", 3 minutes',REST]]},
+{u:6,t:'Where things are, and the past tense',
+ g:['Place words: فوق (on, above), تحت (under), جنب (next to), قدّام (in front), ورا (behind), داخل (inside), برّا (outside), هنا (here), هناك (there)',
+ 'Past tense of regular verbs (درس): درست (I / you m), درستي (you f), درس (he), درست (she, said dirsat), درسنا (we), درستوا (you pl), درسوا (they)',
+ 'The you-plural ends in وا, never تم as in Fusha.',
+ 'Negative past: ما + past. ما درست = I didn\'t study.'],
+ ex:[['الجوال فوق الطاولة.','The phone is on the table.','ij-ja`waal `foog iT-`Taawla.'],
+ ['المسجد جنب الجامعة.','The mosque is next to the university.','il-`masjid `jamb ij-`jaam9a.'],
+ ['أمس درست ثلاث ساعات.','Yesterday I studied for three hours.','`Qams `darast `thalaath saa`9aat.'],
+ ['وصلنا البيت متأخرين.','We got home late.','wa`Salna il`beet mitQax`xriin.'],
+ ['وين حطيت المفتاح؟','Where did you put the key?','`ween 7aT`Teet il-mif`taa7?'],
+ ['ما فهمت وش قال.','I didn\'t understand what he said.','`ma fi`hamt `wish `gaal.']],
+ drill:[['I studied','درست'],['They arrived','وصلوا'],['Did you (plural) study?','درستوا؟'],['The bag is under the chair','الشنطة تحت الكرسي.']],
+ d:[[PLA(2),'Describe where everything is in your room',TMT],
+ [{t:'Fnjan: first 5 minutes of any episode, Arabic subtitles on',u:yt('فنجان بودكاست')},'Tutor: your last weekend, in the past tense',TMT],
+ [PLA(2),'Everything you did yesterday, in order',TMT],
+ [{t:'Fnjan: the same 5 minutes, shadow it',u:yt('فنجان بودكاست')},'Give directions from your home to the university',TMT],
+ [PLA(2),'Tutor: your best and worst day this year',TMT],
+ [{t:'Fnjan: the next 5 minutes',u:yt('فنجان بودكاست')},'What your family did last Eid',TMT],
+ [REDO,'Weekly test: "My week", all in the past tense',REST]]},
+{u:7,t:'Went, saw, said, because',
+ g:['Hollow verbs (راح, went): رحت، رحتي، راح، راحت، رحنا، رحتوا، راحوا. Same pattern: شاف (saw), قال (said), نام (slept).',
+ 'Verbs from أكل and أخذ: كليت (I ate), خذيت (I took). He ate: كل. He took: خذ.',
+ 'Reporting: قال إن... (he said that...), سألني إذا... (he asked me if...)',
+ 'Because: لأن and عشان'],
+ ex:[['رحت السوق مع ربعي.','I went to the market with my friends.','`ri7t is-`suug `ma9a `rab9i.'],
+ ['شفت الحلقة الجديدة من فنجان؟','Did you see the new Fnjan episode?','`shift il-`7alga ij-ja`diida min fin`jaan?'],
+ ['قال إنه بيجي بكرة.','He said he\'ll come tomorrow.','`gaal `Qinnah `biyji `bukra.'],
+ ['سألني إذا أتكلم عربي.','He asked me if I speak Arabic.','`saQalni `Qidha `Qatkallam `9arabi.'],
+ ['ما جيت عشان كنت تعبان.','I didn\'t come because I was tired.','`ma `jiit `9ashaan `kint ta9`baan.'],
+ ['كليت كبسة اليوم.','I ate kabsa today.','ka`leet `kabsa il`yoom.']],
+ drill:[['I saw','شفت'],['She went','راحت'],['We said','قلنا'],['I took the book','خذيت الكتاب.']],
+ d:[[FNJ(F1,0,10),'How you came to Turkey: Istanbul, high school, then Ankara',TMT],
+ [FNJ(F1,0,10,1),'Tutor: retell a conversation from today: قال لي... قلت له...',TMT],
+ [FNJ(F1,10,20),'A trip you took with friends',TMT],
+ [FNJ(F1,10,20,1),'Report 5 things people told you this week with قال إن',TMT],
+ [FNJ(F1,20,30),'Tutor: why you chose computer engineering, with لأن and عشان',TMT],
+ [PLA(2),'Retell what you heard in Fnjan this week',TMT],
+ [{t:'Redo the hardest Fnjan part',u:''},'Weekly test: "My week", 3 minutes',REST]]},
+{u:8,t:'Whose, bigger, best',
+ g:['Joining nouns for "of": بيت أخوي (my brother\'s house), سيارة الشركة (the company car).',
+ 'Possessive endings: ـي (my), ـك (your, m), ـچ or ـك (your, f), ـه (his), ـها (her), ـنا (our), ـكم (your, pl), ـهم (their)',
+ 'Bigger, better: كبير ← أكبر، زين ← أزين، حلو ← أحلى، أحسن (better). "Than" is من.',
+ 'The best: put it first. أحسن شي (the best thing), أكبر مدينة (the biggest city)'],
+ ex:[['هذا بيت أخوي.','This is my brother\'s house.','`haadha `beet `Qaxuuy.'],
+ ['الرياض أكبر من أنقرة.','Riyadh is bigger than Ankara.','ir-ri`yaaD `Qakbar min `angara.'],
+ ['هذا أحسن مطعم في الحي.','This is the best restaurant in the area.','`haadha `Qa7san `maT9am fil`7ayy.'],
+ ['جوالي أقدم من جوالك.','My phone is older than yours.','ja`waali `Qagdam min ja`waalak.'],
+ ['وين أهلك ساكنين؟','Where does your family live?','`ween `Qahlak saak`niin?'],
+ ['القهوة السعودية أحلى شي.','Saudi coffee is the best thing.','il-`gahwa is-sa9uu`diyya `Qa7la `shayy.']],
+ drill:[['My friend\'s car (Najdi: خوي = friend)','سيارة خويي'],['Bigger than','أكبر من'],['The most beautiful city','أحلى مدينة'],['Our teacher','مدرسنا']],
+ d:[[FNJ(F2,0,10),'Compare Ankara, Istanbul and Addis',TMT],
+ [FNJ(F2,0,10,1),'Tutor: compare Turkish and Ethiopian culture',TMT],
+ [FNJ(F2,10,20),'Describe your family members using the possessive endings',TMT],
+ [FNJ(F2,10,20,1),'Rank your 5 favourite foods with أحسن and أحلى',TMT],
+ [FNJ(F2,20,30),'Tutor: city life or village life, which is better?',TMT],
+ [PLA(2),'Compare two phones or laptops you would buy',TMT],
+ [{t:'Redo the hardest Fnjan part',u:''},'Weekly test: "My week", 3 minutes',REST]]},
+{u:9,t:'Put, walked, when, before, after',
+ g:['Doubled verbs: حط (put) ← حطيت، حطّيتي، حطّ، حطّت. Same pattern: رد (answered).',
+ 'Weak verbs: مشى (walked) ← مشيت، نسى (forgot) ← نسيت، جا (came) ← جيت',
+ 'Time words: لما (when), قبل ما (before), بعد ما (after), لين (until)',
+ 'Order: أول، ثاني، ثالث، رابع. Months: Gulf people use both the Hijri months and يناير، فبراير...'],
+ ex:[['لما وصلت، كلمت أمي.','When I arrived, I called my mother.','`lamma wa`Salt, kal`lamt `Qummi.'],
+ ['قبل ما تنام، صلّ الوتر.','Before you sleep, pray Witr.','`gabl ma `tinaam, `Salli il-`witr.'],
+ ['نسيت جوالي في البيت.','I forgot my phone at home.','ni`siit ja`waali fil`beet.'],
+ ['مشينا لين المسجد.','We walked as far as the mosque.','ma`sheena `leen il-`masjid.'],
+ ['بعد ما خلّصت الدوام رحت النادي.','After I finished work I went to the gym.','`ba9d ma xal`laSt id-da`waam `ri7t in-`naadi.'],
+ ['هذي ثاني مرة أجي الرياض.','This is my second time coming to Riyadh.','`haadhi `thaani `marra `Qaji ir-ri`yaaD.']],
+ drill:[['I put','حطيت'],['We forgot','نسينا'],['Until tomorrow','لين بكرة'],['The third day','ثالث يوم']],
+ d:[[FNJ(F3,0,10),'Tell your morning in order with قبل ما and بعد ما',NF('Takki')],
+ [FNJ(F3,0,10,1),'Tutor: a story from your childhood in Addis',NF('Takki')],
+ [FNJ(F3,10,20),'Things you forgot or lost this year',NF('Takki')],
+ [FNJ(F3,10,20,1),'Your plans month by month until graduation',NF('Takki')],
+ [FNJ(F3,20,30),'Tutor: how you will spend Ramadan this year',NF('Takki')],
+ [FNJ(F3,30,40),'Retell the Fnjan part you heard today',NF('Takki')],
+ [{t:'Redo the hardest Fnjan part',u:''},'Weekly test: "My week", 3 minutes',REST]]},
+{u:10,t:'Who, which, this, nobody',
+ g:['اللي = who, which, that, for people and things: الرجّال اللي جا أمس (the man who came yesterday)',
+ 'This and that: هذا (m), هذي (f), هذولا (these); ذاك (m), ذيك (f), ذولاك (those)',
+ 'Not, in sentences with no verb: مو. هو مو هنا. ماني (I\'m not), مانت (you\'re not)',
+ 'Someone and no one: أحد، ما أحد. Something and nothing: شي، ما فيه شي'],
+ ex:[['الكتاب اللي شريته أمس حلو.','The book I bought yesterday is good.','il-ki`taab `illi sha`reetah `Qams `7ilu.'],
+ ['هذولا ربعي من الجامعة.','These are my friends from university.','ha`dhoola `rab9i min ij-`jaam9a.'],
+ ['هو مو هنا، طلع.','He\'s not here, he went out.','`huw `muu `hina, `Tila9.'],
+ ['ماني فاضي اليوم.','I\'m not free today.','`maani `faaDi il`yoom.'],
+ ['ما أحد جا.','Nobody came.','`ma `Qa7ad `ja.'],
+ ['فيه أحد هنا؟','Is anyone here?','`fiih `Qa7ad `hina?']],
+ drill:[['The girl who called','البنت اللي اتصلت'],['Those (people)','ذولاك'],['I\'m not tired','ماني تعبان.'],['Nothing happened','ما صار شي.']],
+ d:[[FNJ(F3,40,50),'Describe 5 people with اللي: the man who..., the teacher who...',NF('Takki')],
+ [FNJ(F3,40,50,1),'Tutor: do you agree with Al-Hazimi\'s main point? Why?',NF('Takki')],
+ [FNJ(F4,0,10),'Point at 10 things around you: هذا، هذي، ذاك، ذيك',NF('Masameer County')],
+ [FNJ(F4,0,10,1),'How you feel today: ماني تعبان، ماني فاضي...',NF('Masameer County')],
+ [FNJ(F4,10,20),'Tutor: debate a topic the tutor picks',NF('Masameer County')],
+ [PLA(2),'Your opinion on AI and jobs, in dialect',NF('Masameer County')],
+ [{t:'Redo the hardest Fnjan part',u:''},'Weekly test: "My week", 3 minutes',REST]]},
+{u:11,t:'The present tense',
+ g:['Present of يروح (go): أروح، تروح (you m)، تروحين (you f)، يروح، تروح (she)، نروح، تروحون، يروحون. It is Fusha without the endings.',
+ 'Future: بـ + present. بروح (I\'ll go), بتجي؟ (will you come?), بنسافر (we\'ll travel)',
+ 'Right now: قاعد + present. قاعد أذاكر (I\'m studying right now)',
+ 'Habits use the plain present: كل يوم أروح الجامعة'],
+ ex:[['كل يوم أروح الجامعة الصبح.','Every day I go to university in the morning.','`kill `yoom `Qaruu7 ij-`jaam9a iS-`Sub7.'],
+ ['وش تسوّي بعد الدوام؟','What do you do after work?','`wish tsaw`wi `ba9d id-da`waam?'],
+ ['قاعد أذاكر الحين، أكلمك بعدين.','I\'m studying now, I\'ll call you later.','`gaa9id a`dhaakir il`7iin, akal`limak ba9`deen.'],
+ ['بكرة بروح المكتبة إن شاء الله.','Tomorrow I\'ll go to the library, God willing.','`bukra ba`ruu7 il-`maktaba in`shaallah.'],
+ ['ما أعرف وش يقول.','I don\'t know what he\'s saying.','`ma `Qa9rif `wish `yguul.'],
+ ['هم يجون الساعة ثمان.','They come at eight.','`hum `yjuun is-`saa9a `thamaan.']],
+ drill:[['She goes','تروح'],['We will travel','بنسافر'],['I\'m eating right now','قاعد آكل الحين.'],['Do you (f) know?','تعرفين؟']],
+ d:[[FNJ(F3,50,60),'Your full daily routine, from Fajr to sleep',NF('AlKhallat+','AlKhallat')],
+ [FNJ(F3,50,60,1),'Tutor: your plans for tomorrow and the weekend',NF('AlKhallat+','AlKhallat')],
+ [FNJ(F5,0,10),'What your family is doing right now in Addis',NF('AlKhallat+','AlKhallat')],
+ [FNJ(F5,0,10,1),'Your plans for after graduation',NF('AlKhallat+','AlKhallat')],
+ [FNJ(F5,10,20),'Tutor: what you teach at English Time, and how',NF('Masameer County')],
+ [PLA(2),'Send a 2-minute voice message to a language-exchange partner',NF('Masameer County')],
+ [{t:'Redo the hardest Fnjan part',u:''},'Weekly test: "My week", 3 minutes',REST]]},
+{u:12,t:'Verb chains, orders, "don\'t"',
+ g:['Verb chains: أبي أروح (I want to go), لازم أشتغل (I must work), أقدر أجي (I can come), أحاول أفهم (I\'m trying to understand)',
+ 'Orders: روح / روحي / روحوا، اكتب / اكتبي / اكتبوا. خلّ = let: خلّنا نروح (let\'s go)',
+ 'Don\'t: لا + the you-form of the present: لا تروح، لا تنسى، لا تشيل هم',
+ 'Polite replies: أبشر (sure, right away), من عيوني (with pleasure), ولا يهمك (don\'t worry about it)'],
+ ex:[['أبي أروح، بس لازم أخلّص الشغل.','I want to go, but I have to finish the work.','`Qabi `Qaruu7, bas `laazim `QaxalliS ish-`shughl.'],
+ ['أقدر أسألك سؤال؟','Can I ask you a question?','`Qagdar `QasQalak su`Qaal?'],
+ ['خلّنا نشرب قهوة.','Let\'s have some coffee.','`xallna `nishrab `gahwa.'],
+ ['لا تنسى الموعد بكرة.','Don\'t forget the appointment tomorrow.','`la `tinsa il-`maw9id `bukra.'],
+ ['لا تشيل هم.','Don\'t worry.','`la `tshiil `hamm.'],
+ ['ممكن تساعدني؟ أبشر!','Can you help me? Sure!','`mumkin `tsaa9idni? `Qabshir!']],
+ drill:[['I want to sleep','أبي أنام.'],['Don\'t go (to a woman)','لا تروحين.'],['Let\'s start','خلّنا نبدأ.'],['I can\'t come','ما أقدر أجي.']],
+ d:[[{...FNJ(F5,20,30),t:'Fnjan, "'+F5+'": minutes 20 to 30, no subtitles first'},'5-minute talk: your life story',NF('Tahir\'s House')],
+ [FNJ(F5,20,30,1),'Tutor: 30 minutes of free talk, no English or Fusha',NF('Tahir\'s House')],
+ [FNJ(F5,30,40),'Give advice to a new student coming to Turkey, with لازم and لا تـ',NF('Tahir\'s House')],
+ [FNJ(F5,30,40,1),'Explain your research project simply, in dialect',NF('Tahir\'s House')],
+ [{t:'Playaling: 1 long Saudi clip, no subtitles first',u:PLAY},'Tutor: ask for help in 5 situations; the tutor replies, then swap',NF('Tahir\'s House')],
+ [{t:'1 Khawater episode you haven\'t seen, no subtitles',u:yt('خواطر أحمد الشقيري حلقة')},'Retell that Khawater episode in 3 minutes',NF('Tahir\'s House')],
+ [REDO,'Weekly test: "My week", 5 minutes this time',REST]]},
+{u:0,t:'Review and the Day 90 test',g:[],ex:[],drill:[],tasks:[
+ 'Listen to all your weekly test recordings, Day 7 to Day 84. Write down your 5 most common mistakes.',
+ 'Tutor: work only on those 5 mistakes.',
+ 'Replay the audio of Units 1 to 3 with the book closed. Notice how easy it is now.',
+ 'Listening test: a 5-minute part of a Fnjan episode you have never heard, no subtitles. Write down the percentage you understood.',
+ 'Speaking test with the tutor: 10 minutes of free talk. Count the times you switched to Fusha.',
+ 'Record "My 90 days of Khaleeji", 5 minutes. Play it next to your Day 7 recording.']}
+];
+
+const EXPR=[['يعطيك العافية. الله يعافيك.','Said to someone working, and its reply.','`y9Tiik il`9aafya. allaah `y9aafiik.'],
+['حيّاك الله. الله يحييك.','Welcome, and its reply.','7ay`yaak allaah. allaah `y7ayyiik.'],
+['مشكور. العفو، ولا عليك.','Thanks. You\'re welcome, no problem.','`mashkuur. il`9afu, wala `9aleek.'],
+['هلا والله. هلا بك.','A warm hello, and its reply.','`hala `wallaah. `hala `biik.'],
+['على راسي.','Gladly, at your service.','`9ala `raasi.'],
+['الله يستر.','God protect us.','allaah `yistir.'],
+['إن شاء الله خير.','Hopefully it\'s something good.','in`shaallah `xeer.'],
+['يا شيخ! من جدك؟','No way! Are you serious?','ya `sheex! min `jiddak?']];
+
+const CORE=[['وش','what','`wish'],['ليش','why','`leesh'],['وين','where','`ween'],['شلون','how','sh`loon'],['الحين','now','il`7iin'],['إيه','yes','`Qiih'],['زين','good, fine','`zeen'],['مرة','very (Saudi)','`marra'],['وايد','a lot','`waayid'],['شوي','a little','sh`wayy'],['كذا','like this','`kidha'],['هذي','this (f)','`haadhi'],['حيل','very, really','`7eel'],['عادي','no problem, normal','`9aadi'],['ما عليه','it\'s okay, sorry','`ma 9a`leeh'],['يعني','I mean, so','`ya9ni'],['أبد','not at all','`Qabad'],['سوّى','did, made','`sawwa'],['لازم','must','`laazim'],['حيّاك الله','welcome','7ay`yaak allaah']];
+
+const PASS=['You understand at least 60 percent of an unseen Fnjan part without subtitles','You talk 10 minutes with the tutor with 3 or fewer Fusha switches','Your Anki deck has 400 or more Khaleeji sentences','You can use every grammar point of Units 1 to 12 without thinking about it'];
+
+const RES=[
+{k:'Main book, Weeks 1 to 12',h:'Colloquial Arabic of the Gulf, Clive Holes',p:'The course this phase follows, one unit a week. Dialogues, grammar notes, exercises with an answer key, and Gulf culture notes. Get the paperback or the ebook.',l:[['Book page',BOOK.page],['Free audio (MP3)',BOOK.audio]]},
+{k:'Listening, Weeks 1 to 5',h:'Saudi Arabic Lite (سعودي على خفيف)',p:'A podcast for intermediate learners of Saudi Arabic: 10 episodes of natural speech.',l:[['YouTube',yt('Saudi Arabic Lite سعودي على خفيف')],['Spotify',sp('Saudi Arabic Lite')]]},
+{k:'Listening, all phase',h:'Playaling, Gulf videos',p:'Short real-world clips with Arabic subtitles and a word-by-word dictionary. Filter by Saudi and by level.',l:[['Open Playaling',PLAY]]},
+{k:'Listening, Weeks 6 to 13',h:'Fnjan (فنجان), Thmanyah',p:'Long Saudi conversations, many on Islamic history and faith. Turn on YouTube\'s Arabic subtitles.',l:[['YouTube',yt('فنجان بودكاست')],['Thmanyah site','https://thmanyah.com/podcasts/fnjan/']]},
+{k:'Speaking, twice a week',h:'italki, Gulf Arabic tutors',p:'Book 3 trial lessons with Najdi or Riyadh tutors, then keep one. Bring the week\'s Holes unit and ask for conversation in dialect.',l:[['Find a tutor','https://www.italki.com/en/teachers/arabic-gulf']]},
+{k:'Memory, every day',h:'Anki',p:'Free flashcard app. One deck called "Khaleeji", one whole sentence per card. Use the Copy for Anki buttons.',l:[['Get Anki','https://apps.ankiweb.net/']]},
+{k:'Extra, Weeks 1 to 5',h:'Khawater 11 (خواطر), Ahmad Al-Shugairi',p:'30 short episodes on Islamic and social topics in Saudi speech mixed with Fusha.',l:[['YouTube',yt('خواطر 11 أحمد الشقيري')]]},
+{k:'Extra, Weeks 6 to 8',h:'Tash Ma Tash (طاش ما طاش)',p:'Classic Najdi comedy. Every episode is a separate story.',l:[['YouTube',yt('طاش ما طاش حلقة كاملة')]]},
+{k:'Extra, Weeks 9 to 12',h:'Saudi series on Netflix',p:'Takki and Masameer County (Najdi), AlKhallat+, and Tahir\'s House (Hijazi, for understanding only).',l:[['Takki',nf('Takki')],['Masameer County',nf('Masameer County')],['AlKhallat+',nf('AlKhallat')],['Tahir\'s House',nf('Tahir\'s House')]]}];
+
+
+
+const AUD={"عطني كيلو طماط لو سمحت.":"4953051954","جيب لي قهوة الله يخليك.":"f70d055b44","أبي درزن بيض وعلبة حليب.":"b40fdabcfe","شوي سكر بس.":"f97211ea29","مشكور، الله يعطيك العافية.":"532d322201","تكفى ساعدني.":"79581743b8","السوق زحمة اليوم.":"1b841b65e5","جلست في الرياض يومين.":"5f987ecf61","عندي أخوين وأخت.":"0ce4e935d5","المدرسين وصلوا الصبح.":"506061cd1a","شريت ثلاث كتب.":"c9e42269b6","الكتاب بعشرين ريال.":"d67565f526","بكم هذا الثوب؟":"ca1a20a612","غالي مرة، آخر سعر كم؟":"72210f265e","عطني ثنين لو سمحت.":"60cbf216ab","صباح الخير، شلونك؟":"bc3a813807","الحمد لله، بخير. وإنت؟":"f2abf03892","هلا والله، حيّاك الله.":"525221cb09","الجو حار مرة اليوم.":"15f1f9de66","عندي سيارة جديدة.":"34c1687847","أنقرة باردة في الشتا.":"ed0bdaf816","أنا إثيوبي، وأمي إثيوبية.":"2558ee920c","المطعم الجديد زين.":"4ceac8a681","البيوت هنا غالية.":"4e7872dc23","كم الساعة الحين؟":"aca5728fc8","الساعة أربع ونص.":"6a5d48fb28","كم عمرك؟":"7613eaaaa8","مين هذا الرجّال؟":"1b3cd6f08f","وش اسمك؟ ووين ساكن؟":"d409c77463","المحاضرة الساعة ثمان الصبح.":"93662771c0","الجوال فوق الطاولة.":"ae6516ceff","المسجد جنب الجامعة.":"02e5a792d8","أمس درست ثلاث ساعات.":"ea63b089d2","وصلنا البيت متأخرين.":"2e991a9348","وين حطيت المفتاح؟":"9ebf4358c9","ما فهمت وش قال.":"0b45ecb182","رحت السوق مع ربعي.":"5ec1b2daec","شفت الحلقة الجديدة من فنجان؟":"e970bf93a6","قال إنه بيجي بكرة.":"8e20a81cc3","سألني إذا أتكلم عربي.":"53da1434a2","ما جيت عشان كنت تعبان.":"9354a2e8fe","كليت كبسة اليوم.":"a5963d1110","هذا بيت أخوي.":"8748c442d3","الرياض أكبر من أنقرة.":"a59a14628e","هذا أحسن مطعم في الحي.":"af091e2f22","جوالي أقدم من جوالك.":"20caaec8bf","وين أهلك ساكنين؟":"a2a2918d42","القهوة السعودية أحلى شي.":"573636d628","لما وصلت، كلمت أمي.":"316785f2a2","قبل ما تنام، صلّ الوتر.":"a31de66cb5","نسيت جوالي في البيت.":"6af8453d8a","مشينا لين المسجد.":"aa18a4f042","بعد ما خلّصت الدوام رحت النادي.":"2b559b0a79","هذي ثاني مرة أجي الرياض.":"aaaa421ca3","الكتاب اللي شريته أمس حلو.":"7feb9aff52","هذولا ربعي من الجامعة.":"7499cc5578","هو مو هنا، طلع.":"bde2db1894","ماني فاضي اليوم.":"7b4c58f26d","ما أحد جا.":"3b68ef1dad","فيه أحد هنا؟":"02942e6e01","كل يوم أروح الجامعة الصبح.":"707a818883","وش تسوّي بعد الدوام؟":"f96a4d278a","قاعد أذاكر الحين، أكلمك بعدين.":"09c37a1b1b","بكرة بروح المكتبة إن شاء الله.":"f4cd11ea83","ما أعرف وش يقول.":"c154a04064","هم يجون الساعة ثمان.":"0e9eeed085","أبي أروح، بس لازم أخلّص الشغل.":"ca78b39af6","أقدر أسألك سؤال؟":"0e4a348dc0","خلّنا نشرب قهوة.":"8526fd665b","لا تنسى الموعد بكرة.":"0f12cd288b","لا تشيل هم.":"1bb766bcd0","ممكن تساعدني؟ أبشر!":"806c274e50","يعطيك العافية. الله يعافيك.":"d9e1cc2034","حيّاك الله. الله يحييك.":"cbe92c0f3d","مشكور. العفو، ولا عليك.":"b46e1b609b","هلا والله. هلا بك.":"18b1bcc181","على راسي.":"85fa6025b8","الله يستر.":"ad6cf8745a","إن شاء الله خير.":"81e1f72629","يا شيخ! من جدك؟":"e441288b97","وش":"eee7a6192d","ليش":"91992f7a28","وين":"0aaf4e1e36","شلون":"21dca90119","الحين":"f7c5387559","إيه":"c6d6d2bac5","زين":"c123587960","مرة":"aa2bddee89","وايد":"5b56ac3dc7","شوي":"09ccba52d2","كذا":"56696ef306","هذي":"a1a14960b6","حيل":"7fb6a55178","عادي":"a78a0bf7fa","ما عليه":"466601f796","يعني":"befa0913ac","أبد":"f21e1b9f82","سوّى":"e0e99967cc","لازم":"a1e2855921","حيّاك الله":"1a81da8b31"};
+const BL=[['learn','Learn','20 min'],['listen','Listen and shadow','25 min'],['speak','Speak','15 min'],['extra','Extra watch','optional']];
+const KEY='khaleeji-p1-v2';
+let S={done:{},day:1};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.data&&hot.data.done)S=hot.data;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const txt=s=>esc(s).replace(/([\u0600-\u06FF][\u0600-\u06FF\u064B-\u0652\s،؟\/\.\-!]*[\u0600-\u06FF؟!\.]?)/g,'<span class="ar" lang="ar">$1</span>');
+const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg>';
+const PLAYI='<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>';
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const wkOf=d=>Math.min(12,Math.floor((d-1)/7));
+const nBlocks=d=>d>84?1:4;
+const keysOf=d=>d>84?['d'+d+'-task']:BL.map(b=>'d'+d+'-'+b[0]);
+const doneCount=d=>keysOf(d).filter(k=>S.done[k]).length;
+const fullDay=d=>doneCount(d)===nBlocks(d);
+const ABASE=location.pathname.indexOf('/arabic')===0?'/arabic/audio/':'audio/';
+
+function exList(ex){return '<ul class="ex">'+ex.map(([a,e])=>'<li><button class="play" data-say="'+esc(a)+'" aria-label="Play">'+PLAYI+'</button><span class="t"><span class="a ar" lang="ar">'+esc(a)+'</span><span class="e">'+esc(e)+'</span></span></li>').join('')+'</ul>';}
+function linkBtn(o,label){if(!o||!o.u)return '';return '<a class="go" href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(label||'Open')+'</a>'+(o.u2?'<a class="go alt" href="'+esc(o.u2)+'" target="_blank" rel="noopener">Spotify</a>':'');}
+function drillHtml(dr){if(!dr||!dr.length)return '';return '<details class="drill"><summary>Drill: say it, then tap to check</summary><ol>'+dr.map(([q,a])=>'<li>'+esc(q)+'<details><summary style="min-height:36px;font-weight:400;color:var(--soft)">Show answer</summary><span class="ans">'+txt(a)+'</span></details></li>').join('')+'</ol></details>';}
+
+function renderDay(){
+ const d=S.day,w=wkOf(d),wk=W[w];
+ $('dTitle').innerHTML='Day '+d+'<small>Week '+(w+1)+(wk.u?', Holes Unit '+wk.u:'')+': '+esc(wk.t)+'</small>';
+ let h='';
+ if(d>84){
+  const t=wk.tasks[d-85];
+  h+='<div class="tasklist"><div class="task"><button class="chk" data-k="d'+d+'-task" aria-pressed="'+!!S.done['d'+d+'-task']+'" aria-label="Mark done">'+CHECK+'</button><p>'+esc(t)+'</p></div></div>';
+  if(d===90)h+='<h3 style="margin-top:26px">You pass Phase 1 when</h3><div class="tasklist">'+PASS.map((p,i)=>'<div class="task"><button class="chk" data-k="pass-'+i+'" aria-pressed="'+!!S.done['pass-'+i]+'" aria-label="Mark passed">'+CHECK+'</button><p>'+esc(p)+'</p></div>').join('')+'</div><p class="note">Not all four yet? Repeat Weeks 11 and 12, then take the test again.</p>';
+  $('dBody').innerHTML=h;return;
+ }
+ const i=(d-1)%7,r=wk.d[i],tutor=/^Tutor/.test(r[1]),test=/^Weekly test/.test(r[1]);
+ if(tutor)h+='<span class="tag">Tutor day</span>';if(test)h+='<span class="tag" style="background:var(--sun);color:#1b1206">Review day</span>';
+ h+='<div class="blocks">';
+ const blk=(b,body)=>'<div class="blk '+b[0]+'"><div class="bh"><button class="chk" data-k="d'+d+'-'+b[0]+'" aria-pressed="'+!!S.done['d'+d+'-'+b[0]]+'" aria-label="Mark '+b[1]+' done">'+CHECK+'</button><h3>'+b[1]+'<span>'+b[2]+'</span></h3></div><div class="bb">'+body+'</div></div>';
+ let L='<div class="bookbox"><b>Book: '+esc(BOOK.title)+'</b>'+esc(bookDays(wk.u)[i])+'.<br><a class="go" href="'+esc(BOOK.audio)+'" target="_blank" rel="noopener">Book audio (free)</a></div>';
+ L+='<p class="focus">This week\'s notes</p><ul class="gram">'+wk.g.map(g=>'<li>'+txt(g)+'</li>').join('')+'</ul>';
+ L+='<p class="note">Play each sentence, then say it out loud 3 times.</p>'+exList(wk.ex)+drillHtml(wk.drill)+'<button class="copy" data-copy="'+w+'">Copy this week for Anki</button>';
+ if(w===0&&(i===0||i===6))L+='<p class="focus" style="margin-top:18px">The 20 core words</p>'+exList(CORE);
+ h+=blk(BL[0],L);
+ const li=r[0];
+ h+=blk(BL[1],'<p class="focus">'+txt(li.t)+'</p>'+(li.u?linkBtn(li,'Open episode'):'<p class="note">Use the clip from this week you found hardest.</p>')+'<ol class="steps"><li>Listen once with no text. Note what you caught.</li><li>Listen with Arabic subtitles. Add new phrases to Anki.</li><li>Shadow: pause after each sentence and repeat it, copying speed and tune.</li></ol>');
+ h+=blk(BL[2],'<p class="prompt">'+txt(r[1])+'</p>'+(tutor?'<p class="note">On italki. Bring this week\'s Holes unit and ask the tutor to correct every Fusha form you use.</p>':'<p class="note">Record it as a voice note on your phone. Use this week\'s sentences.</p>'));
+ const x=r[2];
+ h+=blk(BL[3],'<p class="focus">'+txt(x.t)+'</p>'+(x.u?linkBtn(x,'Watch'):'')+'<p class="note">Instead of English watching today. Arabic subtitles or none.</p>');
+ h+='</div>';
+ $('dBody').innerHTML=h;
+}
+
+function renderDays(){
+ $('allDays').innerHTML=W.map((wk,w)=>{const s=w*7+1,e=w===12?90:s+6;let c='';for(let d=s;d<=e;d++){const p=Math.round(doneCount(d)/nBlocks(d)*100);c+='<button class="cell'+(p===100?' full':'')+(d===S.day?' cur':'')+'" data-day="'+d+'" aria-label="Day '+d+', '+p+' percent done">'+d+'<span class="p"><i style="width:'+p+'%"></i></span></button>';}return '<div class="wk"><h3>Week '+(w+1)+' <span>'+(wk.u?'Unit '+wk.u+': ':'')+esc(wk.t)+'</span></h3><div class="grid">'+c+'</div></div>';}).join('');
+ const passed=PASS.every((_,i)=>S.done['pass-'+i]);
+ const P=[['Phase 2: Native speed','Months 4 to 6. Holes Units 13 to 20, full Fnjan episodes, Saudi YouTube and series without subtitles.'],['Phase 3: Real conversations','Months 7 to 9. Free talk with Saudis, religious Q&A in dialect, work and study topics.'],['Phase 4: Polish and widen','Months 10 to 12. Idioms and humour; understanding Kuwaiti, Emirati and Hijazi speakers.']];
+ $('locked').innerHTML='<h3 style="margin:0">Next phases</h3>'+P.map(p=>'<div class="lk">'+LOCK+'<div><h4>'+p[0]+'</h4><p>'+p[1]+'</p><p>'+(passed?'Phase 1 passed. Ask Claude to build Phase 2.':'Locked until you pass the Day 90 test.')+'</p></div></div>').join('');
+}
+
+function renderTop(){
+ let tot=0,dn=0,full=0;for(let d=1;d<=90;d++){tot+=nBlocks(d);dn+=doneCount(d);if(fullDay(d))full++;}
+ const pct=Math.round(dn/tot*100);
+ $('mDay').textContent=S.day;$('mDone').textContent=full;$('mPct').textContent=pct+'%';$('barFill').style.width=pct+'%';
+ const passed=PASS.every((_,i)=>S.done['pass-'+i]);
+ const ph=[['Phase 1','Months 1 to 3'],['Phase 2','Months 4 to 6'],['Phase 3','Months 7 to 9'],['Phase 4','Months 10 to 12']];
+ $('phases').innerHTML=ph.map((p,i)=>'<div class="ph '+(i===0?'on':'lock')+'">'+(i?LOCK:'')+'<b>'+p[0]+'</b>'+p[1]+(i===0?'':(i===1&&passed?', ready':', locked'))+'</div>').join('');
+}
+
+function renderPB(){
+ const q=($('q').value||'').trim().toLowerCase();
+ const m=([a,e])=>!q||a.includes(q)||e.toLowerCase().includes(q);
+ let h='';const core=CORE.filter(m);if(core.length)h+='<h3>The 20 core words</h3>'+exList(core);
+ const ex2=EXPR.filter(m);if(ex2.length)h+='<h3>Everyday expressions and their replies</h3>'+exList(ex2);
+ W.forEach((wk,w)=>{const ex=wk.ex.filter(m);if(ex.length)h+='<h3>Week '+(w+1)+', Unit '+wk.u+': '+esc(wk.t)+'</h3>'+exList(ex)+'<button class="copy" data-copy="'+w+'">Copy Week '+(w+1)+' for Anki</button>';});
+ $('pbList').innerHTML=h||'<p class="note">No phrase matches that search.</p>';
+}
+
+function renderRes(){
+ $('resList').innerHTML=RES.map(r=>'<div class="rc"><span class="k">'+esc(r.k)+'</span><h4>'+esc(r.h)+'</h4><p>'+esc(r.p)+'</p><div>'+r.l.map(([t,u])=>'<a class="go" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>').join('')+'</div></div>').join('');
+}
+
+function renderAll(){renderTop();renderDay();renderDays();}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600);}
+
+const player=new Audio();player.preload='none';
+function speakFallback(s){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u);}catch(e){toast('Audio could not play here.');}}
+function say(s){const id=AUD[s];if(!id){speakFallback(s);return;}
+ player.src=ABASE+id+'.mp3';const p=player.play();if(p&&p.catch)p.catch(()=>speakFallback(s));}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.k){const k=b.dataset.k;S.done[k]=!S.done[k];if(!S.done[k])delete S.done[k];b.setAttribute('aria-pressed',!!S.done[k]);save();renderTop();renderDays();if(fullDay(S.day)&&S.day<90&&k.startsWith('d'))toast('Day '+S.day+' done. Well done!');return;}
+ if(b.dataset.say){say(b.dataset.say);return;}
+ if(b.dataset.day){S.day=+b.dataset.day;save();location.hash='today';renderAll();scrollTo(0,0);return;}
+ if(b.dataset.copy!==undefined){const ex=W[+b.dataset.copy].ex;const tsv=ex.map(([a,en])=>a+'\t'+en).join('\n');try{navigator.clipboard.writeText(tsv).then(()=>toast('Copied '+ex.length+' cards. Paste into a .txt file and import it into Anki.'),()=>toast('Copy was blocked here.'));}catch(err){toast('Copy was blocked here.');}return;}
+ if(b.id==='prev'&&S.day>1){S.day--;save();renderAll();}
+ if(b.id==='next'&&S.day<90){S.day++;save();renderAll();}
+});
+$('q').addEventListener('input',renderPB);
+
+const VIEWS=['today','days','phrases','resources','how'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));}
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>{const rows=[];for(let d=1;d<=84;d++){const w=wkOf(d),r=W[w].d[(d-1)%7];rows.push({Day:String(d),Book:bookDays(W[w].u)[(d-1)%7],Listen:r[0].t+(r[0].u?' '+r[0].u:''),Speak:r[1],Extra:r[2].t+(r[2].u?' '+r[2].u:''),Done:doneCount(d)+'/4'});}e.detail.setRows('#allDays',rows);});
+
+renderAll();renderPB();renderRes();route();
+
+}
+</script>
+</body>
+</html>
