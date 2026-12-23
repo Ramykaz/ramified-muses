@@ -263,6 +263,14 @@
       "destination": "/prep/math/index.html"
     },
     {
+      "source": "/haci-murat",
+      "destination": "/haci-murat/index.html"
+    },
+    {
+      "source": "/haci-murat/",
+      "destination": "/haci-murat/index.html"
+    },
+    {
       "source": "/arabic",
       "destination": "/arabic/index.html"
     },

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacı Murat: the thistle on the road home</title>
+<meta name="claude:search" content="A visual book review of Tolstoy's Hadji Murat laid out as a road you walk along sideways, stop by stop. Each watercolor wildflower from the novel's opening page appears by the roadside with its English, Turkish, Russian and Latin names and Tolstoy's line, then the crimson thistle and the crushed thistle on a black ploughed field, and an essay on how the thistle stands for Hacı Murat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('rm_theme')==='night')document.documentElement.dataset.theme='night'}catch(e){}</script>
+<style>
+:root{--bg:#f5f4ec;--ink:#1c1a14;--muted:#7e7a6c;--line:#d4d0c4;--card:#fff;--bar:#efeeea;--acc:#3f7d20;--dot:#8db87a;--soil:#cdb994;--mono:'Space Mono','Courier New',monospace;--serif:'Crimson Pro',Georgia,serif}
+:root[data-theme=night],:root[data-theme=dark],body.night{--bg:#0e0d0a;--ink:#d9d4c5;--muted:#8a8571;--line:#2a2822;--card:#16150f;--bar:#1e1c16;--acc:#9ae66e;--dot:#5f8a4a;--soil:#2b2720}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.6 var(--serif);-webkit-font-smoothing:antialiased;transition:background-color 1.2s,color 1.2s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%231c1a14' fill-opacity='0.1'%3E%3Cpolygon points='12,8 13,10.6 15.8,10.8 13.6,12.5 14.4,15.2 12,13.7 9.6,15.2 10.4,12.5 8.2,10.8 11,10.6'/%3E%3Cpolygon points='36,32 37,34.6 39.8,34.8 37.6,36.5 38.4,39.2 36,37.7 33.6,39.2 34.4,36.5 32.2,34.8 35,34.6'/%3E%3Ccircle cx='36' cy='12' r='0.9'/%3E%3Ccircle cx='12' cy='36' r='0.9'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme=night] body,:root[data-theme=dark] body,body.night{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpolygon points='12,8 13,10.6 15.8,10.8 13.6,12.5 14.4,15.2 12,13.7 9.6,15.2 10.4,12.5 8.2,10.8 11,10.6'/%3E%3Cpolygon points='36,32 37,34.6 39.8,34.8 37.6,36.5 38.4,39.2 36,37.7 33.6,39.2 34.4,36.5 32.2,34.8 35,34.6'/%3E%3Ccircle cx='36' cy='12' r='0.9'/%3E%3Ccircle cx='12' cy='36' r='0.9'/%3E%3C/g%3E%3C/svg%3E")}
+a{color:inherit}img{display:block;max-width:100%}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);border-bottom:4px solid var(--acc);font:13px/1 var(--mono);z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent)}
+.top a{text-decoration:none;color:var(--muted)}.top a:hover{color:var(--ink)}
+.top b{color:var(--ink);font-size:14px}
+.top nav{display:flex;gap:18px;align-items:center}
+#nox{font:italic 13px var(--mono);color:var(--muted);background:none;border:0;padding:8px 4px;cursor:pointer}
+</style>
+<header class="top">
+  <a href="/"><b>ramadan.sh</b></a>
+  <nav><a href="/blog">← writing</a><button id="nox" type="button">nox</button></nav>
+</header>
+
+<style>
+.stage{position:relative;overflow:hidden}
+.horizon{position:absolute;left:0;right:0;top:0;height:58%;overflow:hidden;-webkit-mask:linear-gradient(#000 45%,transparent 96%);mask:linear-gradient(#000 45%,transparent 96%);pointer-events:none}
+.horizon img{position:absolute;top:0;left:0;height:100%;width:auto;min-width:150%;max-width:none;object-fit:cover;object-position:50% 42%;transition:opacity 1.4s;will-change:transform}
+.horizon #win{opacity:0}
+body.night .horizon #sum{opacity:0}body.night .horizon #win{opacity:.85;filter:brightness(.7)}
+:root[data-theme=night] .horizon #sum,:root[data-theme=dark] .horizon #sum{filter:brightness(.55) saturate(.8)}
+.road{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.road::-webkit-scrollbar{display:none}
+.stop{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(16px,3vh,32px) clamp(60px,8vw,120px) 0;height:100%}
+.pic{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.pic .pl{position:relative;height:var(--h,80%);display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 100%;opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.stop.here .pl,.stop.seen .pl{opacity:1;transform:none}
+.pl>img{height:100%;width:auto;max-width:100%;object-fit:contain;transform-origin:50% 100%}
+.stop.here .pl>img.sway{animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{rotate:-1deg}50%{rotate:1deg}}
+.pic .grass{position:absolute;left:-12%;width:124%;max-width:none;bottom:-3px;pointer-events:none;z-index:2;transition:filter 1.2s}
+body.night .pic .grass{filter:brightness(.35) saturate(.6)}
+.pair{position:relative;height:100%}
+.pair img{height:100%;width:auto;max-width:none}
+.pair img+img{position:absolute;left:0;bottom:0;opacity:0}
+.card{align-self:center;max-height:calc(100% - 32px);overflow-y:auto;background:var(--card);border-radius:16px;box-shadow:0 2px 10px rgba(28,26,20,.07),0 1px 2px rgba(28,26,20,.05);transition:background-color 1.2s;scrollbar-width:thin}
+.card,.card .bar{transition:none!important}
+.card .bar{position:sticky;top:0;background:var(--bar);height:34px;display:flex;gap:9px;align-items:center;padding:0 22px;transition:background-color 1.2s}
+.card .bar i{width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.card .body{padding:22px 28px 24px}
+.card h2{font:700 clamp(21px,2.4vw,27px)/1.15 var(--mono);margin:0 0 12px}
+.names{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 16px}
+.names dd{margin:0;color:var(--ink)}.names .lat{font:italic 16px var(--serif)}
+.q{font:clamp(19px,1.9vw,21px)/1.45 var(--serif);margin:0 0 14px;padding-left:16px;border-left:3px solid var(--acc)}
+.card p{margin:0 0 .8em}.card p:last-child{margin-bottom:0}
+.solo{grid-template-columns:minmax(0,1fr);justify-items:center}
+.solo .card{width:min(680px,100%)}
+.kicker{font:13px var(--mono);color:var(--muted);margin:0 0 6px}
+.title h1{font:700 clamp(38px,6vw,56px)/1.05 var(--mono);margin:0 0 10px}
+.title .sub{font:italic clamp(19px,2.2vw,23px)/1.4 var(--serif);color:var(--muted);margin:0 0 16px}
+.chip{display:inline-block;background:var(--acc);color:var(--bg);font:700 12px/1 var(--mono);padding:10px 16px;border-radius:999px;letter-spacing:.04em;margin-bottom:16px}
+.go{font:13px var(--mono);color:var(--acc)}
+.sig{font:italic 19px var(--serif);color:var(--muted)}
+.petal{position:absolute;width:16px;pointer-events:none;z-index:3}
+.dusk{position:absolute;inset:0 -10%;background:radial-gradient(ellipse at 50% 60%,rgba(214,110,90,.25),transparent 62%);opacity:0;transition:opacity 4s;pointer-events:none}
+.bq{position:relative;height:84%;aspect-ratio:3/4}
+.bq img{position:absolute;left:50%;bottom:6%;transform-origin:50% 100%;translate:-50% 0}
+.bq .tie{position:absolute;left:50%;bottom:16%;width:12%;height:3%;translate:-50% 0;background:var(--acc);border-radius:3px;z-index:20}
+#tug .th{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;translate:-50% 0;transform-origin:50% 100%}
+#tug .hand{position:absolute;bottom:-1%;left:50%;height:46%;width:auto;max-width:none;translate:-36% 0;z-index:2}
+#tug .torn{position:absolute;bottom:6%;left:50%;height:62%;width:auto;max-width:none;translate:-50% 0;opacity:0;rotate:-24deg}
+.stop.here #tug .th{animation:tug .2s linear 6}
+@keyframes tug{50%{rotate:1.8deg;translate:-50% -4px}}
+.lines p{opacity:.15;transition:opacity .8s}
+.stop.here .lines p,.stop.seen .lines p{opacity:1}
+.stop.here .lines p:nth-child(2){transition-delay:.8s}.stop.here .lines p:nth-child(3){transition-delay:1.6s}.stop.here .lines p:nth-child(4){transition-delay:2.4s}.stop.here .lines p:nth-child(5){transition-delay:3.2s}.stop.here .lines p:nth-child(6){transition-delay:4s}
+#crushed{height:100%;width:auto;max-width:none;transform-origin:50% 96%;transform:rotate(36deg) scaleY(.5);transition:transform 3.2s cubic-bezier(.3,.1,.2,1) .6s}
+.stop.here #crushed,.stop.seen #crushed{transform:rotate(-5deg)}
+.big{font:clamp(21px,2.4vw,26px)/1.4 var(--serif)}
+.big em{font-style:normal;color:#c9586f}
+.nav{position:absolute;top:50%;translate:0 -50%;z-index:6;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:18px var(--mono);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:opacity .3s,background-color 1.2s}
+.nav:hover{border-color:var(--acc);color:var(--acc)}
+.nav[disabled]{opacity:0;pointer-events:none}
+#prev{left:clamp(6px,1.4vw,24px)}#next{right:clamp(6px,1.4vw,24px)}
+@media (max-width:820px),(max-aspect-ratio:4/5){
+ .stop{grid-template-columns:minmax(0,1fr);grid-template-rows:38% minmax(0,1fr);gap:10px;padding:10px 16px 62px}
+ .solo{grid-template-rows:minmax(0,1fr)}
+ .card{align-self:start;max-height:calc(100% - 12px)}
+ .card .body{padding:16px 18px 18px}
+ .horizon{height:34%}
+ .nav{top:auto;bottom:10px;translate:none;width:44px;height:44px}
+ .stop .pic{order:0}
+}
+</style>
+<main class="stage" id="stage">
+  <div class="horizon"><img id="sum" src="img/field.webp" alt=""><img id="win" src="img/blackfield.webp" alt=""></div>
+  <div class="road" id="road">
+
+    <section class="stop solo title" data-label="Start">
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <span class="chip">WRITING</span>
+        <h1>Hacı Murat</h1>
+        <p class="sub">The thistle on the road home: a walk through the first page of Tolstoy's last novel.</p>
+        <p>I just finished <i>Hacı Murat</i>. Before the story even starts, Tolstoy takes you on a short walk home through the fields in July. He names every flower he picks on the way. Then he finds a thistle he can't pick.</p>
+        <p>I couldn't stop thinking about that page, so here it is again, walked slowly. One flower at a time, until the thistle, and then the man the thistle stands for.</p>
+        <p class="q">I was coming home through the fields. It was the very middle of summer. The meadows had been mown, and they were just about to reap the rye.</p>
+        <p class="go">walk with → or swipe</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Clover" data-icon="clover">
+      <div class="pic"><div class="pl" style="--h:64%"><img class="sway" src="img/clover.webp" alt="Red, white and pink clover"></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Clover</h2>
+        <dl class="names"><dt>tr</dt><dd>üçgül</dd><dt>ru</dt><dd>кашка</dd><dt>lat</dt><dd class="lat">Trifolium</dd></dl>
+        <p class="q">"There is a lovely assortment of flowers at that time of year: red, white and pink clover, fragrant and fluffy."</p>
+        <p>He starts with the softest thing in the field. The first two words he gives a flower are about smell and touch, not colour.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Daisy" data-icon="daisy">
+      <div class="pic"><div class="pl" style="--h:52%"><img class="sway" src="img/daisy.webp" alt="Small white daisies with pink tips"></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Daisy</h2>
+        <dl class="names"><dt>tr</dt><dd>koyungözü</dd><dt>ru</dt><dd>маргаритки</dd><dt>lat</dt><dd class="lat">Bellis perennis</dd></dl>
+        <p class="q">"Impudent daisies."</p>
+        <p>"Impudent" is a strange word for a flower this small, but you know what he means. Daisies come up everywhere, even where nobody asked for them.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Ox-eye daisy" data-icon="oxeye" id="oxeye">
+      <div class="pic"><div class="pl" style="--h:80%"><img class="sway" src="img/oxeye.webp" alt="A single ox-eye daisy"></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Ox-eye daisy</h2>
+        <dl class="names"><dt>tr</dt><dd>büyük papatya</dd><dt>ru</dt><dd>любишь-не-любишь</dd><dt>lat</dt><dd class="lat">Leucanthemum vulgare</dd></dl>
+        <p class="q">"Milk-white 'loves me, loves me not' with a bright yellow centre and their musty, spicy stink."</p>
+        <p>Tolstoy doesn't use the flower's proper name. He calls it by the game children play with it, pulling the petals off one by one. And he doesn't pretend it smells nice.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Yellow rocket" data-icon="rocket">
+      <div class="pic"><div class="pl" style="--h:74%"><img class="sway" src="img/rocket.webp" alt="Yellow rocket"></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Yellow rocket</h2>
+        <dl class="names"><dt>tr</dt><dd>nicarotu</dd><dt>ru</dt><dd>сурепка</dd><dt>lat</dt><dd class="lat">Barbarea vulgaris</dd></dl>
+        <p class="q">"Yellow wintercress with its honey smell."</p>
+        <p>A field weed, and he still describes it by its smell. Honey.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Bellflower" data-icon="bellflower">
+      <div class="pic"><div class="pl" style="--h:92%"><img class="sway" src="img/bellflower.webp" alt="Lilac and white bellflowers"></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Bellflower</h2>
+        <dl class="names"><dt>tr</dt><dd>çan çiçeği</dd><dt>ru</dt><dd>колокольчики</dd><dt>lat</dt><dd class="lat">Campanula</dd></dl>
+        <p class="q">"Tall-standing lilac and white bellflowers, shaped like tulips."</p>
+        <p>"Tall-standing." He gives them posture, the way you would describe a person.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Vetch" data-icon="vetch">
+      <div class="pic"><div class="pl" style="--h:46%"><img class="sway" src="img/vetch.webp" alt="Creeping vetch"></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Creeping vetch</h2>
+        <dl class="names"><dt>tr</dt><dd>kuş fiği</dd><dt>ru</dt><dd>ползучие горошки</dd><dt>lat</dt><dd class="lat">Vicia cracca</dd></dl>
+        <p class="q">"Creeping vetch."</p>
+        <p>The shortest entry on the list, two words in Russian. Not every flower gets a sentence.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Scabious" data-icon="scabious">
+      <div class="pic"><div class="pl" style="--h:66%"><img class="sway" src="img/scabious.webp" alt="Yellow, red, pink and lilac scabious"></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Scabious</h2>
+        <dl class="names"><dt>tr</dt><dd>uyuz otu</dd><dt>ru</dt><dd>скабиозы</dd><dt>lat</dt><dd class="lat">Scabiosa, Knautia</dd></dl>
+        <p class="q">"Neat scabious: yellow, red, pink and lilac."</p>
+        <p>"Neat" is the word to remember. These are tidy flowers. The thistle will be the opposite.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Plantain" data-icon="plantain">
+      <div class="pic"><div class="pl" style="--h:76%"><img class="sway" src="img/plantain.webp" alt="Plantain with a pink flower spike"></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Plantain</h2>
+        <dl class="names"><dt>tr</dt><dd>sinirotu</dd><dt>ru</dt><dd>подорожник</dd><dt>lat</dt><dd class="lat">Plantago media</dd></dl>
+        <p class="q">"Plantain, with its faintly pink down and its faint, pleasant smell."</p>
+        <p>Its Russian name means "the one by the road". It is the plant everybody walks over, and Tolstoy still stops to notice its pink down.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Cornflower" data-icon="cornflower-young" id="corn">
+      <div class="pic"><div class="dusk"></div><div class="pl" style="--h:76%"><div class="pair"><img src="img/cornflower-young.webp" alt="A bright blue cornflower"><img src="img/cornflower-old.webp" alt=""></div></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Cornflower</h2>
+        <dl class="names"><dt>tr</dt><dd>peygamber çiçeği</dd><dt>ru</dt><dd>васильки</dd><dt>lat</dt><dd class="lat">Centaurea cyanus</dd></dl>
+        <p class="q">"Cornflowers, bright blue in the sun and in their youth, and pale blue and reddening in the evening and in old age."</p>
+        <p>The only flower that gets a whole life: young and bright, then pale and red. This is where the page starts thinking about time, and about getting old. Stay here a moment and watch it turn.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Bindweed" data-icon="bindweed-fresh" id="bind">
+      <div class="pic"><div class="pl" style="--h:58%"><div class="pair"><img src="img/bindweed-fresh.webp" alt="Pink and white bindweed flowers"><img src="img/bindweed-wilted.webp" alt=""></div></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Bindweed</h2>
+        <dl class="names"><dt>tr</dt><dd>tarla sarmaşığı</dd><dt>ru</dt><dd>повилика</dd><dt>lat</dt><dd class="lat">Convolvulus arvensis</dd></dl>
+        <p class="q">"And the tender, almond-scented flowers of the bindweed, which wilt at once."</p>
+        <p>The list ends on the weakest flower of all. It wilts the moment you pick it.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="The bouquet">
+      <div class="pic"><div class="pl" style="--h:100%"><div class="bq" id="bq"></div></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>The bouquet</h2>
+        <p class="q">"I had gathered a big bouquet of different flowers and was walking home."</p>
+        <p>Ten kinds of flower, and every one of them came off its stem without a fight. That is what makes a bouquet: things that give in easily and look nice together.</p>
+        <p>Keep the bouquet in your hand. Something is waiting in the ditch.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="The Tatar" data-icon="thistle">
+      <div class="pic"><div class="pl" style="--h:94%"><img class="sway" src="img/thistle.webp" alt="A tall crimson thistle in full bloom"></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Thistle, the "Tatar"</h2>
+        <dl class="names"><dt>tr</dt><dd>devedikeni</dd><dt>ru</dt><dd>репей «татарин»</dd><dt>lat</dt><dd class="lat">probably Onopordum acanthium</dd></dl>
+        <p class="q">"I noticed in a ditch a wonderful crimson thistle in full bloom, of the kind we call the 'Tatar'. The mowers carefully cut around it, and when one is mown by accident they throw it out of the hay so as not to prick their hands."</p>
+        <p>Look at how the peasants treat it. They don't fight it. They mow around it. It is the one plant in the field everybody has learned to leave alone. Even its local name, "Tatar", marks it as a stranger.</p>
+        <p>Tolstoy decides he wants it in the middle of his bouquet.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Five minutes" data-icon="hand">
+      <div class="pic"><div class="pl" style="--h:94%"><div id="tug" style="position:relative;height:100%;aspect-ratio:.63"><img class="th" src="img/thistle.webp" alt="A hand wrapped in a handkerchief pulling the thistle"><img class="hand" src="img/hand.webp" alt=""><img class="torn" src="img/torn.webp" alt=""></div></div><img class="grass" src="img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Five minutes</h2>
+        <p class="q">"It pricked from every side, even through the handkerchief I had wrapped around my hand, and it was so terribly strong that I struggled with it for five minutes, tearing the fibres one by one."</p>
+        <p>He even has to chase off a bumblebee asleep inside it first. Then five minutes against one stem. And when he wins, he has nothing worth keeping: the stem is in rags, the flower isn't fresh any more, and it looks coarse next to the others.</p>
+        <p class="q">"I was sorry I had ruined, for nothing, a flower that had been beautiful in its place, and I threw it away. 'What energy and force of life,' I thought. 'How hard it defended itself, and how dearly it sold its life.'"</p>
+      </div></div>
+    </section>
+
+    <section class="stop solo" data-label="Black field">
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>The black field</h2>
+        <p class="q">"The road home ran across a fallow field of black earth, just ploughed. On both sides, and ahead up the slope, there was nothing but black, evenly furrowed soil."</p>
+        <p>The flowers are gone. Ploughing a field means turning every plant on it under, and this one has been done well. Nothing grows here. Tolstoy keeps looking for anything alive.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="The bush" data-icon="crushed">
+      <div class="pic"><div class="pl" style="--h:86%"><img id="crushed" src="img/crushed.webp" alt="The crushed thistle in black earth: one shoot torn off, one broken, one still standing"></div></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body lines">
+        <p class="q">"To the right of the road I saw a small bush. It was the same kind of 'Tatar' whose flower I had picked and thrown away for nothing."</p>
+        <p>"The bush had three shoots. One had been torn off, and the stump stuck out like a cut-off arm."</p>
+        <p>"On each of the other two there was a flower. They had once been red; now they were black. One stem was broken, and half of it hung down with a dirty flower at its end. The other, though smeared with black mud, still stood up."</p>
+        <p>"The whole bush had been run over by a wheel and had risen again afterwards, and so it stood crooked. But it stood."</p>
+        <p class="big">"What energy!" I thought. "Man has conquered everything, destroyed millions of plants, and <em>this one still won't give in.</em>"</p>
+      </div></div>
+    </section>
+
+    <section class="stop solo" data-label="The story">
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <p class="kicker">and here the novel begins</p>
+        <p class="q">"And I remembered an old Caucasian story, part of which I saw, part of which I heard from witnesses, and part of which I imagined."</p>
+        <p>Hacı Murat was a real man: an Avar commander, one of Imam Shamil's naibs, famous across the Caucasus for his raids and his courage. In 1851 he left Shamil and went over to the Russians. Tolstoy was a young soldier in the Caucasus that year and heard about it as it happened.</p>
+        <p>He wrote the novel almost fifty years later, between 1896 and 1904, as an old man, and never published it in his lifetime. It came out in 1912, after his death.</p>
+      </div></div>
+    </section>
+
+    <section class="stop solo" data-label="Between two sides">
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>He doesn't fit the bouquet</h2>
+        <p>This is where the thistle starts to make sense. Hacı Murat leaves Shamil because Shamil wants him dead. The Russians take him in, give him rooms, horses, gifts, and treat him like an honoured guest. But they never really trust him, and they won't help with the one thing he asks for: getting his family out. Shamil is holding his mother, his wives and his son, and threatens to blind the boy.</p>
+        <p>On one side is an imam, on the other a tsar. Tolstoy gives Nicholas I a chapter of his own, and it is one of the coldest things in the book. Both of them work like the plough: they turn everything under. Hacı Murat is useful to both and belongs to neither. Like the thistle in the bouquet, he is too rough for the people who wanted to hold him.</p>
+      </div></div>
+    </section>
+
+    <section class="stop solo" data-label="He doesn't give in">
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>He doesn't give in</h2>
+        <p>So he does the only thing left. He breaks away with a handful of his men to save his family himself. They are caught near flooded rice fields, cornered in a thicket, surrounded by soldiers and local militia.</p>
+        <p>He fights to the end. He is shot, falls, and gets up again. Shot again, and gets up again. Just like the bush that the wheel ran over and that lifted itself back up. Tolstoy slows the whole death down and lets you stay inside his head, and then steps back and shows the soldiers carrying his head back to the fort.</p>
+        <p>He loses. The thistle loses too. But neither of them gives in, and that is the whole point.</p>
+      </div></div>
+    </section>
+
+    <section class="stop solo" data-label="Back to the thistle" data-icon="thistle">
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Two thistles</h2>
+        <p>The very last sentence of the novel goes back to the field. Tolstoy says that this death is what the crushed thistle in the middle of the ploughed field reminded him of.</p>
+        <p>So the flower walk isn't decoration. It's a frame. The whole story sits between the thistle in the ditch and the thistle in the black field. Tolstoy saw the real bush first: in the summer of 1896 he wrote in his diary about a thistle standing alone on a ploughed field, and that it made him want to write about Hacı Murat. The book started from the plant.</p>
+      </div></div>
+    </section>
+
+    <section class="stop solo" data-label="End">
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Why this page</h2>
+        <p>Tolstoy could have opened with a battle. Instead he opens with a man picking flowers and failing to pick one. Ten soft flowers that are easy to take, and one that costs five minutes and a pricked hand and still isn't really taken.</p>
+        <p>When I closed the book, that is what stayed with me. It isn't about winning. The thistle loses and Hacı Murat loses. But they sell their lives dearly, and the man with the plough has to stop and look.</p>
+        <p class="sig">Ramadan, December 2026</p>
+        <p class="kicker">Tolstoy's text is translated here from the Russian original. <a href="/blog">← back to writing</a></p>
+      </div></div>
+    </section>
+
+  </div>
+  <button class="nav" id="prev" type="button" aria-label="Previous stop">←</button>
+  <button class="nav" id="next" type="button" aria-label="Next stop">→</button>
+</main>
+
+<style>
+.path{position:relative;height:64px;padding:0 clamp(24px,5vw,64px);z-index:5}
+.path .track{position:absolute;left:clamp(24px,5vw,64px);right:clamp(24px,5vw,64px);top:38px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--soil) 0 var(--cut),#2b2720 var(--cut) 100%);transition:background 1.2s}
+.path .track::after{content:"";position:absolute;inset:3px 0 auto;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.45) 0 8px,transparent 8px 18px)}
+.path .ms{position:absolute;inset:0 clamp(24px,5vw,64px)}
+.path button{position:absolute;bottom:14px;translate:-50% 0;height:44px;min-width:24px;display:flex;align-items:flex-end;justify-content:center;background:none;border:0;padding:0 2px;cursor:pointer;opacity:.45;transition:opacity .3s,transform .3s}
+.path button img{height:30px;width:auto;transform-origin:50% 100%}
+.path button i{width:9px;height:9px;border-radius:50%;background:var(--muted);margin-bottom:9px}
+.path button.done{opacity:.8}
+.path button.cur{opacity:1;transform:translateY(-4px) scale(1.25)}
+.path button:hover{opacity:1}
+#walker{position:absolute;top:34px;width:16px;height:16px;border-radius:50%;background:var(--acc);border:3px solid var(--bg);translate:-50% 0;transition:left .5s;left:0}
+@media (max-width:820px){.path button img{display:none}.path button{height:32px}.path button i{margin-bottom:4px}}
+</style>
+<nav class="path" id="path" aria-label="Stops along the road"><div class="track"></div><div class="ms" id="ms"><span id="walker"></span></div></nav>
+
+<script>
+{
+const road=document.getElementById('road'),stops=[...road.querySelectorAll('.stop')],ms=document.getElementById('ms'),walker=document.getElementById('walker');
+const sum=document.getElementById('sum'),win=document.getElementById('win'),prev=document.getElementById('prev'),next=document.getElementById('next');
+const N=stops.length,NIGHT=stops.findIndex(s=>s.dataset.label==='Black field');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pos=i=>(i/(N-1))*100;
+document.querySelector('.path .track').style.setProperty('--cut',pos(NIGHT-.5)+'%');
+
+/* milestones */
+ms.insertAdjacentHTML('beforeend',stops.map((s,i)=>`<button type="button" style="left:${pos(i)}%" data-i="${i}" aria-label="${s.dataset.label}" title="${s.dataset.label}">${s.dataset.icon?`<img src="img/${s.dataset.icon}.webp" alt="">`:'<i></i>'}</button>`).join(''));
+const btns=[...ms.querySelectorAll('button')];
+btns.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.i)));
+
+/* bouquet */
+const BQ=[['vetch',.5,-52],['bellflower',.98,-26],['rocket',.8,-15],['clover',.62,-6],['plantain',.84,6],['oxeye',.86,-1],['scabious',.6,16],['cornflower-young',.82,26],['daisy',.5,-34],['bindweed-fresh',.5,40]];
+document.getElementById('bq').innerHTML=BQ.map(([f,h,r],i)=>`<img src="img/${f}.webp" alt="" style="height:${h*80}%;rotate:${r}deg;z-index:${i}">`).join('')+'<i class="tie"></i>';
+
+/* theme */
+const root=document.documentElement,nox=document.getElementById('nox');
+const isN=()=>root.dataset.theme==='night'||root.dataset.theme==='dark';
+const setNox=()=>{nox.textContent=isN()?'lux':'nox'};
+nox.addEventListener('click',()=>{root.dataset.theme=isN()?'day':'night';try{localStorage.setItem('rm_theme',root.dataset.theme)}catch(e){}setNox()});
+setNox();
+
+let cur=-1;
+function go(i){i=Math.max(0,Math.min(N-1,i));road.scrollTo({left:i*road.clientWidth,behavior:reduce?'auto':'smooth'})}
+prev.addEventListener('click',()=>go(cur-1));next.addEventListener('click',()=>go(cur+1));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+
+/* vertical wheel walks the road, unless a card can still scroll */
+let lock=0;
+road.addEventListener('wheel',e=>{
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+  const c=e.target.closest('.card');
+  if(c&&c.scrollHeight>c.clientHeight+2){const down=e.deltaY>0;if((down&&c.scrollTop+c.clientHeight<c.scrollHeight-2)||(!down&&c.scrollTop>0))return}
+  e.preventDefault();const t=performance.now();if(t<lock||Math.abs(e.deltaY)<8)return;lock=t+750;go(cur+(e.deltaY>0?1:-1));
+},{passive:false});
+
+function horizon(f){
+  const vw=road.clientWidth;
+  const a=Math.min(1,f/(NIGHT-1)),b=Math.max(0,Math.min(1,(f-NIGHT)/Math.max(1,N-1-NIGHT)));
+  sum.style.transform=`translateX(${-a*Math.max(0,sum.offsetWidth-vw)}px)`;
+  win.style.transform=`translateX(${-b*Math.max(0,win.offsetWidth-vw)}px)`;
+}
+function arrive(i){
+  stops.forEach((s,k)=>{s.classList.toggle('here',k===i);if(k<i)s.classList.add('seen')});
+  btns.forEach((b,k)=>{b.classList.toggle('cur',k===i);b.classList.toggle('done',k<i)});
+  walker.style.left=pos(i)+'%';
+  prev.disabled=i===0;next.disabled=i===N-1;
+  document.body.classList.toggle('night',i>=NIGHT);
+  const s=stops[i];
+  if(s.id==='oxeye')petals(s);
+  if(s.id==='corn')turn(s,1500,5000,true);
+  if(s.id==='bind')turn(s,2200,2600,false);
+  if(s.querySelector('#tug'))tear(s);
+}
+function turn(s,delay,dur,dusk){
+  const [a,b]=s.querySelectorAll('.pair img');a.style.transition=b.style.transition='none';a.style.opacity=1;b.style.opacity=0;
+  const d=s.querySelector('.dusk');if(d){d.style.transition='none';d.style.opacity=0}
+  setTimeout(()=>{if(cur!==stops.indexOf(s))return;a.style.transition=b.style.transition=`opacity ${dur}ms ease`;a.style.opacity=0;b.style.opacity=1;if(d&&dusk){d.style.transition=`opacity ${dur}ms`;d.style.opacity=1}},reduce?0:delay);
+}
+function petals(s){
+  if(reduce)return;
+  const pic=s.querySelector('.pic'),img=s.querySelector('.pl img'),pr=pic.getBoundingClientRect(),ir=img.getBoundingClientRect();
+  const cx=ir.left-pr.left+ir.width/2,cy=ir.top-pr.top+ir.width*.45;
+  for(let i=0;i<7;i++)setTimeout(()=>{
+    if(cur!==stops.indexOf(s))return;
+    const p=new Image();p.src='img/petal.webp';p.className='petal';p.alt='';p.style.left=(cx-8)+'px';p.style.top=(cy-16)+'px';pic.appendChild(p);
+    p.animate([{transform:`rotate(${i*52}deg) translateY(-${ir.width*.26}px)`,opacity:1},{transform:`translate(${(Math.random()-.5)*200}px,${pr.height-cy}px) rotate(${(Math.random()-.5)*600}deg)`,opacity:0}],{duration:2800+Math.random()*800,easing:'cubic-bezier(.3,.1,.6,1)',fill:'forwards'}).onfinish=()=>p.remove();
+  },900+i*700);
+}
+function tear(s){
+  const th=s.querySelector('.th'),hand=s.querySelector('.hand'),torn=s.querySelector('.torn');
+  th.style.transition=hand.style.transition=torn.style.transition='none';th.style.opacity=hand.style.opacity=1;torn.style.opacity=0;torn.getAnimations().forEach(a=>a.cancel());
+  setTimeout(()=>{
+    if(cur!==stops.indexOf(s))return;
+    th.style.transition=hand.style.transition='opacity .6s';torn.style.transition='opacity .6s';th.style.opacity=0;hand.style.opacity=0;torn.style.opacity=1;
+    if(!reduce)setTimeout(()=>{if(cur===stops.indexOf(s))torn.animate([{transform:'none'},{transform:'translate(-60px,-70px) rotate(-30deg)',offset:.35},{transform:'translate(-180px,60%) rotate(-140deg)',opacity:.15}],{duration:2200,easing:'cubic-bezier(.4,0,.3,1)',fill:'forwards'})},1400);
+  },reduce?0:1400);
+}
+let raf=0;
+road.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
+  const f=road.scrollLeft/road.clientWidth;horizon(f);
+  const i=Math.round(f);if(i!==cur&&Math.abs(f-i)<.15){cur=i;arrive(i)}
+})},{passive:true});
+addEventListener('resize',()=>{road.scrollLeft=Math.max(cur,0)*road.clientWidth;horizon(Math.max(cur,0))});
+const start=()=>{cur=0;arrive(0);horizon(0)};
+sum.complete?start():sum.addEventListener('load',start);setTimeout(()=>{if(cur<0)start()},800);
+}
+</script>
+</body>
+</html>
