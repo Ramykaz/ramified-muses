@@ -44,7 +44,7 @@ body.night .horizon #sum{opacity:0}body.night .horizon #win{opacity:.85;filter:b
 :root[data-theme=night] .horizon #sum,:root[data-theme=dark] .horizon #sum{filter:brightness(.55) saturate(.8)}
 .road{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .road::-webkit-scrollbar{display:none}
-.stop{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(16px,3vh,32px) clamp(60px,8vw,120px) 0;height:100%}
+.stop{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(16px,4vw,56px);padding:clamp(16px,3vh,32px) clamp(60px,8vw,120px) 0;height:100%}
 .pic{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
 .pic .pl{position:relative;height:var(--h,80%);display:flex;align-items:flex-end;justify-content:center;transform-origin:50% 100%;opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .stop.here .pl,.stop.seen .pl{opacity:1;transform:none}
