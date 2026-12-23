@@ -6,7 +6,7 @@ import TerminalGame from '../components/TerminalGame'
 // Standalone visual posts served from /public, outside the content database
 const pages = [
   {
-    href: '/haci-murat',
+    href: '/blog/haci-murat',
     title: 'Hacı Murat: the thistle on the road home',
     date: 'December 2026',
     tags: ['Muses'],

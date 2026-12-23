@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/haci-murat",
+      "destination": "/blog/haci-murat",
+      "permanent": false
+    },
+    {
       "source": "/",
       "has": [
         {
@@ -263,11 +268,11 @@
       "destination": "/prep/math/index.html"
     },
     {
-      "source": "/haci-murat",
+      "source": "/blog/haci-murat",
       "destination": "/haci-murat/index.html"
     },
     {
-      "source": "/haci-murat/",
+      "source": "/blog/haci-murat/",
       "destination": "/haci-murat/index.html"
     },
     {

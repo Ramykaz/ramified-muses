@@ -60,17 +60,19 @@ body.night .pic .grass{filter:brightness(.35) saturate(.6)}
 .card,.card .bar{transition:none!important}
 .card .bar{position:sticky;top:0;background:var(--bar);height:34px;display:flex;gap:9px;align-items:center;padding:0 22px;transition:background-color 1.2s}
 .card .bar i{width:10px;height:10px;border-radius:50%;background:var(--dot)}
-.card .body{padding:22px 28px 24px}
-.card h2{font:700 clamp(21px,2.4vw,27px)/1.15 var(--mono);margin:0 0 12px}
+.card .body{padding:22px 28px 24px;font-size:calc(var(--fs,1)*17px)}
+.card h2{font:700 calc(var(--fs,1)*clamp(20px,2.3vw,26px))/1.15 var(--mono);margin:0 0 .6em}
 .names{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;font:13px/1.5 var(--mono);color:var(--muted);margin:0 0 16px}
 .names dd{margin:0;color:var(--ink)}.names .lat{font:italic 16px var(--serif)}
-.q{font:clamp(19px,1.9vw,21px)/1.45 var(--serif);margin:0 0 14px;padding-left:16px;border-left:3px solid var(--acc)}
-.card p{margin:0 0 .8em}.card p:last-child{margin-bottom:0}
+.q{font-size:1.14em;line-height:1.42;margin:0 0 .8em;padding-left:14px;border-left:3px solid var(--acc)}
+.card p{margin:0 0 .7em}
+.mo{position:sticky;bottom:0;display:none;text-align:center;font:13px var(--mono);color:var(--acc);background:linear-gradient(transparent,var(--card) 45%);padding:22px 0 8px;margin-top:-30px}
+.card.more .mo{display:block}.card p:last-child{margin-bottom:0}
 .solo{grid-template-columns:minmax(0,1fr);justify-items:center}
 .solo .card{width:min(680px,100%)}
 .kicker{font:13px var(--mono);color:var(--muted);margin:0 0 6px}
-.title h1{font:700 clamp(38px,6vw,56px)/1.05 var(--mono);margin:0 0 10px}
-.title .sub{font:italic clamp(19px,2.2vw,23px)/1.4 var(--serif);color:var(--muted);margin:0 0 16px}
+.title h1{font:700 calc(var(--fs,1)*clamp(34px,5.4vw,54px))/1.05 var(--mono);margin:0 0 .25em}
+.title .sub{font-style:italic;font-size:1.2em;line-height:1.4;color:var(--muted);margin:0 0 .8em}
 .chip{display:inline-block;background:var(--acc);color:var(--bg);font:700 12px/1 var(--mono);padding:10px 16px;border-radius:999px;letter-spacing:.04em;margin-bottom:16px}
 .go{font:13px var(--mono);color:var(--acc)}
 .sig{font:italic 19px var(--serif);color:var(--muted)}
@@ -79,27 +81,25 @@ body.night .pic .grass{filter:brightness(.35) saturate(.6)}
 .bq{position:relative;height:84%;aspect-ratio:3/4}
 .bq img{position:absolute;left:50%;bottom:6%;transform-origin:50% 100%;translate:-50% 0}
 .bq .tie{position:absolute;left:50%;bottom:16%;width:12%;height:3%;translate:-50% 0;background:var(--acc);border-radius:3px;z-index:20}
-#tug .th{position:absolute;bottom:0;left:50%;height:100%;width:auto;max-width:none;translate:-50% 0;transform-origin:50% 100%}
-#tug .hand{position:absolute;bottom:-1%;left:50%;height:46%;width:auto;max-width:none;translate:-36% 0;z-index:2}
-#tug .torn{position:absolute;bottom:6%;left:50%;height:62%;width:auto;max-width:none;translate:-50% 0;opacity:0;rotate:-24deg}
-.stop.here #tug .th{animation:tug .2s linear 6}
-@keyframes tug{50%{rotate:1.8deg;translate:-50% -4px}}
+#tug .th{position:absolute;bottom:0;left:50%;height:70%;width:auto;max-width:none;translate:-50% 0;transform-origin:50% 50%}
 .lines p{opacity:.15;transition:opacity .8s}
 .stop.here .lines p,.stop.seen .lines p{opacity:1}
 .stop.here .lines p:nth-child(2){transition-delay:.8s}.stop.here .lines p:nth-child(3){transition-delay:1.6s}.stop.here .lines p:nth-child(4){transition-delay:2.4s}.stop.here .lines p:nth-child(5){transition-delay:3.2s}.stop.here .lines p:nth-child(6){transition-delay:4s}
 #crushed{height:100%;width:auto;max-width:none;transform-origin:50% 96%;transform:rotate(36deg) scaleY(.5);transition:transform 3.2s cubic-bezier(.3,.1,.2,1) .6s}
 .stop.here #crushed,.stop.seen #crushed{transform:rotate(-5deg)}
-.big{font:clamp(21px,2.4vw,26px)/1.4 var(--serif)}
+.big{font-size:1.3em;line-height:1.35}
 .big em{font-style:normal;color:#c9586f}
 .nav{position:absolute;top:50%;translate:0 -50%;z-index:6;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:18px var(--mono);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);transition:opacity .3s,background-color 1.2s}
 .nav:hover{border-color:var(--acc);color:var(--acc)}
 .nav[disabled]{opacity:0;pointer-events:none}
 #prev{left:clamp(6px,1.4vw,24px)}#next{right:clamp(6px,1.4vw,24px)}
 @media (max-width:820px),(max-aspect-ratio:4/5){
- .stop{grid-template-columns:minmax(0,1fr);grid-template-rows:38% minmax(0,1fr);gap:10px;padding:10px 16px 62px}
+ .stop{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(var(--ph,36%),1fr) minmax(0,max-content);gap:8px;padding:8px 14px 60px}
  .solo{grid-template-rows:minmax(0,1fr)}
- .card{align-self:start;max-height:calc(100% - 12px)}
- .card .body{padding:16px 18px 18px}
+ .card{align-self:start;max-height:100%}
+ .card .body{padding:14px 16px 16px}
+ .card .bar{height:26px}
+ .names{margin-bottom:.7em}
  .horizon{height:34%}
  .nav{top:auto;bottom:10px;translate:none;width:44px;height:44px}
  .stop .pic{order:0}
@@ -116,8 +116,15 @@ body.night .pic .grass{filter:brightness(.35) saturate(.6)}
         <p class="sub">The thistle on the road home: a walk through the first page of Tolstoy's last novel.</p>
         <p>I just finished <i>Hacı Murat</i>. Before the story even starts, Tolstoy takes you on a short walk home through the fields in July. He names every flower he picks on the way. Then he finds a thistle he can't pick.</p>
         <p>I couldn't stop thinking about that page, so here it is again, walked slowly. One flower at a time, until the thistle, and then the man the thistle stands for.</p>
-        <p class="q">I was coming home through the fields. It was the very middle of summer. The meadows had been mown, and they were just about to reap the rye.</p>
         <p class="go">walk with → or swipe</p>
+      </div></div>
+    </section>
+
+    <section class="stop solo" data-label="Midsummer">
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <p class="kicker">Leo Tolstoy, Hacı Murat, the first page</p>
+        <p class="q">"I was coming home through the fields. It was the very middle of summer. The meadows had been mown, and they were just about to reap the rye."</p>
+        <p>Midsummer, hay on the ground, rye waiting for the scythe. Everything in this field is about to be cut. Keep that in mind.</p>
       </div></div>
     </section>
 
@@ -207,7 +214,7 @@ body.night .pic .grass{filter:brightness(.35) saturate(.6)}
         <h2>Cornflower</h2>
         <dl class="names"><dt>tr</dt><dd>peygamber çiçeği</dd><dt>ru</dt><dd>васильки</dd><dt>lat</dt><dd class="lat">Centaurea cyanus</dd></dl>
         <p class="q">"Cornflowers, bright blue in the sun and in their youth, and pale blue and reddening in the evening and in old age."</p>
-        <p>The only flower that gets a whole life: young and bright, then pale and red. This is where the page starts thinking about time, and about getting old. Stay here a moment and watch it turn.</p>
+        <p>The only flower that gets a whole life: young and bright, then pale and red. Stay a moment and watch it turn.</p>
       </div></div>
     </section>
 
@@ -236,19 +243,27 @@ body.night .pic .grass{filter:brightness(.35) saturate(.6)}
       <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
         <h2>Thistle, the "Tatar"</h2>
         <dl class="names"><dt>tr</dt><dd>devedikeni</dd><dt>ru</dt><dd>репей «татарин»</dd><dt>lat</dt><dd class="lat">probably Onopordum acanthium</dd></dl>
-        <p class="q">"I noticed in a ditch a wonderful crimson thistle in full bloom, of the kind we call the 'Tatar'. The mowers carefully cut around it, and when one is mown by accident they throw it out of the hay so as not to prick their hands."</p>
-        <p>Look at how the peasants treat it. They don't fight it. They mow around it. It is the one plant in the field everybody has learned to leave alone. Even its local name, "Tatar", marks it as a stranger.</p>
-        <p>Tolstoy decides he wants it in the middle of his bouquet.</p>
+        <p class="q">"I noticed in a ditch a wonderful crimson thistle in full bloom, of the kind we call the 'Tatar'."</p>
+        <p>The mowers cut around it, and if one ends up in the hay they throw it out so it won't prick their hands. It is the one plant everybody leaves alone, and even its name marks it as a stranger. Tolstoy wants it in the middle of his bouquet.</p>
       </div></div>
     </section>
 
-    <section class="stop" data-label="Five minutes" data-icon="hand">
-      <div class="pic"><div class="pl" style="--h:94%"><div id="tug" style="position:relative;height:100%;aspect-ratio:.63"><img class="th" src="/haci-murat/img/thistle.webp" alt="A hand wrapped in a handkerchief pulling the thistle"><img class="hand" src="/haci-murat/img/hand.webp" alt=""><img class="torn" src="/haci-murat/img/torn.webp" alt=""></div></div><img class="grass" src="/haci-murat/img/grass.webp" alt=""></div>
+    <section class="stop" data-label="Five minutes">
+      <div class="pic"><div class="pl" style="--h:94%"><img class="sway" src="/haci-murat/img/thistle.webp" alt="The crimson thistle"></div><img class="grass" src="/haci-murat/img/grass.webp" alt=""></div>
       <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
         <h2>Five minutes</h2>
         <p class="q">"It pricked from every side, even through the handkerchief I had wrapped around my hand, and it was so terribly strong that I struggled with it for five minutes, tearing the fibres one by one."</p>
-        <p>He even has to chase off a bumblebee asleep inside it first. Then five minutes against one stem. And when he wins, he has nothing worth keeping: the stem is in rags, the flower isn't fresh any more, and it looks coarse next to the others.</p>
-        <p class="q">"I was sorry I had ruined, for nothing, a flower that had been beautiful in its place, and I threw it away. 'What energy and force of life,' I thought. 'How hard it defended itself, and how dearly it sold its life.'"</p>
+        <p>Five minutes against one stem. And when he wins, he has nothing worth keeping: the stem is in rags, the flower isn't fresh, and it looks coarse next to the others.</p>
+      </div></div>
+    </section>
+
+    <section class="stop" data-label="Thrown away" data-icon="torn">
+      <div class="pic"><div class="pl" style="--h:94%"><div id="tug" style="position:relative;height:100%;aspect-ratio:.63"><img class="th" src="/haci-murat/img/torn.webp" alt="The torn thistle falling to the ground"></div></div><img class="grass" src="/haci-murat/img/grass.webp" alt=""></div>
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>Thrown away</h2>
+        <p class="q">"I was sorry I had ruined, for nothing, a flower that had been beautiful in its place, and I threw it away."</p>
+        <p class="q">"'What energy and force of life,' I thought. 'How hard it defended itself, and how dearly it sold its life.'"</p>
+        <p>Remember that phrase. It is the whole novel in five words: he sold his life dearly.</p>
       </div></div>
     </section>
 
@@ -266,7 +281,13 @@ body.night .pic .grass{filter:brightness(.35) saturate(.6)}
         <p class="q">"To the right of the road I saw a small bush. It was the same kind of 'Tatar' whose flower I had picked and thrown away for nothing."</p>
         <p>"The bush had three shoots. One had been torn off, and the stump stuck out like a cut-off arm."</p>
         <p>"On each of the other two there was a flower. They had once been red; now they were black. One stem was broken, and half of it hung down with a dirty flower at its end. The other, though smeared with black mud, still stood up."</p>
-        <p>"The whole bush had been run over by a wheel and had risen again afterwards, and so it stood crooked. But it stood."</p>
+      </div></div>
+    </section>
+
+    <section class="stop solo" data-label="But it stood">
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <p class="q">"The whole bush had been run over by a wheel and had risen again afterwards, and so it stood crooked. But it stood."</p>
+        <p class="q">"As if a piece of its flesh had been torn out, its insides turned out, an arm torn off, an eye put out. But it still stands, and does not surrender to man, who has destroyed all its brothers around it."</p>
         <p class="big">"What energy!" I thought. "Man has conquered everything, destroyed millions of plants, and <em>this one still won't give in.</em>"</p>
       </div></div>
     </section>
@@ -284,6 +305,12 @@ body.night .pic .grass{filter:brightness(.35) saturate(.6)}
       <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
         <h2>He doesn't fit the bouquet</h2>
         <p>This is where the thistle starts to make sense. Hacı Murat leaves Shamil because Shamil wants him dead. The Russians take him in, give him rooms, horses, gifts, and treat him like an honoured guest. But they never really trust him, and they won't help with the one thing he asks for: getting his family out. Shamil is holding his mother, his wives and his son, and threatens to blind the boy.</p>
+      </div></div>
+    </section>
+
+    <section class="stop solo" data-label="Imam and tsar">
+      <div class="card"><div class="bar"><i></i><i></i><i></i></div><div class="body">
+        <h2>The imam and the tsar</h2>
         <p>On one side is an imam, on the other a tsar. Tolstoy gives Nicholas I a chapter of his own, and it is one of the coldest things in the book. Both of them work like the plough: they turn everything under. Hacı Murat is useful to both and belongs to neither. Like the thistle in the bouquet, he is too rough for the people who wanted to hold him.</p>
       </div></div>
     </section>
@@ -409,20 +436,31 @@ function petals(s){
   },900+i*700);
 }
 function tear(s){
-  const th=s.querySelector('.th'),hand=s.querySelector('.hand'),torn=s.querySelector('.torn');
-  th.style.transition=hand.style.transition=torn.style.transition='none';th.style.opacity=hand.style.opacity=1;torn.style.opacity=0;torn.getAnimations().forEach(a=>a.cancel());
-  setTimeout(()=>{
-    if(cur!==stops.indexOf(s))return;
-    th.style.transition=hand.style.transition='opacity .6s';torn.style.transition='opacity .6s';th.style.opacity=0;hand.style.opacity=0;torn.style.opacity=1;
-    if(!reduce)setTimeout(()=>{if(cur===stops.indexOf(s))torn.animate([{transform:'none'},{transform:'translate(-60px,-70px) rotate(-30deg)',offset:.35},{transform:'translate(-180px,60%) rotate(-140deg)',opacity:.15}],{duration:2200,easing:'cubic-bezier(.4,0,.3,1)',fill:'forwards'})},1400);
-  },reduce?0:1400);
+  const th=s.querySelector('.th');th.getAnimations().forEach(a=>a.cancel());
+  if(reduce)return;
+  th.animate([{transform:'translate(0,-28%) rotate(8deg)',opacity:1},{transform:'translate(-4%,-14%) rotate(-10deg)',offset:.3},{transform:'translate(-10%,16%) rotate(-50deg)',opacity:1,offset:.85},{transform:'translate(-10%,14%) rotate(-47deg)',opacity:1}],{duration:2600,delay:700,easing:'cubic-bezier(.45,0,.75,1)',fill:'both'});
 }
+/* fit every card's text on screen without inner scrolling */
+const small=()=>matchMedia('(max-width:820px),(max-aspect-ratio:4/5)').matches;
+function fit(st){
+  const c=st.querySelector('.card');if(!c)return;
+  const over=()=>c.scrollHeight>c.clientHeight+1;
+  st.style.removeProperty('--ph');c.style.setProperty('--fs',1);c.classList.remove('more');
+  const pic=small()&&st.querySelector('.pic');
+  if(pic)for(let ph=36;over()&&ph>=30;ph-=2)st.style.setProperty('--ph',ph+'%');
+  for(let fs=1;over()&&fs>.82;){fs=+(fs-.03).toFixed(2);c.style.setProperty('--fs',fs)}
+  if(pic)for(let ph=28;over()&&ph>=20;ph-=2)st.style.setProperty('--ph',ph+'%');
+  c.classList.toggle('more',over());
+}
+stops.forEach(st=>{const c=st.querySelector('.card');if(c)c.insertAdjacentHTML('beforeend','<div class="mo">↓ more</div>')});
+const fitAll=()=>stops.forEach(fit);
+fitAll();document.fonts&&document.fonts.ready.then(fitAll);addEventListener('load',fitAll);
 let raf=0;
 road.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
   const f=road.scrollLeft/road.clientWidth;horizon(f);
   const i=Math.round(f);if(i!==cur&&Math.abs(f-i)<.15){cur=i;arrive(i)}
 })},{passive:true});
-addEventListener('resize',()=>{road.scrollLeft=Math.max(cur,0)*road.clientWidth;horizon(Math.max(cur,0))});
+addEventListener('resize',()=>{fitAll();road.scrollLeft=Math.max(cur,0)*road.clientWidth;horizon(Math.max(cur,0))});
 const start=()=>{cur=0;arrive(0);horizon(0)};
 sum.complete?start():sum.addEventListener('load',start);setTimeout(()=>{if(cur<0)start()},800);
 }
