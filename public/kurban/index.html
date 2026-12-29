@@ -5,308 +5,297 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Kurban takip demosu</title>
-<meta name="claude:search" content="Kurban organizasyonu için tıklanabilir bir demo uygulama: kurban kaydı, ödeme kodu ile eşleştirme, 7 hisse dolunca otomatik grup numarası, vekalet listesi ve etiketler, saha video yükleme, video eşleştirme, bağışçılara tek tuşla video gönderimi ve bağışçının telefonunda gördüğü takip sayfası. Mavi beyaz bir yönetim paneli görünümündedir; örnek verilerle çalışır.">
+<meta name="claude:search" content="Kurban organizasyonu için tıklanabilir demo: kayıt, ödeme eşleştirme, 7 hisselik gruplar, saha videoları, bağışçılara video gönderimi ve bağışçının telefonunda gördüğü sayfa. Sade, beyaz bir yönetim paneli; örnek verilerle çalışır.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f5f8;--panel:#fff;--ink:#0f1d2a;--muted:#4a5a69;--faint:#6b7a88;--line:#dfe5ec;--line2:#c9d3de;--accent:#1d5f96;--accent2:#164d7b;--soft:#e2edf7;--soft2:#f1f6fb;--sky:#2f8fc6;--sky2:#7cc0ea;--side:#13324d;--green:#2f7a3a;--gsoft:#e3f2e5;--amber:#8a5a00;--asoft:#fbf0d9;--red:#b8322a;--rsoft:#fbe9e7;--k:#9a3f22;--ksoft:#fbe5dd;--wa:#1f8f4e;--r:14px;--sh:0 1px 2px rgb(15 29 42/.06),0 6px 18px rgb(15 29 42/.06);--fh:"Plus Jakarta Sans",Inter,system-ui,sans-serif}
+:root{--ink:#14181f;--mut:#667085;--faint:#98a2b3;--line:#eaecf0;--soft:#f6f7f9;--acc:#1d5f96;--acc2:#174e7c;--accs:#eaf2f9;--grn:#1e7a3c;--grns:#e9f5ec;--amb:#a15c07;--red:#b42318;--wa:#1f8f4e;--k:#9a3f22}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;overflow-x:clip}
-h1,h2,h3{font-family:var(--fh);margin:0;letter-spacing:-.01em}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
-a{color:var(--accent)}
-.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100%}
-.side{background:var(--side);color:#e8eff6;padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
-.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
-.brand img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
-.brand b{display:block;font-family:var(--fh);font-weight:800;letter-spacing:.04em;font-size:15px;line-height:1.1}
-.brand small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--sky2)}
-.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#dbe6f0;text-decoration:none;font-weight:600;font-size:14px;min-height:42px}
-.nav a:hover{background:rgb(255 255 255/.07)}
-.nav a.on{background:rgb(255 255 255/.14);color:#fff}
-.nav a svg{width:18px;height:18px;flex:none;opacity:.9}
-.nav a .bd{margin-left:auto;font-size:11px;font-weight:800;background:#f0c060;color:#3b2a00;border-radius:999px;padding:1px 7px}
-.nav .ng{font-size:11px;font-weight:700;color:#9fb4c7;padding:14px 12px 4px}
-.side .note{margin-top:auto;font-size:12px;color:#a9bccd;padding:10px;border-top:1px solid rgb(255 255 255/.12)}
-.side .note button{margin-top:8px;width:100%;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.18);color:#fff;border-radius:999px;padding:8px;font-weight:600;cursor:pointer}
-main{padding:20px clamp(16px,3vw,36px) 60px;max-width:1280px;width:100%}
-.tour{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:6px;background:var(--panel);border-radius:999px;box-shadow:var(--sh);margin-bottom:22px;scrollbar-width:none}
-.tour a{flex:none;display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--muted);font-weight:700;font-size:13px;padding:7px 12px 7px 7px;border-radius:999px;min-height:40px}
-.tour a i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft2);color:var(--accent);font-size:12px;font-weight:800;border:1px solid var(--line)}
-.tour a.done i{background:var(--green);color:#fff;border-color:var(--green)}
-.tour a.on{background:var(--accent);color:#fff}
-.tour a.on i{background:#fff;color:var(--accent);border-color:#fff}
-.tour .sep{flex:none;width:14px;height:2px;background:var(--line)}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-.head h1{font-size:clamp(26px,3vw,34px);line-height:1.08;font-weight:800}
-.head p{margin:6px 0 0;color:var(--muted);max-width:640px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700;font-size:14px;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none;white-space:nowrap}
-.btn:hover{background:var(--accent2)}
-.btn.gh{background:var(--panel);color:var(--accent);box-shadow:inset 0 0 0 1.5px #b9d0e4}
-.btn.gh:hover{background:var(--soft2)}
+.mono,.code{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-weight:600;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:30;background:rgb(255 255 255/.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600;flex:none}
+.logo img{width:30px;height:30px;object-fit:contain}
+.logo span{color:var(--mut);font-weight:500}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{flex:none;display:flex;align-items:center;gap:6px;padding:0 12px;height:36px;border-radius:8px;color:var(--mut);text-decoration:none;font-weight:500;font-size:14.5px}
+nav a:hover{color:var(--ink);background:var(--soft)}
+nav a.on{color:var(--ink);background:var(--soft)}
+nav a i{font-style:normal;font-size:12px;font-weight:600;color:#fff;background:var(--acc);border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.right{display:flex;gap:6px;flex:none}
+.ibtn{width:36px;height:36px;border-radius:8px;border:0;background:transparent;color:var(--mut);display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.ibtn:hover,.ibtn.on{background:var(--soft);color:var(--ink)}
+.ibtn svg{width:18px;height:18px}
+
+main{max-width:1120px;margin:0 auto;padding:36px 24px 120px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+h1{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:15px;font-weight:600;margin:40px 0 12px;display:flex;align-items:center;gap:8px}
+h2 em{font-style:normal;color:var(--faint);font-weight:500}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:0 16px;height:42px;font-weight:600;font-size:14.5px;cursor:pointer;background:var(--acc);color:#fff;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--acc2)}
+.btn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px #d0d5dd}
+.btn.sec:hover{background:var(--soft)}
 .btn.wa{background:var(--wa)}.btn.wa:hover{background:#18743f}
-.btn.sm{min-height:36px;padding:6px 14px;font-size:13px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn svg{width:17px;height:17px}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-.hint{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(120deg,#1d5f96,#13324d);color:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:18px;box-shadow:var(--sh)}
-.hint .n{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--accent);display:grid;place-items:center;font-weight:800;font-family:var(--fh)}
-.hint b{display:block;font-family:var(--fh);font-size:16px}
-.hint span{color:#d6e6f3;font-size:14px}
-.hint .btn{margin-left:auto;background:#fff;color:var(--accent);align-self:center}
-.card{background:var(--panel);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
-.card h3{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.grid{display:grid;gap:16px}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.kpi{background:var(--panel);border-radius:var(--r);box-shadow:var(--sh);padding:14px 16px}
-.kpi small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
-.kpi b{font-family:var(--fh);font-size:28px;font-weight:800;line-height:1.15}
-.kpi span{font-size:12.5px;color:var(--faint);font-weight:500}
-.hero{background:radial-gradient(90% 140% at 100% 0%,#2f8fc6 0%,rgb(47 143 198/0) 60%),linear-gradient(150deg,#1d5f96,#13324d);color:#fff;border-radius:18px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-bottom:16px;box-shadow:var(--sh)}
-.hero small{font-size:12px;font-weight:700;color:#bfe0f6}
-.hero .big{font-family:var(--fh);font-size:clamp(32px,4.4vw,48px);font-weight:800;line-height:1.05;margin:4px 0 6px}
-.hero p{margin:0;color:#d6e6f3}
-.hero .trio{display:flex;gap:22px;flex-wrap:wrap;margin-top:16px}
-.hero .trio div{font-size:12.5px;color:#cfe3f3}.hero .trio b{display:block;color:#fff;font-size:20px;font-family:var(--fh)}
-.funnel{display:grid;gap:8px;align-content:center}
-.funnel .row{display:grid;grid-template-columns:96px minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:13px;font-weight:600;color:#dbe8f3}
-.funnel .tr{height:12px;border-radius:999px;background:rgb(255 255 255/.12);overflow:hidden}
-.funnel .tr i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#7cc0ea,#fff)}
-.funnel .row b{text-align:right;color:#fff}
-.reg{padding:12px 0;border-bottom:1px solid #eef2f6}.reg:last-child{border-bottom:0}
-.reg .t{display:flex;justify-content:space-between;font-weight:700;gap:8px;flex-wrap:wrap}
-.reg .t span{color:var(--muted);font-weight:600;font-size:13px}
-.bar{height:10px;background:#e7eef5;border-radius:999px;overflow:hidden;margin:8px 0 6px;display:flex}
-.bar i{display:block;height:100%}
-.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-weight:600}
-.leg span{display:flex;gap:6px;align-items:center}.leg i{width:9px;height:9px;border-radius:3px;display:inline-block}
-.todo a{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;text-decoration:none;color:var(--ink);background:var(--soft2);margin-bottom:8px;min-height:48px}
-.todo a:hover{background:var(--soft)}
-.todo a b{font-family:var(--fh);font-size:20px;min-width:34px;text-align:center}
-.todo a span{font-weight:600;font-size:14px}
-.todo a em{margin-left:auto;font-style:normal;color:var(--accent);font-weight:700;font-size:13px}
-.log div{display:flex;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed #e3e8ee}
-.log div:last-child{border:0}
-.log time{flex:none;color:var(--faint);font-weight:600;width:42px}
-.pill{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
-.p-g{background:var(--gsoft);color:var(--green)}.p-a{background:var(--asoft);color:var(--amber)}.p-r{background:var(--rsoft);color:var(--red)}.p-b{background:var(--soft);color:var(--accent)}.p-k{background:var(--ksoft);color:var(--k)}.p-n{background:#eef2f6;color:var(--muted)}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.search{flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:999px;padding:0 16px;box-shadow:inset 0 0 0 1.5px var(--line);min-height:44px}
-.search input{border:0;outline:0;background:transparent;font-size:16px;width:100%;min-height:42px}
-.search svg{width:18px;height:18px;color:var(--faint);flex:none}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{border:0;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;font-size:13px;background:var(--panel);color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer}
-.chip.on{background:var(--accent);color:#fff;box-shadow:none}
-.chip b{margin-left:4px;opacity:.75}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;font-size:12px;font-weight:700;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:11px 12px;border-bottom:1px solid #eef2f6;vertical-align:middle}
-tr.click{cursor:pointer}tr.click:hover td{background:var(--soft2)}
-td.r,th.r{text-align:right}
-.code{font-family:var(--fh);font-weight:800;color:var(--accent);letter-spacing:.02em}
-.gid{font-family:var(--fh);font-weight:800;color:var(--k)}
-.mut{color:var(--muted);font-size:13px}
-.tablecard{padding:6px 6px 2px}
-.empty{padding:40px 16px;text-align:center;color:var(--muted)}
-.empty b{display:block;color:var(--ink);font-family:var(--fh);font-size:17px;margin-bottom:4px}
+.btn.sm{height:34px;padding:0 12px;font-size:13.5px;border-radius:8px}
+.btn.lg{height:52px;padding:0 26px;font-size:16px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:16px;height:16px}
+.link{background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:6px 0;font-size:14px}
+
+/* overview */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pipe a{padding:22px 22px 20px;text-decoration:none;color:var(--ink);border-right:1px solid var(--line);position:relative}
+.pipe a:last-child{border-right:0}
+.pipe a:hover{background:var(--soft)}
+.pipe b{display:block;font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.pipe span{display:block;color:var(--mut);margin-top:8px;font-size:14px}
+.pipe small{display:block;color:var(--amb);font-size:13px;font-weight:500;margin-top:2px;min-height:20px}
+.split{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px}
+.reg{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.reg:last-child{border:0}
+.reg b{font-weight:600}.reg small{display:block;color:var(--mut);font-size:13px}
+.reg .n{text-align:right;color:var(--mut);font-variant-numeric:tabular-nums;font-size:14px}
+.track{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+.list{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);min-height:58px}
+.row .main{flex:1}
+.row .main b{font-weight:600}
+.row .main small{display:block;color:var(--mut);font-size:13.5px}
+.row .acts{display:flex;gap:8px;flex:none}
+a.row{text-decoration:none;color:var(--ink)}
+a.row:hover{background:var(--soft);margin:0 -12px;padding-left:12px;padding-right:12px}
+.num{font-size:20px;font-weight:600;width:36px;font-variant-numeric:tabular-nums}
+.chev{color:var(--faint)}
+
+/* table */
+.tools{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.search{flex:1 1 260px;display:flex;align-items:center;gap:8px;height:42px;border-radius:10px;padding:0 12px;box-shadow:inset 0 0 0 1px #d0d5dd}
+.search:focus-within{box-shadow:inset 0 0 0 2px var(--acc)}
+.search svg{width:17px;height:17px;color:var(--faint);flex:none}
+.search input{border:0;outline:0;background:none;width:100%;font-size:16px}
+.seg{display:inline-flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:8px;height:36px;padding:0 12px;font-weight:500;color:var(--mut);cursor:pointer;font-size:14px;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgb(16 24 40/.1)}
+.seg button em{font-style:normal;color:var(--faint);margin-left:4px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);font-size:14.5px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:14px;white-space:nowrap}
+.st:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{color:var(--grn)}.st.wait{color:var(--amb)}.st.chk{color:var(--acc)}.st.bad{color:var(--red)}
+.code{color:var(--acc)}
+.gid{font-family:"Geist Mono",ui-monospace,monospace;font-weight:600;color:var(--k)}
+
 /* groups */
-.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.grp{background:var(--panel);border-radius:var(--r);box-shadow:var(--sh);padding:14px;border:2px solid transparent;transition:border-color .3s}
-.grp.full{border-color:#bfe2c6}
-.grp.flash{animation:flash 1.4s ease}
-@keyframes flash{0%{box-shadow:0 0 0 0 rgb(47 122 58/.5)}100%{box-shadow:0 0 0 14px rgb(47 122 58/0)}}
-.grp .gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.grp .gh b{font-family:var(--fh);font-size:17px}
-.grp .gh b.open{color:var(--muted);font-size:15px}
-.slots{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.slots span{height:32px;border-radius:8px;background:#eef2f6;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 2px}
-.slots span.f{background:var(--soft);color:var(--accent)}
-.grp.full .slots span.f{background:var(--gsoft);color:var(--green)}
-.slots span.new{animation:pop .6s ease}
-@keyframes pop{0%{transform:scale(.6);opacity:.2}100%{transform:none;opacity:1}}
-.grp .names{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.45}
-.grp .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12.5px;gap:6px;flex-wrap:wrap}
-.animal{display:flex;gap:10px;align-items:center}
-.animal svg{width:44px;height:30px;flex:none}
-/* field */
-.fieldwrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
-.linkbox{display:flex;gap:8px;align-items:center;background:var(--soft2);border-radius:12px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--accent);overflow-wrap:anywhere}
-.phone{width:310px;max-width:100%;margin:0 auto;border-radius:44px;background:#0b1620;padding:12px;box-shadow:0 24px 50px rgb(15 29 42/.28)}
-.phone .scr{border-radius:34px;overflow:hidden;background:#fff;height:600px;display:flex;flex-direction:column;position:relative}
-.phone .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#0b1620;z-index:4}
-.fhd{background:linear-gradient(160deg,#1d5f96,#13324d);color:#fff;padding:48px 18px 16px}
-.fhd small{font-size:11px;font-weight:700;color:var(--sky2)}
-.fhd b{display:block;font-family:var(--fh);font-size:19px;margin-top:2px}
-.fhd span{font-size:13px;color:#d6e6f3}
-.fbody{padding:14px;overflow:auto;flex:1}
-.drop{border:2px dashed #9cc3e2;border-radius:14px;background:var(--soft2);text-align:center;padding:18px 10px;color:var(--accent);font-weight:700;cursor:pointer}
-.drop span{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px}
-.up{padding:9px 0;border-bottom:1px solid #eef2f6;font-size:13px}
+.gridg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:20px}
+.g{border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;background:#fff;text-align:left;transition:border-color .15s}
+.g:hover{border-color:#c5ccd6}
+.g .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.g .h b{font-family:"Geist Mono",monospace;font-weight:600;font-size:17px}
+.g .h small{color:var(--mut);font-size:13px}
+.g.open .h b{color:var(--faint);font-family:Geist,sans-serif;font-weight:500;font-size:15px}
+.dots{display:flex;gap:5px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.f{background:var(--acc)}
+.g.full .dots i.f{background:var(--grn)}
+.g .vid{color:var(--grn);display:flex;align-items:center;gap:5px;font-size:13px;font-weight:500}
+.g .vid svg{width:14px;height:14px}
+.g.flash{animation:fl 1.2s ease}
+@keyframes fl{0%{box-shadow:0 0 0 0 rgb(30 122 60/.35)}100%{box-shadow:0 0 0 12px rgb(30 122 60/0)}}
+.dots i.new{animation:pop .5s ease}
+@keyframes pop{from{transform:scale(.3)}}
+
+/* phone */
+.phone{width:320px;max-width:100%;border-radius:46px;background:#0d1117;padding:11px;box-shadow:0 30px 60px -20px rgb(16 24 40/.35)}
+.scr{border-radius:36px;overflow:hidden;background:#fff;height:620px;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:92px;height:26px;border-radius:20px;background:#0d1117;z-index:4}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px;align-items:center;max-width:860px;margin:0 auto}
+.stage .txt h1{font-size:34px;margin-bottom:12px}
+.stage .txt p{color:var(--mut);font-size:16px;max-width:380px;margin-bottom:24px}
+.fh{padding:54px 20px 18px;border-bottom:1px solid var(--line)}
+.fh small{color:var(--mut);font-size:12.5px}
+.fh b{display:block;font-size:19px;font-weight:600;margin-top:2px}
+.fb{padding:16px 20px;overflow:auto;flex:1}
+.drop{border:1.5px dashed #b9c6d4;border-radius:16px;text-align:center;padding:30px 12px;cursor:pointer;color:var(--acc);font-weight:600}
+.drop:hover{background:var(--accs)}
+.drop svg{width:26px;height:26px;display:block;margin:0 auto 8px}
+.up{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
 .up .l{display:flex;justify-content:space-between;gap:8px}
-.up .fn{font-family:ui-monospace,Menlo,monospace;font-weight:600;font-size:12.5px}
-.pb{height:6px;border-radius:999px;background:#e7eef5;overflow:hidden;margin-top:6px}
-.pb i{display:block;height:100%;width:0;background:var(--sky);border-radius:999px;transition:width .25s linear}
-.pb i.ok{background:var(--green)}
-/* matching */
-.mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.mcard{background:var(--panel);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
-.mcard .pv{aspect-ratio:16/10;position:relative;cursor:pointer;background:#123}
-.mcard .pv svg{width:100%;height:100%;display:block}
+.up .l span:last-child{color:var(--mut)}
+.pb{height:4px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:7px}
+.pb i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px;transition:width .2s linear}
+.pb i.ok{background:var(--grn)}
+
+/* videos */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.vc .pv{border-radius:14px;overflow:hidden;position:relative;cursor:pointer;aspect-ratio:16/10;background:#e9edf2}
+.vc .pv svg{width:100%;height:100%;display:block}
 .play{position:absolute;inset:0;display:grid;place-items:center}
-.play i{width:54px;height:54px;border-radius:50%;background:rgb(0 0 0/.45);display:grid;place-items:center}
-.play i:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
-.mcard .mb{padding:12px 14px;display:grid;gap:10px}
-.mcard .mb .fn{font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:600}
-.selrow{display:flex;gap:8px}
-select,.inp{border:0;border-radius:12px;background:#eef2f6;min-height:44px;padding:0 12px;font-size:16px;width:100%;font-weight:600}
-select:focus,.inp:focus{outline:none;box-shadow:0 0 0 2px var(--sky);background:#fff}
-.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.mini{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:12px;box-shadow:var(--sh);padding:8px;cursor:pointer}
-.mini svg{width:76px;height:48px;border-radius:8px;flex:none}
-.mini b{display:block;font-family:var(--fh)}
+.play i{width:48px;height:48px;border-radius:50%;background:rgb(0 0 0/.4);display:grid;place-items:center}
+.play i:after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vc .meta{display:flex;justify-content:space-between;align-items:center;margin:10px 0;gap:8px}
+.vc .meta span{color:var(--mut);font-size:13px}
+.pick{display:flex;gap:8px}
+select,.inp{border:0;border-radius:10px;box-shadow:inset 0 0 0 1px #d0d5dd;background:#fff;height:42px;padding:0 12px;font-size:16px;width:100%}
+select:focus,.inp:focus{outline:0;box-shadow:inset 0 0 0 2px var(--acc)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.th{cursor:pointer}
+.th div{border-radius:10px;overflow:hidden;aspect-ratio:16/10}
+.th svg{width:100%;height:100%;display:block}
+.th b{display:block;margin-top:6px;font-family:"Geist Mono",monospace;font-weight:600;font-size:13.5px;color:var(--k)}
+
 /* send */
-.rep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.rep div{border-radius:14px;padding:14px 16px;font-weight:700;font-size:13px}
-.rep b{display:block;font-family:var(--fh);font-size:28px;line-height:1.1}
-/* donor */
-.donor{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
-.ptabs{display:flex;background:#f1f3f5;padding:4px;margin:44px 12px 0;border-radius:999px;gap:4px;position:relative;z-index:5}
-.ptabs button{flex:1;border:0;border-radius:999px;padding:7px;font-weight:700;font-size:13px;background:transparent;color:var(--muted);cursor:pointer;min-height:36px}
-.ptabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
-.wa-h{display:flex;gap:10px;align-items:center;background:#0b5e3a;color:#fff;padding:10px 14px;margin-top:8px}
-.wa-h img{width:34px;height:34px;border-radius:50%;background:#fff;padding:2px;object-fit:contain}
-.wa-h b{display:block;font-size:14px}.wa-h small{font-size:11.5px;opacity:.85}
-.chat{background:#ece5dd;flex:1;overflow:auto;padding:12px 10px}
-.msg{background:#fff;border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.42;margin:0 18px 10px 0;box-shadow:0 1px 1px rgb(0 0 0/.08)}
-.msg.me{background:#d9fdd3;margin:0 0 10px 18px}
-.msg a{font-weight:700;color:#0a66c2;overflow-wrap:anywhere}
-.msg time{display:block;text-align:right;font-size:10.5px;color:#7a8a99;margin-top:2px}
-.msg .vthumb{border-radius:8px;overflow:hidden;margin:-2px -4px 6px;position:relative}
-.msg .vthumb svg{display:block;width:100%;height:auto}
-.day{text-align:center;margin:4px 0 10px}.day span{background:#e1f2fb;color:#4a5a69;font-size:11px;font-weight:700;border-radius:8px;padding:3px 8px}
-.trk{flex:1;overflow:auto}
-.trk .th{background:linear-gradient(160deg,#1d5f96,#13324d);color:#fff;padding:16px 18px 18px}
-.trk .th small{font-size:11px;font-weight:700;color:var(--sky2)}
-.trk .th b{display:block;font-family:var(--fh);font-size:21px}
-.trk .th span{font-size:13px;color:#d6e6f3}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px 0}
-.facts div{background:var(--soft2);border-radius:10px;padding:8px 10px}
-.facts small{display:block;font-size:11px;font-weight:700;color:var(--muted)}
-.facts b{font-size:14px}
-.steps{padding:12px 16px}
-.st{display:flex;gap:10px;position:relative;padding-bottom:14px}
-.st:before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:#cfe0ee}
-.st:last-child:before{display:none}
-.st i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center;z-index:1}
-.st.w i{background:#cfd8e1}.st.w b{color:#8a98a6}
-.st.now i{background:var(--sky);box-shadow:0 0 0 5px rgb(47 143 198/.2)}
-.st b{display:block;font-size:14px}.st span{font-size:12.5px;color:var(--muted)}
-.trk .vid{margin:0 14px 14px;border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
-.trk .vid svg{display:block;width:100%;height:auto}
-.dside .card{margin-bottom:14px}
-.tl div{display:flex;gap:10px;padding:8px 0;font-size:14px;border-bottom:1px solid #eef2f6}.tl div:last-child{border:0}
-.tl i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--line2)}
-.tl .ok i{background:var(--green)}
-/* drawer & modal */
-.ov{position:fixed;inset:0;background:rgb(15 29 42/.45);z-index:50;display:flex;justify-content:flex-end;animation:fade .2s ease}
-.ov.center{justify-content:center;align-items:center;padding:16px}
+.send{text-align:center;padding:40px 0 10px}
+.send .big{font-size:72px;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.send p{color:var(--mut);margin:10px 0 28px;font-size:16px}
+.prog{max-width:520px;margin:28px auto 0;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--wa);transition:width .1s linear}
+.res{display:flex;justify-content:center;gap:40px;margin-top:22px;font-size:15px;color:var(--mut)}
+.res b{display:block;font-size:26px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.res .bad b{color:var(--red)}
+
+/* donor phone */
+.dtop{display:flex;justify-content:center;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.dtop select{width:auto;min-width:240px}
+.center{display:flex;justify-content:center}
+.wah{display:flex;gap:10px;align-items:center;background:#f0f2f5;padding:50px 14px 10px;border-bottom:1px solid #e2e5e9}
+.wah img{width:36px;height:36px;border-radius:50%;background:#fff;object-fit:contain;padding:3px;box-shadow:0 0 0 1px var(--line)}
+.wah b{display:block;font-size:15px;font-weight:600}.wah small{font-size:12px;color:var(--mut)}
+.chat{background:#efeae2;flex:1;overflow:auto;padding:12px 10px}
+.msg{background:#fff;border-radius:10px;padding:8px 10px;font-size:13.5px;line-height:1.42;margin:0 26px 8px 0;box-shadow:0 1px .5px rgb(0 0 0/.12)}
+.msg.me{background:#d9fdd3;margin:0 0 8px 26px}
+.msg a{color:#027eb5;overflow-wrap:anywhere}
+.msg time{display:block;text-align:right;font-size:11px;color:#8696a0;margin-top:1px}
+.msg .vt{border-radius:7px;overflow:hidden;margin:-4px -6px 6px;position:relative;cursor:pointer}
+.msg .vt svg{display:block;width:100%;height:auto}
+.day{text-align:center;margin:6px 0 10px}.day span{background:#fff;color:#54656f;font-size:11.5px;border-radius:7px;padding:4px 9px;box-shadow:0 1px .5px rgb(0 0 0/.1)}
+.trk{flex:1;overflow:auto;padding:54px 22px 22px}
+.trk small{color:var(--mut);font-size:13px}
+.trk h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin:4px 0 2px}
+.trk .sub{color:var(--mut);font-size:14px;margin-bottom:22px}
+.trk .v{border-radius:14px;overflow:hidden;position:relative;cursor:pointer;margin-bottom:22px}
+.trk .v svg{display:block;width:100%;height:auto}
+.steps .s{display:flex;gap:12px;padding-bottom:18px;position:relative}
+.steps .s:before{content:"";position:absolute;left:9px;top:22px;bottom:2px;width:2px;background:var(--line)}
+.steps .s:last-child:before{display:none}
+.steps .s i{flex:none;width:20px;height:20px;border-radius:50%;background:var(--grn);margin-top:1px;display:grid;place-items:center}
+.steps .s i:after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.steps .s.w i{background:#fff;box-shadow:inset 0 0 0 2px var(--line)}.steps .s.w i:after{display:none}
+.steps .s.w b{color:var(--faint)}
+.steps b{display:block;font-weight:600;font-size:14.5px}.steps span{font-size:13px;color:var(--mut)}
+.ptog{display:flex;justify-content:center;margin-top:16px}
+
+/* settings */
+.form{max-width:560px}
+.fld{padding:16px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.fld b{font-weight:500}
+.fld .inp{width:150px;text-align:right}
+.sw{width:42px;height:24px;border-radius:99px;background:var(--grn);position:relative;flex:none}
+.sw:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+
+/* drawer / dialog */
+.ov{position:fixed;inset:0;background:rgb(16 24 40/.35);z-index:50;display:flex;justify-content:flex-end;animation:fade .15s ease}
+.ov.c{justify-content:center;align-items:center;padding:16px}
 @keyframes fade{from{opacity:0}}
-.drawer{background:var(--panel);width:min(520px,100%);height:100%;overflow:auto;padding:22px;box-shadow:-10px 0 40px rgb(0 0 0/.2);animation:slide .25s ease}
-@keyframes slide{from{transform:translateX(40px);opacity:.4}}
-.dlg{background:var(--panel);border-radius:20px;width:min(760px,100%);max-height:calc(100% - 20px);overflow:auto;padding:22px;box-shadow:0 20px 60px rgb(0 0 0/.3)}
-.dlg.sm{width:min(460px,100%)}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.dh h2{font-size:21px;font-weight:800}
-.x{border:0;background:#eef2f6;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:20px;line-height:1;flex:none}
-.f{margin-bottom:14px}
-.f label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
-.f .err{color:var(--red);font-size:13px;font-weight:600;margin-top:5px}
-.f .help{color:var(--faint);font-size:12.5px;margin-top:5px}
-textarea.inp{padding:10px 12px;min-height:84px;resize:vertical}
-.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.seg{display:flex;background:#eef2f6;border-radius:12px;padding:4px;gap:4px}
-.seg button{flex:1;border:0;background:transparent;border-radius:9px;min-height:38px;font-weight:700;cursor:pointer;color:var(--muted)}
-.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.1)}
-.total{display:flex;justify-content:space-between;align-items:center;background:var(--soft2);border-radius:14px;padding:14px 16px;margin:4px 0 16px}
-.total b{font-family:var(--fh);font-size:26px}
-.wabox{background:#ece5dd;border-radius:14px;padding:12px}
-.stepper{display:flex;gap:8px;align-items:center;margin-bottom:12px}
-.kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;font-size:14px;margin-bottom:16px}
-.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0;font-weight:600}
-.sheet{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px 28px;font-size:13px;box-shadow:0 6px 20px rgb(15 29 42/.08)}
-.sheet h4{font-family:var(--fh);margin:0 0 2px;font-size:17px}
-.sheet table{font-size:12.5px}.sheet td,.sheet th{padding:6px 8px}
-.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-.lab{border:1.5px dashed var(--line2);border-radius:12px;padding:12px;display:flex;gap:12px;align-items:center;background:#fff}
-.lab svg{width:66px;height:66px;flex:none}
-.lab b{display:block;font-family:var(--fh);font-size:30px;line-height:1;color:var(--k)}
-.lab span{font-size:12px;color:var(--muted)}
-.player{border-radius:14px;overflow:hidden;position:relative;background:#000}
+.drawer{background:#fff;width:min(460px,100%);height:100%;overflow:auto;padding:28px;animation:sl .2s ease}
+@keyframes sl{from{transform:translateX(30px);opacity:.5}}
+.dlg{background:#fff;border-radius:18px;width:min(720px,100%);max-height:calc(100% - 24px);overflow:auto;padding:28px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.dh h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.x{width:36px;height:36px;border-radius:8px;border:0;background:var(--soft);cursor:pointer;font-size:20px;line-height:1;flex:none}
+.f{margin-bottom:18px}
+.f label{display:block;font-size:14px;font-weight:500;margin-bottom:7px}
+.f .err{color:var(--red);font-size:13.5px;margin-top:6px}
+.f .opt{color:var(--faint);font-weight:400}
+textarea.inp{height:auto;min-height:80px;padding:10px 12px;resize:vertical}
+.f .seg{display:flex}.f .seg button{flex:1}
+.stepper{display:flex;align-items:center;gap:0;box-shadow:inset 0 0 0 1px #d0d5dd;border-radius:10px;width:max-content}
+.stepper button{width:44px;height:42px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--mut)}
+.stepper span{min-width:40px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-top:1px solid var(--line);margin-top:8px;margin-bottom:16px}
+.sum span{color:var(--mut)}.sum b{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.wabox{background:#efeae2;border-radius:14px;padding:12px}
+.done{text-align:center;padding:12px 0 24px}
+.done .code{font-size:40px;display:block;margin:6px 0 2px}
+.done p{color:var(--mut)}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 14px;font-size:14.5px;margin-bottom:24px}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.sheet{border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.sheet td{cursor:default}.sheet tr:hover td{background:none}
+.labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lab{border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.lab svg{width:84px;height:84px;display:block;margin:0 auto 8px}
+.lab b{font-family:"Geist Mono",monospace;font-size:22px;color:var(--k)}
+.player{border-radius:14px;overflow:hidden;background:#000}
 .player svg{display:block;width:100%;height:auto}
-.ctrl{display:flex;gap:10px;align-items:center;margin-top:12px}
-.ctrl .pb{flex:1;height:8px;margin:0}
-.toasts{position:fixed;right:22px;bottom:22px;z-index:80;display:grid;gap:8px;width:min(440px,calc(100% - 24px))}
-@media (max-width:600px){.toasts{right:12px;bottom:12px}}
-.toast{background:#10263a;color:#fff;border-radius:14px;padding:12px 14px 12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 12px 30px rgb(0 0 0/.3);animation:up .25s ease;font-weight:600;font-size:14px}
-.toast button{margin-left:auto;background:rgb(255 255 255/.12);border:0;color:#fff;border-radius:999px;padding:7px 12px;font-weight:700;cursor:pointer;min-height:34px}
-@keyframes up{from{transform:translateY(10px);opacity:0}}
-.sample{font-size:12px;color:var(--faint);margin-top:28px;text-align:center}
-.switch{position:relative;width:48px;height:28px;border-radius:999px;background:var(--line2);border:0;cursor:pointer;flex:none}
-.switch:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
-.switch.on{background:var(--green)}.switch.on:after{left:23px}
-.switch:disabled{opacity:.7;cursor:default}
-.setrow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #eef2f6}
-.setrow:last-child{border:0}
-.setrow > .tools{flex:none;flex-wrap:nowrap}
-@media (max-width:600px){.setrow{flex-wrap:wrap}.setrow > .tools{flex-wrap:wrap}}
-.setrow b{display:block}.setrow span{font-size:13px;color:var(--muted)}
-.mtop{display:none}
-@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.fieldwrap,.donor{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:860px){
- .app{grid-template-columns:minmax(0,1fr)}
- .side{position:sticky;top:0;height:auto;z-index:30;flex-direction:row;align-items:center;padding:10px 12px;gap:8px}
- .brand{padding:0}.brand small,.brand b{display:none}.brand img{width:34px;height:34px}
- .side .note{display:none}
- .nav{display:flex;overflow-x:auto;gap:2px;scrollbar-width:none}
- .nav .ng{display:none}.nav a{flex:none;padding:8px 10px;font-size:13px}.nav a svg{display:none}
- .g3,.g2{grid-template-columns:minmax(0,1fr)}
- .rep{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hint{flex-wrap:wrap}.hint .btn{margin-left:48px}
-}
-@media (max-width:600px){
- main{padding:14px 14px 60px}
- .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
- .fr{grid-template-columns:minmax(0,1fr)}
- .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #eef2f6}
- .stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8.5em;text-align:start}
- .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted);font-size:12px;font-weight:700}
- .stack td:empty{display:none}
- .phone .scr{height:560px}
+.ctrl{display:flex;gap:12px;align-items:center;margin-top:14px}
+.ctrl .pb{flex:1;margin:0;height:5px}
+.ctrl span{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.names{margin-top:16px;color:var(--mut);font-size:14px}
+
+/* guide + toasts */
+.guide{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 12px 32px rgb(16 24 40/.25);max-width:calc(100% - 24px);font-size:14px}
+.guide span{color:#98a2b3;flex:none;font-variant-numeric:tabular-nums}
+.guide b{font-weight:500}
+.guide button{border:0;border-radius:9px;background:#fff;color:var(--ink);font-weight:600;height:34px;padding:0 12px;cursor:pointer;flex:none}
+.guide .gx{background:transparent;color:#98a2b3;width:30px;padding:0;font-size:18px}
+.hl{animation:hl 1.6s ease 2}
+@keyframes hl{0%{box-shadow:0 0 0 0 rgb(29 95 150/.55)}100%{box-shadow:0 0 0 14px rgb(29 95 150/0)}}
+.toasts{position:fixed;left:20px;bottom:20px;z-index:80;display:grid;gap:8px;width:min(380px,calc(100% - 24px))}
+.toast{background:#fff;border-radius:12px;padding:12px 12px 12px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 0 0 1px var(--line),0 10px 28px rgb(16 24 40/.12);animation:tin .2s ease;font-size:14px;font-weight:500}
+.toast button{margin-left:auto;background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;flex:none}
+@keyframes tin{from{transform:translateY(-6px);opacity:0}}
+.empty{text-align:center;padding:56px 16px;color:var(--mut)}
+.empty .btn{margin-top:18px}
+.note{color:var(--faint);font-size:12.5px;text-align:center;margin-top:56px}
+
+@media (max-width:900px){.split,.stage{grid-template-columns:minmax(0,1fr)}.stage .phone{margin:0 auto}.pipe{grid-template-columns:repeat(3,minmax(0,1fr))}.pipe a:nth-child(3){border-right:0}.pipe a:nth-child(n+4){border-top:1px solid var(--line)}}
+@media (max-width:700px){
+ .bar{gap:12px;padding:0 14px;flex-wrap:wrap;height:auto;padding-top:10px}
+ .logo span{display:none}
+ nav{order:3;flex-basis:100%;margin:0 -6px;padding-bottom:6px}
+ main{padding:24px 16px 120px}
+ .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.pipe a{border-right:1px solid var(--line)!important;border-top:1px solid var(--line)}.pipe a:nth-child(-n+2){border-top:0}.pipe a:nth-child(2n){border-right:0!important}
+ .pipe b{font-size:32px}
+ .reg{grid-template-columns:90px minmax(0,1fr) 56px}
+ .stack thead{display:none}.stack tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ .stack td{border:0;padding:0}.stack td.hm{display:none}
+ .row{flex-wrap:wrap}.row .acts{width:100%}
+ .guide{bottom:12px;font-size:13px;left:12px;right:12px;transform:none;max-width:none}
+ .guide b{flex:1;line-height:1.25}
+ .right{margin-left:auto}
+ .pipe a:last-child{grid-column:1/-1;border-top:1px solid var(--line)}
+ .toasts{left:12px;bottom:72px}
+ .send .big{font-size:56px}
+ .scr{height:580px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="side">
-    <div class="brand"><img src="data:image/webp;base64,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" alt="İyilikte Öncü logosu"><div><b>İYİLİKTE ÖNCÜ</b><small>KURBAN 2027</small></div></div>
-    <nav class="nav" id="nav"></nav>
-    <div class="note">Bu bir demodur. Bütün isimler, telefonlar ve tutarlar örnektir.<button type="button" data-act="reset">Demoyu baştan başlat</button></div>
-  </aside>
-  <main>
-    <div class="tour" id="tour" aria-label="Demo akışı"></div>
-    <div id="view"></div>
-    <p class="sample">Örnek verilerle hazırlanmış demo · gerçek bağışçı bilgisi içermez · IBAN örnektir</p>
-  </main>
-</div>
+<header><div class="bar">
+  <a class="logo" href="#genel"><img src="data:image/webp;base64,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" alt="">İyilikte Öncü <span>· Kurban 2027</span></a>
+  <nav id="nav" aria-label="Bölümler"></nav>
+  <div class="right"><a class="ibtn" href="#bagisci" id="nb" title="Bağışçının telefonu" aria-label="Bağışçının telefonu"></a><a class="ibtn" href="#ayarlar" id="ns" title="Ayarlar" aria-label="Ayarlar"></a></div>
+</div></header>
+<main><div id="view"></div><p class="note">Demo · örnek veriler · <button class="link" data-act="reset" style="font-size:12.5px">Baştan başlat</button></p></main>
+<div class="guide" id="guide" role="status"></div>
 <div id="layer"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
-
 <script>
 {
-const LOGO = document.querySelector('.brand img').src;
+const LOGO = document.querySelector('.logo img').src;
 const IBAN = 'TR00 0000 0000 0000 0000 0000 00';
 const REGIONS = [
   { id: 'td', name: 'Çad', type: 'b', price: 10500, quota: 14 },
@@ -488,400 +477,303 @@ const animalIcon = (k) => k === 'k'
   ? '<svg viewBox="0 0 44 30" aria-hidden="true"><ellipse cx="24" cy="14" rx="14" ry="9" fill="#e9e1d3"/><circle cx="12" cy="11" r="5" fill="#3b3330"/><rect x="15" y="20" width="3" height="8" rx="1" fill="#3b3330"/><rect x="30" y="20" width="3" height="8" rx="1" fill="#3b3330"/></svg>'
   : '<svg viewBox="0 0 44 30" aria-hidden="true"><rect x="12" y="8" width="26" height="13" rx="6" fill="#7a4a2c"/><rect x="3" y="5" width="11" height="10" rx="4" fill="#6b3f24"/><rect x="14" y="19" width="3" height="9" rx="1" fill="#5c3720"/><rect x="32" y="19" width="3" height="9" rx="1" fill="#5c3720"/></svg>';
 
-/* ---------- shell ---------- */
-function renderNav() {
-  const s = stats();
-  const badge = { odemeler: s.waiting.length + s.check.length, eslestirme: s.pendingVids.length, gonderim: s.donorsReady.length };
-  document.getElementById('nav').innerHTML = NAV.map(([id, label]) => id === 'g' ? `<div class="ng">${label}</div>` :
-    `<a href="#${id}" class="${route === id ? 'on' : ''}">${ic(id)}<span>${label}</span>${badge[id] ? `<span class="bd">${badge[id]}</span>` : ''}</a>`).join('');
-  document.getElementById('tour').innerHTML = `<a href="#panel" class="${route === 'panel' ? 'on' : ''}"><i>★</i>Panel</a>` + STEPS.map(([id, l], n) =>
-    `<span class="sep"></span><a href="#${id}" class="${route === id ? 'on' : ''} ${stepDone(id) ? 'done' : ''}"><i>${stepDone(id) ? '✓' : n + 1}</i>${l}</a>`).join('');
-  const on = document.querySelector('#tour a.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
-}
-function hint(n, title, text, next) {
-  return `<div class="hint"><span class="n">${n}</span><div><b>${title}</b><span>${text}</span></div>${next ? `<a class="btn sm" href="#${next[0]}">${next[1]} →</a>` : ''}</div>`;
-}
-function head(title, sub, actions = '') { return `<div class="head"><div><h1>${title}</h1><p>${sub}</p></div><div class="tools" style="margin:0">${actions}</div></div>`; }
-const status = (r) => ({ paid: '<span class="pill p-g">Ödendi</span>', waiting: '<span class="pill p-a">Ödeme bekleniyor</span>', check: '<span class="pill p-b">Kontrol</span>' }[r.status]);
 
-/* ---------- views ---------- */
-const V = {};
-V.panel = () => {
+/* ---------- new UI ---------- */
+ICON.check = '<path d="M20 6L9 17l-5-5"/>';
+ICON.chev = '<path d="M9 18l6-6-6-6"/>';
+ICON.video = '<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>';
+const TABS = [['genel', 'Genel'], ['kayitlar', 'Kayıtlar'], ['odemeler', 'Ödemeler'], ['gruplar', 'Gruplar'], ['videolar', 'Videolar'], ['gonderim', 'Gönderim']];
+route = 'genel';
+ui.guide = true;
+const unitOf = (r) => r.type === 'b' ? 'hisse' : 'hayvan';
+const stDot = (r) => ({ paid: '<span class="st ok">Ödendi</span>', waiting: '<span class="st wait">Bekleniyor</span>', check: '<span class="st chk">Onay bekliyor</span>' }[r.status]);
+
+function guideStep() {
+  const f = state.flags;
+  if (!f.newReg) return [1, 'Yeni bir kurban kaydı açın', 'kayitlar', '[data-act="new"]'];
+  if (!f.stmt) return [2, 'Banka hareketlerini getirin', 'odemeler', '[data-act="stmt"]'];
+  if (state.regs.some((r) => r.status === 'check')) return [2, 'Kodsuz ödemeyi onaylayın', 'odemeler', '[data-act="approve"]'];
+  if (!f.docs) return [3, 'Vekalet listesini açın', 'gruplar', '[data-act="vekalet"]'];
+  if (!f.field) return [4, 'Saha videolarını yükleyin', 'videolar', '[data-act="upload"]'];
+  if (state.videos.some((v) => !v.group)) return [4, 'Kalan videoları eşleştirin', 'videolar', '.pick select'];
+  if (!f.sent) return [5, 'Videoları gönderin', 'gonderim', '[data-act="send"]'];
+  if (!f.donor) return [6, 'Bağışçının telefonuna bakın', 'bagisci', '.phone'];
+  return [6, 'Demo bitti', null, null];
+}
+function renderShell() {
   const s = stats();
-  const quotaB = REGIONS.filter((r) => r.type === 'b').reduce((a, r) => a + r.quota, 0);
-  const fn = [['Kayıt', state.regs.length], ['Ödendi', s.paid.length], ['Grup / hayvan', s.full.length], ['Videolu', s.withVid.length], ['Mesaj gitti', s.sent]];
-  const max = Math.max(...fn.map((x) => x[1]), 1);
-  const todo = [
-    [s.waiting.length, 'kayıt ödeme bekliyor', 'odemeler'], [s.check.length, 'ödeme kontrol bekliyor', 'odemeler'],
-    [s.pendingVids.length, 'video eşleştirilmeyi bekliyor', 'eslestirme'], [s.donorsReady.length, 'bağışçıya video gönderilecek', 'gonderim'],
-    [state.groups.filter((g) => !g.id && g.type === 'b').length, 'açık grup dolmayı bekliyor', 'gruplar']
-  ].filter((x) => x[0] > 0);
-  return head('Kurban 2027', 'Kayıttan videoya bütün organizasyon tek ekranda. Yukarıdaki adımları sırayla izleyerek demoyu baştan sona görebilirsiniz.', `<button class="btn" data-act="new">${ic('plus')}Yeni kurban kaydı</button>`) +
-  `<section class="hero"><div><small>Bu yılki Kurban</small><div class="big">${nf.format(s.shares)} hisse</div><p>${s.full.length} grup ve hayvan · ${state.regs.length} kayıt · ${money(s.paid.reduce((a, r) => a + r.amount, 0))} ödendi</p>
-    <div class="trio"><div>Büyükbaş grup<b>${s.full.filter((g) => g.type === 'b').length} / ${quotaB}</b></div><div>Küçükbaş<b>${s.full.filter((g) => g.type === 'k').length}</b></div><div>Videosu hazır<b>${s.withVid.length}</b></div></div></div>
-    <div class="funnel">${fn.map(([l, v]) => `<div class="row"><span>${l}</span><div class="tr"><i style="width:${Math.max(3, v / max * 100)}%"></i></div><b>${nf.format(v)}</b></div>`).join('')}</div></section>
-  <div class="grid g4" style="margin-bottom:16px">
-    <div class="kpi"><small>Ödeme bekleyen</small><b style="color:var(--amber)">${s.waiting.length + s.check.length}</b><br><span>${money([...s.waiting, ...s.check].reduce((a, r) => a + r.amount, 0))}</span></div>
-    <div class="kpi"><small>Açık grup</small><b>${state.groups.filter((g) => !g.id).length}</b><br><span>7 hisse dolunca numara alır</span></div>
-    <div class="kpi"><small>Video bekleyen</small><b style="color:var(--red)">${s.full.length - s.withVid.length}</b><br><span>kesim sonrası yüklenecek</span></div>
-    <div class="kpi"><small>Ulaşan mesaj</small><b style="color:var(--green)">${s.sent}</b><br><span>${s.failed ? s.failed + ' tekrar denenecek' : 'WhatsApp ve SMS'}</span></div>
-  </div>
-  <div class="grid g3">
-    <div class="card" style="grid-column:span 2"><h3>Bölgeler</h3>${REGIONS.map((r) => {
-      const gs = state.groups.filter((g) => g.region === r.id && g.id); const v = gs.filter((g) => g.video).length;
-      const sentN = state.regs.filter((x) => x.region === r.id && state.msgs[x.code] === 'ok').length; const q = Math.max(r.quota, gs.length);
-      return `<div class="reg"><div class="t"><div class="animal">${animalIcon(r.type)}<div>${r.name} · ${r.type === 'b' ? 'büyükbaş' : 'küçükbaş'}<br><span>${money(state.prices[r.id])} / ${r.type === 'b' ? 'hisse' : 'hayvan'}</span></div></div><span>${gs.length} / ${r.quota} ${r.type === 'b' ? 'grup' : 'hayvan'}</span></div>
-      <div class="bar"><i style="width:${v / q * 100}%;background:var(--green)"></i><i style="width:${(gs.length - v) / q * 100}%;background:var(--sky)"></i></div>
-      <div class="leg"><span><i style="background:var(--green)"></i>videolu ${v}</span><span><i style="background:var(--sky)"></i>dolu ${gs.length - v}</span><span><i style="background:#e7eef5"></i>boş ${Math.max(0, r.quota - gs.length)}</span><span>mesaj gitti ${sentN}</span></div></div>`; }).join('')}</div>
-    <div class="card"><h3>Sıradaki işler</h3><div class="todo">${todo.length ? todo.map(([n, l, h]) => `<a href="#${h}"><b>${n}</b><span>${l}</span><em>Aç →</em></a>`).join('') : '<div class="empty"><b>Bekleyen iş yok</b>Her şey güncel.</div>'}</div>
-      <h3 style="margin-top:18px">Son hareketler</h3><div class="log">${state.log.slice(0, 6).map((l) => `<div><time>${esc(l.t)}</time><span>${esc(l.x)}</span></div>`).join('')}</div></div>
-  </div>`;
+  const badge = { odemeler: s.check.length, videolar: state.videos.filter((v) => !v.group).length, gonderim: s.donorsReady.length };
+  document.getElementById('nav').innerHTML = TABS.map(([id, l]) => `<a href="#${id}" class="${route === id ? 'on' : ''}">${l}${badge[id] ? `<i>${badge[id]}</i>` : ''}</a>`).join('');
+  const nb = document.getElementById('nb'); nb.innerHTML = ic('bagisci'); nb.classList.toggle('on', route === 'bagisci');
+  const ns = document.getElementById('ns'); ns.innerHTML = ic('ayarlar'); ns.classList.toggle('on', route === 'ayarlar');
+  const g = document.getElementById('guide'); const [n, text, to] = guideStep();
+  g.style.display = ui.guide && (to || route === 'genel') ? '' : 'none';
+  g.innerHTML = to ? `<span>Demo ${n}/6</span><b>${text}</b><button type="button" data-act="guide">Göster</button><button type="button" class="gx" data-act="gclose" aria-label="Gizle">×</button>`
+    : `<span>Demo</span><b>Bitti. Tüm akışı gördünüz.</b><button type="button" data-act="reset">Baştan</button><button type="button" class="gx" data-act="gclose" aria-label="Gizle">×</button>`;
+}
+const top = (title, action = '') => `<div class="top"><h1>${title}</h1>${action}</div>`;
+
+const V = {};
+V.genel = () => {
+  const s = stats();
+  const pend = [...s.waiting, ...s.check];
+  const steps = [['kayitlar', state.regs.length, 'Kayıt', ''], ['odemeler', s.paid.length, 'Ödendi', pend.length ? pend.length + ' bekliyor' : ''], ['gruplar', s.full.length, 'Hayvan', state.groups.some((g) => !g.id) ? state.groups.filter((g) => !g.id).length + ' grup doluyor' : ''], ['videolar', s.withVid.length, 'Videolu', s.full.length - s.withVid.length ? (s.full.length - s.withVid.length) + ' eksik' : ''], ['gonderim', s.sent, 'Bağışçıya gitti', s.failed ? s.failed + ' ulaşmadı' : '']];
+  const todo = [[s.check.length, 'ödeme onay bekliyor', 'odemeler'], [s.waiting.length, 'kayıt ödeme yapmadı', 'odemeler'], [state.videos.filter((v) => !v.group).length, 'video eşleşmedi', 'videolar'], [s.donorsReady.length, 'bağışçıya video gönderilecek', 'gonderim']].filter((x) => x[0]);
+  return top('Kurban 2027', `<button class="btn" data-act="new">${ic('plus')}Yeni kayıt</button>`) +
+  `<div class="pipe">${steps.map(([h, n, l, w]) => `<a href="#${h}"><b>${nf.format(n)}</b><span>${l}</span><small>${w}</small></a>`).join('')}</div>
+  <div class="split"><div><h2>Bölgeler</h2>${REGIONS.map((r) => {
+    const gs = state.groups.filter((g) => g.region === r.id && g.id); const v = gs.filter((g) => g.video).length; const q = Math.max(r.quota, gs.length);
+    return `<div class="reg"><div><b>${r.name}</b><small>${r.type === 'b' ? 'Büyükbaş' : 'Küçükbaş'}</small></div><div class="track"><i style="width:${v / q * 100}%;background:var(--grn)"></i><i style="width:${(gs.length - v) / q * 100}%;background:var(--acc)"></i></div><div class="n">${gs.length} / ${r.quota}</div></div>`; }).join('')}</div>
+  <div><h2>Bekleyen</h2>${todo.length ? `<div class="list">${todo.map(([n, l, h]) => `<a class="row" href="#${h}"><span class="num">${n}</span><span class="main">${l}</span><span class="chev">${ic('chev')}</span></a>`).join('')}</div>` : '<p style="color:var(--mut)">Bekleyen iş yok.</p>'}</div></div>`;
 };
 
 V.kayitlar = () => {
   const q = ui.q.toLocaleLowerCase('tr');
-  const counts = { all: state.regs.length, waiting: state.regs.filter((r) => r.status !== 'paid').length, paid: state.regs.filter((r) => r.status === 'paid').length };
+  const cnt = { all: state.regs.length, waiting: state.regs.filter((r) => r.status !== 'paid').length, paid: state.regs.filter((r) => r.status === 'paid').length };
   const rows = state.regs.filter((r) => (ui.f === 'all' || (ui.f === 'paid' ? r.status === 'paid' : r.status !== 'paid')) && (!q || (r.name + ' ' + r.code + ' ' + r.phone + ' ' + region(r.region).name).toLocaleLowerCase('tr').includes(q))).slice().reverse();
-  return hint(1, 'Telefonla gelen bir kurban kaydı açın', 'Bağışçı arar ya da yazar. "Yeni kurban kaydı"na basın; telefon zorunludur. Kaydedince bağışçıya IBAN ve ödeme kodu gider.', stepDone('kayitlar') ? ['odemeler', 'Ödemelere geç'] : null) +
-  head('Kurban kayıtları', `${state.regs.length} kayıt · her kayıt bir ödeme kodu alır`, `<button class="btn" data-act="new">${ic('plus')}Yeni kurban kaydı</button>`) +
-  `<div class="tools"><label class="search">${ic('search')}<input id="q" type="search" placeholder="İsim, kod, telefon veya bölge ara" value="${esc(ui.q)}" aria-label="Kayıt ara"></label>
-   <div class="chips">${[['all', 'Hepsi'], ['waiting', 'Ödeme bekleyen'], ['paid', 'Ödendi']].map(([k, l]) => `<button class="chip ${ui.f === k ? 'on' : ''}" data-act="filter" data-v="${k}">${l}<b>${counts[k]}</b></button>`).join('')}</div></div>
-  <div class="card tablecard">${rows.length ? `<table class="stack"><thead><tr><th>Kod</th><th>Bağışçı</th><th>Telefon</th><th>Bölge</th><th class="r">Hisse</th><th class="r">Tutar</th><th>Durum</th><th>Grup</th></tr></thead><tbody>${rows.map((r) => `<tr class="click" data-act="open" data-code="${r.code}" tabindex="0"><td><span class="code">${r.code}</span></td><td><b>${esc(r.name)}</b><div class="mut">${esc(r.reason)}${r.adina.length > 1 || r.adina[0] !== r.name ? ' · ' + r.adina.length + ' kişi adına' : ''}</div></td><td>${fmtPhone(r.phone)}</td><td>${region(r.region).name}</td><td class="r">${r.shares}</td><td class="r">${money(r.amount)}</td><td>${status(r)}</td><td>${r.status === 'paid' ? groupsOf(r).map((g) => g.id ? `<span class="gid">${g.id}</span>` : '<span class="pill p-n">açık grup</span>').join(' ') : ''}</td></tr>`).join('')}</tbody></table>` : `<div class="empty"><b>Bu aramada kayıt yok</b>Aramayı temizleyin veya yeni bir kayıt açın.</div>`}</div>`;
+  return top('Kayıtlar', `<button class="btn" data-act="new">${ic('plus')}Yeni kayıt</button>`) +
+  `<div class="tools"><label class="search">${ic('search')}<input id="q" type="search" placeholder="Ara" value="${esc(ui.q)}" aria-label="Kayıt ara"></label>
+  <div class="seg">${[['all', 'Tümü'], ['waiting', 'Bekleyen'], ['paid', 'Ödendi']].map(([k, l]) => `<button class="${ui.f === k ? 'on' : ''}" data-act="filter" data-v="${k}">${l}<em>${cnt[k]}</em></button>`).join('')}</div></div>
+  ${rows.length ? `<table class="stack"><thead><tr><th>Kod</th><th>Bağışçı</th><th class="hm">Bölge</th><th class="r hm">Hisse</th><th class="r">Tutar</th><th>Durum</th></tr></thead><tbody>${rows.map((r) => `<tr data-act="open" data-code="${r.code}" tabindex="0"><td><span class="code">${r.code}</span></td><td>${esc(r.name)}</td><td class="hm">${region(r.region).name}</td><td class="r hm">${r.shares}</td><td class="r">${money(r.amount)}</td><td>${stDot(r)}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Sonuç yok.</div>'}`;
 };
 
 V.odemeler = () => {
   const s = stats();
-  const stmt = state.flags.stmt;
-  return hint(2, stmt ? 'Kodsuz ödemeleri onaylayın' : 'Banka hareketlerini getirin', stmt ? 'Açıklamasında kod olanlar kendiliğinden eşleşti. Kod yazmayanlar isim ve tutarla önerildi; kontrol edip onaylayın.' : '"Ekstreyi getir"e basın. Banka API bağlanınca bu adım tamamen kendiliğinden olur.', stepDone('odemeler') ? ['gruplar', 'Gruplara geç'] : null) +
-  head('Ödemeler', 'Kurban ödemeleri ödeme koduyla eşleşir; şüpheli olanı ekip onaylar.', stmt ? '' : `<button class="btn" data-act="stmt">${ic('upload')}Ekstreyi getir (örnek)</button>`) +
-  (state.stmtRows ? `<div class="card" style="margin-bottom:16px"><h3>Bugünkü banka hareketleri <span class="mut">Ziraat Katılım · ${state.stmtRows.length} hareket</span></h3><table class="stack"><thead><tr><th>Açıklama</th><th class="r">Tutar</th><th>Sonuç</th></tr></thead><tbody>${state.stmtRows.map((x) => `<tr><td><span style="font-family:ui-monospace,Menlo,monospace;font-size:13px">${esc(x.text)}</span></td><td class="r"><b>${money(x.amount)}</b></td><td>${x.res}</td></tr>`).join('')}</tbody></table></div>` : '') +
-  `<div class="grid g2">
-   <div class="card"><h3>Kontrol bekleyen <span class="pill p-b">${s.check.length}</span></h3>${s.check.length ? s.check.map((r) => `<div class="setrow"><div><b><span class="code">${r.code}</span> · ${esc(r.name)}</b><span>Kod yazılmamış · ${esc(r.matchText || '')} · isim ve tutar tutuyor</span></div><div class="tools" style="margin:0"><button class="btn sm gh" data-act="reject" data-code="${r.code}">Bu değil</button><button class="btn sm" data-act="approve" data-code="${r.code}">Onayla</button></div></div>`).join('') : '<div class="empty"><b>Kontrol bekleyen ödeme yok</b>Kodlu ödemeler kendiliğinden eşleşir.</div>'}</div>
-   <div class="card"><h3>Ödeme bekleniyor <span class="pill p-a">${s.waiting.length}</span></h3>${s.waiting.length ? s.waiting.map((r) => `<div class="setrow"><div><b><span class="code">${r.code}</span> · ${esc(r.name)}</b><span>${region(r.region).name} · ${r.shares} ${r.type === 'b' ? 'hisse' : 'hayvan'} · ${money(r.amount)} · ${r.day ? r.day + ' gündür bekliyor' : 'bugün kaydedildi'}</span></div><div class="tools" style="margin:0"><button class="btn sm gh" data-act="remind" data-code="${r.code}">Hatırlat</button><button class="btn sm gh" data-act="cash" data-code="${r.code}">Nakit alındı</button></div></div>`).join('') : '<div class="empty"><b>Ödeme bekleyen kayıt yok</b></div>'}</div>
-  </div>`;
+  const stmt = state.stmtRows;
+  return top('Ödemeler', stmt ? '' : `<button class="btn" data-act="stmt">Banka hareketlerini getir</button>`) +
+  (stmt ? `<details class="row" style="display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:0"><summary style="cursor:pointer;font-weight:500">${stmt.length} banka hareketi okundu · ${stmt.filter((x) => x.k === 'ok').length} kodla eşleşti</summary><table style="margin-top:10px"><tbody>${stmt.map((x) => `<tr style="cursor:default"><td class="mono" style="font-size:13px;color:var(--mut)">${esc(x.text)}</td><td class="r">${money(x.amount)}</td><td>${x.res}</td></tr>`).join('')}</tbody></table></details>` : '') +
+  (s.check.length ? `<h2>Onay bekliyor <em>${s.check.length}</em></h2><div class="list">${s.check.map((r) => `<div class="row"><div class="main"><b>${esc(r.name)}</b> <span class="code">${r.code}</span><small>Kod yazılmamış · isim ve tutar tutuyor · ${money(r.amount)}</small></div><div class="acts"><button class="btn sm sec" data-act="reject" data-code="${r.code}">Değil</button><button class="btn sm" data-act="approve" data-code="${r.code}">Onayla</button></div></div>`).join('')}</div>` : '') +
+  `<h2>Ödeme yapmadı <em>${s.waiting.length}</em></h2>${s.waiting.length ? `<div class="list">${s.waiting.map((r) => `<div class="row"><div class="main"><b>${esc(r.name)}</b> <span class="code">${r.code}</span><small>${region(r.region).name} · ${r.shares} ${unitOf(r)} · ${money(r.amount)}${r.day ? ' · ' + r.day + ' gün' : ' · bugün'}</small></div><div class="acts"><button class="btn sm sec" data-act="cash" data-code="${r.code}">Nakit</button><button class="btn sm sec" data-act="remind" data-code="${r.code}">Hatırlat</button></div></div>`).join('')}</div>` : '<p style="color:var(--mut)">Herkes ödedi.</p>'}`;
 };
 
 V.gruplar = () => {
   const r = region(ui.gr);
   const gs = state.groups.filter((g) => g.region === r.id).sort((a, b) => (a.id ? 0 : 1) - (b.id ? 0 : 1) || String(a.id).localeCompare(String(b.id)));
-  return hint(3, 'Gruplar kendiliğinden doldu', 'Ödenen hisseler açık gruba eklenir; 7 hisse dolunca grup kurban numarası alır. Vekalet listesi ve etiketleri tek tıkla alın.', stepDone('gruplar') ? ['saha', 'Sahaya geç'] : null) +
-  head('Gruplar', 'Büyükbaşta 7 hisse bir hayvandır; küçükbaşta her hayvan kendi numarasını alır.', `<button class="btn gh" data-act="labels">${ic('file')}Etiketler</button><button class="btn" data-act="vekalet">${ic('file')}Vekalet listesi</button>`) +
-  `<div class="gtabs">${REGIONS.map((x) => `<button class="chip ${ui.gr === x.id ? 'on' : ''}" data-act="region" data-v="${x.id}">${x.name}<b>${state.groups.filter((g) => g.region === x.id && g.id).length}</b></button>`).join('')}</div>
-  <div class="groups">${gs.map((g) => {
-    const names = [...new Set(g.slots.map((x) => x.name))];
-    return `<div class="grp ${g.id ? 'full' : ''} ${g.flash ? 'flash' : ''}"><div class="gh"><div class="animal">${animalIcon(g.type)}<b class="${g.id ? '' : 'open'}">${g.id ? `<span class="gid">${g.id}</span>` : 'Açık grup'}</b></div>${g.id ? (g.video ? '<span class="pill p-g">Videolu</span>' : `<span class="pill p-g">✓ ${g.type === 'b' ? '7/7' : 'hazır'}</span>`) : `<span class="pill p-b">${g.slots.length}/7 doluyor</span>`}</div>
-      ${g.type === 'b' ? `<div class="slots">${Array.from({ length: 7 }, (_, n) => { const x = g.slots[n]; return x ? `<span class="f ${x.fresh ? 'new' : ''}" title="${esc(x.name)}">${esc(ini(x.name))}</span>` : '<span></span>'; }).join('')}</div>` : ''}
-      <div class="names">${names.map(esc).join(' · ')}</div>
-      <div class="foot"><span class="mut">${[...new Set(g.slots.map((x) => x.code))].join(', ')}</span>${g.video ? `<button class="btn sm gh" data-act="play" data-g="${g.id}">Videoyu izle</button>` : ''}</div></div>`; }).join('') || '<div class="empty"><b>Bu bölgede grup yok</b></div>'}</div>`;
+  return top('Gruplar', `<div class="tools" style="margin:0"><button class="btn sec" data-act="labels">Etiketler</button><button class="btn sec" data-act="vekalet">Vekalet listesi</button></div>`) +
+  `<div class="seg">${REGIONS.map((x) => `<button class="${ui.gr === x.id ? 'on' : ''}" data-act="region" data-v="${x.id}">${x.name}<em>${state.groups.filter((g) => g.region === x.id && g.id).length}</em></button>`).join('')}</div>
+  <div class="gridg">${gs.map((g, n) => `<button type="button" class="g ${g.id ? 'full' : 'open'} ${g.flash ? 'flash' : ''}" data-act="group" data-i="${state.groups.indexOf(g)}"><div class="h"><b>${g.id || 'Doluyor'}</b><small>${g.type === 'b' ? g.slots.length + '/7' : '1 hayvan'}</small></div>
+    ${g.type === 'b' ? `<div class="dots">${Array.from({ length: 7 }, (_, k) => `<i class="${g.slots[k] ? 'f' : ''} ${g.slots[k] && g.slots[k].fresh ? 'new' : ''}"></i>`).join('')}</div>` : `<div style="color:var(--mut);font-size:13.5px">${esc(g.slots[0].name)}</div>`}
+    ${g.video ? `<div class="vid" style="margin-top:12px">${ic('video')}Video var</div>` : ''}</button>`).join('')}</div>`;
 };
 
-V.saha = () => {
-  const s = stats();
+V.videolar = () => {
   const vids = state.videos;
-  return hint(4, 'Kesim günü: saha ekibi videoları yükler', 'Saha ekibi kendisine gönderilen linki telefonda açar, videoları toplu seçer. Telefonun içindeki "Videoları seç"e basın.', stepDone('saha') ? ['eslestirme', 'Eşleştirmeye geç'] : null) +
-  head('Saha ve videolar', 'Saha ekibi hesap açmadan linkten yükler. Videolar yüklenirken küçültülür.') +
-  `<div class="fieldwrap"><div>
-    <div class="card" style="margin-bottom:16px"><h3>Saha yükleme linki <span class="pill p-g">Açık · 30 gün</span></h3><div class="linkbox">iyilikteoncu.com/u/Xk3p9QaR2mT7…</div>
-      <div class="tools" style="margin:12px 0 0"><button class="btn sm gh" data-act="copylink">${ic('copy')}Kopyala</button><button class="btn sm wa" data-act="walink">WhatsApp'tan gönder</button><span class="mut">Bağışçı bilgisi bu sayfada görünmez.</span></div></div>
-    <div class="grid g3" style="margin-bottom:16px"><div class="kpi"><small>Yüklenen video</small><b>${vids.length}</b></div><div class="kpi"><small>Kazanılan yer</small><b>${vids.length ? Math.round(vids.reduce((a, v) => a + v.size - v.small, 0) / 1024 * 10) / 10 + ' GB' : '—'}</b></div><div class="kpi"><small>Videosu eksik grup</small><b style="color:var(--red)">${s.full.length - s.withVid.length}</b></div></div>
-    <div class="card"><h3>Yüklemeler</h3>${vids.length ? `<table class="stack"><thead><tr><th>Dosya</th><th>Boyut</th><th>Grup</th><th>Durum</th></tr></thead><tbody>${vids.slice(0, 40).map((v) => `<tr><td><span style="font-family:ui-monospace,Menlo,monospace;font-weight:600">${esc(v.file)}</span></td><td>${v.size} → <b>${v.small} MB</b></td><td>${v.group ? `<span class="gid">${v.group}</span>` : '<span class="pill p-a">eşleşmedi</span>'}</td><td>${v.group ? (v.auto ? '<span class="pill p-g">✓ otomatik</span>' : '<span class="pill p-g">✓ ekip seçti</span>') : '<span class="pill p-a">kontrol bekliyor</span>'}</td></tr>`).join('')}</tbody></table>${vids.length > 40 ? `<p class="mut">ve ${vids.length - 40} video daha</p>` : ''}` : '<div class="empty"><b>Henüz video yok</b>Kesim günü saha ekibi yükledikçe burada görünür.</div>'}</div>
-  </div>
-  <div><div class="phone"><div class="scr"><div class="notch"></div><div class="fhd"><small>SAHA YÜKLEME</small><b>Kurban kesimi — 2027</b><span>Çad · Nijer · Yemen ekipleri</span></div><div class="fbody" id="fbody">
-    <div class="f"><label for="sender">Adınız</label><input class="inp" id="sender" value="Abdullah (saha ekibi)"></div>
-    ${state.flags.field ? `<div class="empty" style="padding:20px 6px"><b>✓ ${vids.length} video gönderildi</b>Teşekkürler. Yeni video eklemek için tekrar seçebilirsiniz.</div>` : `<div class="drop" data-act="upload" role="button" tabindex="0">＋ Videoları seç (toplu)<span>Dosya adı kurban numarası olursa kendiliğinden eşleşir: B1003.mp4</span></div>`}
-    <div id="ups"></div></div></div></div><p class="mut" style="text-align:center;margin-top:10px">Saha ekibinin telefonunda görünen sayfa</p></div></div>`;
-};
-
-V.eslestirme = () => {
-  const check = state.videos.filter((v) => v.state === 'ready' && !v.group);
-  const auto = state.videos.filter((v) => v.group);
-  const missing = state.groups.filter((g) => g.id && !g.video);
-  const free = missing.map((g) => g.id);
-  const tabs = [['check', 'Kontrol bekliyor', check.length], ['done', 'Eşleşti', auto.length], ['missing', 'Videosu yok', missing.length]];
-  let body = '';
-  if (!state.flags.field) body = '<div class="empty"><b>Henüz video yüklenmedi</b>Önce "Saha" adımında videoları yükleyin.</div>';
-  else if (ui.mt === 'check') body = check.length ? `<div class="mcards">${check.map((v) => `<div class="mcard"><div class="pv" data-act="playv" data-f="${esc(v.file)}">${poster(v.real, region(v.region).type, 3)}<span class="play"><i></i></span></div><div class="mb"><div class="fn">${esc(v.file)}</div><div class="mut">Dosya adında numara yok. Videoyu izleyin, etiketteki numarayı seçin.</div><div class="selrow"><select id="sel-${esc(v.file)}" aria-label="Grup seçin"><option value="">Grup seçin…</option>${free.filter((id) => state.groups.find((g) => g.id === id).region === v.region).map((id) => `<option>${id}</option>`).join('')}</select><button class="btn sm" data-act="assign" data-f="${esc(v.file)}">Kaydet</button></div></div></div>`).join('')}</div>` : '<div class="empty"><b>Kontrol bekleyen video kalmadı</b>Bütün videolar gruplarına bağlandı.</div>';
-  else if (ui.mt === 'done') body = `<div class="mlist">${auto.map((v) => `<div class="mini" data-act="play" data-g="${v.group}">${poster(v.group, region(v.region).type, 3)}<div><b class="gid">${v.group}</b><span class="mut">${v.auto ? 'otomatik' : 'ekip seçti'}</span></div></div>`).join('')}</div>`;
-  else body = missing.length ? `<div class="card"><table class="stack"><thead><tr><th>Grup</th><th>Bölge</th><th>Bağışçılar</th><th></th></tr></thead><tbody>${missing.map((g) => `<tr><td><span class="gid">${g.id}</span></td><td>${region(g.region).name}</td><td>${[...new Set(g.slots.map((x) => esc(x.name)))].join(', ')}</td><td class="r"><button class="btn sm gh" data-act="askfield" data-g="${g.id}">Sahaya sor</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty"><b>Her grubun videosu var</b></div>';
-  return hint(5, 'Sistem eşleştirdi, şüpheliyi siz seçin', 'Numaralı dosyalar kendiliğinden bağlandı. Adı numara olmayan videoyu izleyin; etiketteki numarayı seçip kaydedin.', stepDone('eslestirme') ? ['gonderim', 'Gönderime geç'] : null) +
-  head('Video eşleştirme', 'Her video doğru kurbana bağlanmadan bağışçıya gönderilmez.') +
-  `<div class="gtabs">${tabs.map(([k, l, n]) => `<button class="chip ${ui.mt === k ? 'on' : ''}" data-act="mtab" data-v="${k}">${l}<b>${n}</b></button>`).join('')}</div>${body}`;
+  if (!state.flags.field) return `<div class="stage"><div class="txt"><h1>Kesim günü</h1><p>Saha ekibi linki telefonda açar, videoları seçer. Hesap gerekmez. Dosya adı kurban numarasıysa video kendiliğinden eşleşir.</p><button class="btn sec" data-act="copylink">${ic('copy')}Saha linkini kopyala</button></div>
+    <div class="phone"><div class="scr"><div class="notch"></div><div class="fh"><small>İyilikte Öncü · saha</small><b>Kurban videoları</b></div><div class="fb" id="fb"><div class="drop" data-act="upload" role="button" tabindex="0">${ic('upload')}Videoları seç</div><div id="ups"></div></div></div></div></div>`;
+  const left = vids.filter((v) => !v.group); const ok = vids.filter((v) => v.group);
+  const free = state.groups.filter((g) => g.id && !g.video);
+  return top('Videolar', `<span style="color:var(--mut)">${vids.length} video · ${Math.round(vids.reduce((a, v) => a + v.size - v.small, 0) / 102.4) / 10} GB küçültüldü</span>`) +
+  (left.length ? `<h2 style="margin-top:0">Eşleşmedi <em>${left.length}</em></h2><div class="vgrid">${left.map((v) => `<div class="vc"><div class="pv" data-act="playv" data-f="${esc(v.file)}">${poster(v.real, region(v.region).type, 3)}<span class="play"><i></i></span></div><div class="meta"><span class="mono">${esc(v.file)}</span></div><div class="pick"><select id="sel-${esc(v.file)}" aria-label="Kurban numarası"><option value="">Numara seçin</option>${free.filter((g) => g.region === v.region).map((g) => `<option>${g.id}</option>`).join('')}</select><button class="btn" data-act="assign" data-f="${esc(v.file)}">Kaydet</button></div></div>`).join('')}</div>` : '') +
+  `<h2 ${left.length ? '' : 'style="margin-top:0"'}>Eşleşti <em>${ok.length}</em></h2><div class="thumbs">${ok.map((v) => `<div class="th" data-act="play" data-g="${v.group}"><div>${poster(v.group, region(v.region).type, 3)}</div><b>${v.group}</b></div>`).join('')}</div>`;
 };
 
 V.gonderim = () => {
-  const s = stats();
-  const ready = s.donorsReady;
-  const list = state.regs.filter((r) => state.msgs[r.code] && state.msgs[r.code] !== 'fail').slice(-8).reverse();
-  return hint(6, 'Tek tuşla herkese kendi videosu', 'Videosu hazır gruplardaki her bağışçıya, kendi kurbanının linki WhatsApp ile gider. Ulaşmayanlar SMS ile tekrar denenir.', stepDone('gonderim') ? ['bagisci', 'Bağışçının telefonuna geç'] : null) +
-  head('Gönderim', 'Kime ulaştı, kime ulaşmadı: anında rapor.', `<button class="btn wa" data-act="send" ${ready.length && !ui.sending ? '' : 'disabled'}>${ic('send')}Videoları gönder (${ready.length} bağışçı)</button>`) +
-  `<div class="rep"><div style="background:var(--gsoft);color:var(--green)"><b id="r-ok">${s.sent}</b>iletildi</div><div style="background:var(--asoft);color:var(--amber)"><b id="r-wait">${ready.length}</b>gönderilecek</div><div style="background:var(--rsoft);color:var(--red)"><b id="r-fail">${s.failed}</b>iletilemedi</div><div style="background:#eef2f6;color:var(--muted)"><b>0</b>telefon yok</div></div>
-  <div class="card" style="margin-bottom:16px"><div class="pb" style="height:10px;margin:0"><i id="sendbar" style="width:${state.flags.sent ? 100 : 0}%" class="${state.flags.sent ? 'ok' : ''}"></i></div><p class="mut" id="sendtxt" style="margin:8px 0 0">${state.flags.sent ? 'Gönderim tamamlandı.' : ready.length ? 'Hazır. Gönder\'e basınca her bağışçıya kendi linki gider.' : 'Önce videoları eşleştirin.'}</p></div>
-  ${s.failed ? `<div class="card" style="margin-bottom:16px;border:1.5px solid #f2c7c2"><h3>İletilemedi <button class="btn sm" data-act="sms">SMS ile tekrar dene (${s.failed})</button></h3>${state.regs.filter((r) => state.msgs[r.code] === 'fail').map((r) => `<div class="setrow"><div><b>${esc(r.name)}</b><span>${fmtPhone(r.phone)} · WhatsApp kullanmıyor</span></div><span class="pill p-r">✗ iletilemedi</span></div>`).join('')}</div>` : ''}
-  <div class="card"><h3>Son gönderilenler</h3>${list.length ? list.map((r) => `<div class="setrow"><div><b>${esc(r.name)}</b><span>${groupsOf(r).map((g) => g.id).join(', ')} · ${state.msgs[r.code] === 'sms' ? 'SMS' : 'WhatsApp'}</span></div>${state.msgs[r.code] === 'fail' ? '<span class="pill p-r">✗ iletilemedi</span>' : '<span class="pill p-g">✓ iletildi</span>'}</div>`).join('') : '<div class="empty"><b>Henüz gönderim yok</b></div>'}</div>`;
+  const s = stats(); const n = s.donorsReady.length;
+  return top('Gönderim') +
+  `<div class="send">${state.flags.sent && !n ? `<div class="big" style="color:var(--grn)">${s.sent}</div><p>bağışçıya kendi videosu ulaştı</p>` : `<div class="big" id="sbig">${n}</div><p>bağışçının videosu hazır</p><button class="btn wa lg" data-act="send" ${n && !ui.sending ? '' : 'disabled'}>WhatsApp ile gönder</button>`}
+  <div class="prog"><i id="sbar" style="width:${state.flags.sent && !n ? 100 : 0}%"></i></div>
+  <div class="res"><div><b id="rok">${s.sent}</b>ulaştı</div><div class="bad"><b id="rfail">${s.failed}</b>ulaşmadı</div></div></div>` +
+  (s.failed ? `<h2>Ulaşmadı <em>${s.failed}</em> <span style="margin-left:auto"><button class="btn sm" data-act="sms">SMS ile gönder</button></span></h2><div class="list">${state.regs.filter((r) => state.msgs[r.code] === 'fail').map((r) => `<div class="row"><div class="main"><b>${esc(r.name)}</b><small>${fmtPhone(r.phone)} · WhatsApp yok</small></div><span class="st bad">Ulaşmadı</span></div>`).join('')}</div>` : '');
 };
 
 V.bagisci = () => {
-  const paid = state.regs.filter((r) => r.status === 'paid' || r.status === 'waiting');
+  const opts = state.regs.filter((r) => r.status !== 'check');
   const r = state.regs.find((x) => x.code === ui.donor) || state.regs.find((x) => x.name === 'Hasan Çelik');
   if (!state.flags.donor) { state.flags.donor = true; save(); }
   const gs = groupsOf(r); const g = gs.find((x) => x.video) || gs[0];
-  const isPaid = r.status === 'paid'; const sent = state.msgs[r.code] === 'ok' || state.msgs[r.code] === 'sms';
-  const unit = r.type === 'b' ? 'hisse' : 'hayvan';
-  const msgs = [`<div class="day"><span>12 Nisan</span></div><div class="msg">${esc(first(r.name))} Bey/Hanım, Kurban kaydınız alındı: <b>${region(r.region).name} · ${r.shares} ${unit} · ${money(r.amount)}</b>.<br>IBAN: ${IBAN}<br>Açıklamaya <b>${r.code}</b> yazmanız yeterli. Allah kabul etsin.<time>11:05 ✓✓</time></div>`];
-  if (isPaid) msgs.push(`<div class="msg me">Gönderdim, hayırlı olsun.<time>19:40</time></div><div class="day"><span>13 Nisan</span></div><div class="msg">Ödemeniz ulaştı. ${g && g.id ? `Kurbanınız <b>${g.id}</b> numaralı ${r.type === 'b' ? 'gruba' : 'hayvan olarak'} kaydedildi.` : 'Hisseniz gruba eklendi; grup dolunca numarası bildirilecek.'} Takip: <a>iyilikteoncu.com/t/${r.code.toLowerCase()}9Qa</a><time>09:12 ✓✓</time></div>`);
-  if (sent && g) msgs.push(`<div class="day"><span>16 Mayıs</span></div><div class="msg"><div class="vthumb" data-act="play" data-g="${g.id}">${poster(g.id, g.type, 3)}<span class="play"><i></i></span></div><b>${g.id}</b> numaralı kurbanınız ${region(r.region).name}'da kesildi. Hisseleriniz ihtiyaç sahiplerine ulaştırıldı. Videonuz: <a>iyilikteoncu.com/t/${r.code.toLowerCase()}9Qa</a><time>10:42 ✓✓</time></div><div class="msg me">Allah razı olsun 🤲<time>10:50</time></div>`);
-  const steps = [[true, 'Kayıt alındı', '12 Nisan · ' + r.code], [isPaid, 'Ödeme alındı', isPaid ? '13 Nisan' : 'bekleniyor'], [isPaid && g && g.id, 'Kurban numarası', g && g.id ? g.id + ' · ' + region(r.region).name : 'grup dolunca'], [!!(g && g.video), 'Kesildi, videonuz hazır', g && g.video ? '16 Mayıs' : 'Kurban günü']];
-  const cur = steps.findIndex((x) => !x[0]);
+  const paid = r.status === 'paid'; const sent = ['ok', 'sms'].includes(state.msgs[r.code]);
+  const link = `iyilikteoncu.com/t/${r.code.toLowerCase()}9Qa`;
+  const msgs = [`<div class="day"><span>12 Nisan</span></div><div class="msg">Kurban kaydınız alındı: <b>${region(r.region).name}, ${r.shares} ${unitOf(r)}, ${money(r.amount)}</b>.<br><br>IBAN: ${IBAN}<br>Açıklama: <b>${r.code}</b><time>11:05</time></div>`];
+  if (paid) msgs.push(`<div class="msg me">Gönderdim, hayırlı olsun.<time>19:40</time></div><div class="day"><span>13 Nisan</span></div><div class="msg">Ödemeniz ulaştı. ${g && g.id ? `Kurban numaranız: <b>${g.id}</b>.` : 'Grubunuz dolunca numaranızı göndereceğiz.'}<br><a>${link}</a><time>09:12</time></div>`);
+  if (sent && g && g.video) msgs.push(`<div class="day"><span>16 Mayıs</span></div><div class="msg"><div class="vt" data-act="play" data-g="${g.id}">${poster(g.id, g.type, 3)}<span class="play"><i></i></span></div><b>${g.id}</b> numaralı kurbanınız ${region(r.region).name}'da kesildi. Allah kabul etsin.<br><a>${link}</a><time>10:42</time></div><div class="msg me">Allah razı olsun<time>10:50</time></div>`);
+  const st = [[true, 'Kayıt', '12 Nisan'], [paid, 'Ödeme', paid ? '13 Nisan' : 'bekleniyor'], [paid && g && g.id, 'Kurban numarası', g && g.id ? g.id : 'grup dolunca'], [!!(g && g.video), 'Kesim videosu', g && g.video ? '16 Mayıs' : 'bayramda']];
   const scr = ui.ptab === 'wa'
-    ? `<div class="wa-h"><img src="${LOGO}" alt=""><div><b>İyilikte Öncü</b><small>İşletme hesabı · doğrulanmış</small></div></div><div class="chat">${msgs.join('')}</div>`
-    : `<div class="trk"><div class="th"><small>BAĞIŞ TAKİBİ</small><b>Merhaba ${esc(first(r.name))}</b><span>Kurban · ${region(r.region).name}${g && g.id ? ' · ' + g.id : ''}</span></div><div class="facts"><div><small>Tutar</small><b>${money(r.amount)}</b></div><div><small>${r.type === 'b' ? 'Hisse' : 'Hayvan'}</small><b>${r.shares} ${unit}</b></div></div><div class="steps">${steps.map((x, n) => `<div class="st ${x[0] ? '' : n === cur ? 'now' : 'w'}"><i>${x[0] ? '✓' : n + 1}</i><div><b>${x[1]}</b><span>${esc(x[2])}</span></div></div>`).join('')}</div>${g && g.video ? `<div class="vid" data-act="play" data-g="${g.id}">${poster(g.id, g.type, 3)}<span class="play"><i></i></span></div><p class="mut" style="margin:0 16px 16px">Adına: ${r.adina.map(esc).join(', ')}</p>` : '<p class="mut" style="margin:0 16px 16px">Kurban günü videonuz burada görünecek.</p>'}</div>`;
-  return hint(7, 'Bağışçı ne görüyor?', 'Uygulama yok, şifre yok. Bağışçı yalnızca WhatsApp mesajını ve kendi takip linkini açar. Soldan başka bir bağışçı seçebilirsiniz.', null) +
-  head('Bağışçının telefonu', 'Bütün süreç bağışçının gözünden: kayıt, ödeme, numara, video.') +
-  `<div class="donor"><div class="dside"><div class="card"><h3>Bağışçı seçin</h3><select id="donor" aria-label="Bağışçı seçin">${paid.map((x) => `<option value="${x.code}" ${x.code === r.code ? 'selected' : ''}>${esc(x.name)} · ${x.code}${groupsOf(x).find((y) => y.video) ? ' · videolu' : ''}</option>`).join('')}</select></div>
-    <div class="card"><h3>${esc(r.name)} <span class="code">${r.code}</span></h3><dl class="kv"><dt>Telefon</dt><dd>${fmtPhone(r.phone)}</dd><dt>Bölge</dt><dd>${region(r.region).name}</dd><dt>Adına</dt><dd>${r.adina.map(esc).join(', ')}</dd><dt>Sebep</dt><dd>${esc(r.reason)}</dd><dt>Grup</dt><dd>${gs.map((x) => x.id || 'açık grup').join(', ') || '—'}</dd></dl>
-      <div class="tl">${steps.map((x) => `<div class="${x[0] ? 'ok' : ''}"><i></i><span><b>${x[1]}</b> · ${esc(x[2])}</span></div>`).join('')}</div></div>
-    <div class="card"><h3>Bağışçı için güvenli</h3><div class="mut">Sayfada yalnızca ilk adı görünür; soyadı, telefon ve diğer bağışçılar görünmez. Link kişiye özeldir ve istenince kapatılır.</div></div></div>
-  <div><div class="phone"><div class="scr"><div class="notch"></div><div class="ptabs"><button class="${ui.ptab === 'wa' ? 'on' : ''}" data-act="ptab" data-v="wa">WhatsApp</button><button class="${ui.ptab === 'trk' ? 'on' : ''}" data-act="ptab" data-v="trk">Takip sayfası</button></div>${scr}</div></div></div></div>`;
+    ? `<div class="wah"><img src="${LOGO}" alt=""><div><b>İyilikte Öncü</b><small>İşletme hesabı</small></div></div><div class="chat">${msgs.join('')}</div>`
+    : `<div class="trk"><small>İyilikte Öncü · Kurban 2027</small><h3>Merhaba ${esc(first(r.name))}</h3><div class="sub">${region(r.region).name} · ${r.shares} ${unitOf(r)}${g && g.id ? ' · ' + g.id : ''}</div>${g && g.video ? `<div class="v" data-act="play" data-g="${g.id}">${poster(g.id, g.type, 3)}<span class="play"><i></i></span></div>` : ''}<div class="steps">${st.map((x) => `<div class="s ${x[0] ? '' : 'w'}"><i></i><div><b>${x[1]}</b><span>${esc(x[2])}</span></div></div>`).join('')}</div></div>`;
+  return `<div class="dtop"><select id="donor" aria-label="Bağışçı">${opts.map((x) => `<option value="${x.code}" ${x.code === r.code ? 'selected' : ''}>${esc(x.name)} · ${x.code}</option>`).join('')}</select>
+  <div class="seg"><button class="${ui.ptab === 'wa' ? 'on' : ''}" data-act="ptab" data-v="wa">WhatsApp</button><button class="${ui.ptab === 'trk' ? 'on' : ''}" data-act="ptab" data-v="trk">Takip sayfası</button></div></div>
+  <div class="center"><div class="phone"><div class="scr"><div class="notch"></div>${scr}</div></div></div>`;
 };
 
-V.ayarlar = () => head('Ayarlar', 'Hangi bağışlar tam takipte olur, bölge fiyatları ve telefon listesi.') +
-  `<div class="grid g2"><div class="card"><h3>Hangi bağış tam takipte?</h3>
-    <div class="setrow"><div><b>Kurban bağışları</b><span>Kayıt, kod, video ve mesaj: her zaman</span></div><button class="switch on" disabled aria-label="Kurban her zaman açık"></button></div>
-    <div class="setrow"><div><b>Bu tutarın üstündeki bağışlar</b><span>"Ulaştı" mesajı ve takip linki gider</span></div><div style="width:140px"><input class="inp" id="thr" inputmode="numeric" value="${nf.format(state.rules.threshold)}" aria-label="Tutar sınırı"></div></div>
-    <div class="setrow"><div><b>Seçilen projeler</b><span>${state.rules.projects.map(esc).join(', ')}</span></div></div>
-    <div class="setrow"><div><b>Diğer bağışlar</b><span>Basit kayıt: ülke ya da genel fona yazılır, mesaj gitmez</span></div><span class="pill p-n">Basit kayıt</span></div></div>
-   <div class="card"><h3>Bölgeler ve fiyatlar</h3>${REGIONS.map((r) => `<div class="setrow"><div class="animal">${animalIcon(r.type)}<div><b>${r.name}</b><span>${r.type === 'b' ? 'Büyükbaş · hisse fiyatı' : 'Küçükbaş · hayvan fiyatı'} · kontenjan ${r.quota}</span></div></div><div style="width:150px"><input class="inp" id="price-${r.id}" data-price="${r.id}" inputmode="numeric" value="${nf.format(state.prices[r.id])}" aria-label="${r.name} fiyatı"></div></div>`).join('')}<p class="mut" style="margin:10px 0 0">Yeni kayıtların tutarı bu fiyatlardan hesaplanır.</p></div>
-   <div class="card" style="grid-column:1/-1"><h3>Telefon listesi Excel'den <button class="btn sm" data-act="phones" ${state.flags.phones ? 'disabled' : ''}>${ic('upload')}Örnek listeyi yükle</button></h3>
-    ${state.flags.phones ? `<div class="chips" style="margin-bottom:10px"><span class="pill p-g">Eşleşti 612</span><span class="pill p-b">Yeni bağışçı 51</span><span class="pill p-a">Kontrol 2</span></div><table class="stack"><thead><tr><th>Dosyadaki</th><th>Telefon</th><th>Eşleşme</th></tr></thead><tbody><tr><td>MEHMET ALİ KARA</td><td>0555 000 07 11</td><td><span class="pill p-g">✓ Mehmet Ali Kara</span></td></tr><tr><td>ZEYNEP ARSLAN</td><td>0555 000 07 12</td><td><span class="pill p-g">✓ Zeynep Arslan</span></td></tr><tr><td>A. YILMAZ</td><td>0555 000 07 13</td><td><select aria-label="A. Yılmaz kim"><option>2 kişi: hangisi?</option><option>Ahmet Yılmaz</option><option>Ayşe Yılmaz</option></select></td></tr><tr><td>H. ÖZTÜRK</td><td>0555 000 07 14</td><td><select aria-label="H. Öztürk kim"><option>2 kişi: hangisi?</option><option>Hatice Öztürk</option><option>Hüseyin Öztürk</option></select></td></tr></tbody></table>` : '<p class="mut" style="margin:0">Dekontlarda telefon olmadığı için eldeki listeler bir kez yüklenir. İsimler bağışçılarla eşleşir; emin olunamayanı ekip seçer.</p>'}</div></div>`;
+V.ayarlar = () => top('Ayarlar') + `<div class="form"><h2 style="margin-top:0">Mesaj ve takip</h2>
+  <div class="fld"><b>Kurban bağışları</b><span class="sw" aria-label="Açık"></span></div>
+  <div class="fld"><b>Şu tutarın üstü</b><input class="inp" id="thr" inputmode="numeric" value="${nf.format(state.rules.threshold)}" aria-label="Tutar sınırı"></div>
+  <div class="fld"><b>Diğer bağışlar</b><span style="color:var(--mut)">Sadece kayıt</span></div>
+  <h2>Fiyatlar</h2>${REGIONS.map((r) => `<div class="fld"><b>${r.name} <span style="color:var(--mut);font-weight:400">· ${unitOf(r)}</span></b><input class="inp" data-price="${r.id}" inputmode="numeric" value="${nf.format(state.prices[r.id])}" aria-label="${r.name} fiyatı"></div>`).join('')}
+  <h2>Telefon listesi</h2><div class="fld"><b>${state.flags.phones ? '612 bağışçıya telefon eklendi · 2 kişi seçilmeli' : 'Excel ile telefon yükle'}</b>${state.flags.phones ? '' : '<button class="btn sm sec" data-act="phones">Örnek dosya</button>'}</div></div>`;
 
-/* ---------- render ---------- */
 function render() {
-  const fn = V[route] || V.panel;
-  document.getElementById('view').innerHTML = fn();
-  renderNav();
+  document.getElementById('view').innerHTML = (V[route] || V.genel)();
+  renderShell();
   const ch = document.querySelector('.chat'); if (ch) ch.scrollTop = ch.scrollHeight;
   state.groups.forEach((g) => { delete g.flash; g.slots.forEach((x) => delete x.fresh); });
 }
-function go() { close(); const h = location.hash.slice(1); route = V[h] ? h : 'panel'; render(); window.scrollTo(0, 0); }
+function go() { close(); const h = location.hash.slice(1); route = V[h] ? h : 'genel'; render(); window.scrollTo(0, 0); }
 
-/* ---------- dialogs ---------- */
-function layer(html, cls = 'center') {
-  const el = document.getElementById('layer');
-  el.innerHTML = `<div class="ov ${cls}" data-act="close-bg">${html}</div>`;
-  const f = el.querySelector('input,select,button:not(.x)'); if (f) f.focus();
-}
+function layer(html, c = '') { const el = document.getElementById('layer'); el.innerHTML = `<div class="ov ${c}" data-act="bg">${html}</div>`; const f = el.querySelector('input,select'); if (f) f.focus(); }
 function close() { document.getElementById('layer').innerHTML = ''; }
-function waText(r) { return `Kurban kaydınız alındı: ${region(r.region).name} · ${r.shares} ${r.type === 'b' ? 'hisse' : 'hayvan'} · ${money(r.amount)}.\nIBAN: ${IBAN}\nAçıklamaya ${r.code} yazmanız yeterli.`; }
+const waText = (r) => `Kurban kaydınız alındı: ${region(r.region).name}, ${r.shares} ${unitOf(r)}, ${money(r.amount)}.\n\nIBAN: ${IBAN}\nAçıklama: ${r.code}`;
+const dh = (t) => `<div class="dh"><h3>${t}</h3><button class="x" data-act="close" aria-label="Kapat">×</button></div>`;
 
 let form = { region: 'td', shares: 1 };
 function newForm(err = {}, v = {}) {
-  const r = region(form.region); const max = r.type === 'b' ? 7 : 10;
-  layer(`<div class="drawer" role="dialog" aria-modal="true" aria-label="Yeni kurban kaydı"><div class="dh"><h2>Yeni kurban kaydı</h2><button class="x" data-act="close" aria-label="Kapat">×</button></div>
-  <form id="regform" novalidate>
-    <div class="f"><label for="f-name">Ad soyad</label><input class="inp" id="f-name" autocomplete="off" value="${esc(v.name || '')}" placeholder="Örn. Selim Acar">${err.name ? `<div class="err">${err.name}</div>` : ''}</div>
-    <div class="f"><label for="f-phone">Cep telefonu (zorunlu)</label><input class="inp" id="f-phone" inputmode="tel" value="${esc(v.phone || '')}" placeholder="0555 000 00 00">${err.phone ? `<div class="err">${err.phone}</div>` : '<div class="help">Videosu ve ödeme bilgisi bu numaraya WhatsApp ile gider.</div>'}</div>
-    <div class="f"><label>Bölge</label><div class="seg" role="group" aria-label="Bölge">${REGIONS.map((x) => `<button type="button" class="${form.region === x.id ? 'on' : ''}" data-act="f-region" data-v="${x.id}">${x.name}<br><small class="mut">${x.type === 'b' ? 'büyükbaş' : 'küçükbaş'}</small></button>`).join('')}</div></div>
-    <div class="fr"><div class="f"><label for="f-shares">${r.type === 'b' ? 'Hisse sayısı' : 'Hayvan sayısı'}</label><select id="f-shares">${Array.from({ length: max }, (_, n) => `<option ${form.shares === n + 1 ? 'selected' : ''}>${n + 1}</option>`).join('')}</select></div>
-    <div class="f"><label for="f-reason">Sebep</label><select id="f-reason">${REASONS.map((x) => `<option ${v.reason === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
-    <div class="f"><label for="f-adina">Kimler adına</label><textarea class="inp" id="f-adina" placeholder="Her satıra bir isim. Boş bırakılırsa bağışçının adı yazılır.">${esc(v.adina || '')}</textarea><div class="help">${r.type === 'b' ? 'Her hisse için bir isim; eksikse bağışçının adı kullanılır.' : 'Her hayvan için bir isim.'}</div></div>
-    <div class="total"><span class="mut"><b style="font-size:14px;color:var(--ink)">Tutar</b><br>${form.shares} × ${money(state.prices[r.id])}</span><b>${money(form.shares * state.prices[r.id])}</b></div>
-    <button class="btn" style="width:100%" type="submit">Kaydet ve ödeme bilgisini gönder</button>
-  </form></div>`, '');
+  const r = region(form.region);
+  layer(`<div class="drawer" role="dialog" aria-modal="true" aria-label="Yeni kayıt">${dh('Yeni kayıt')}<form id="regform" novalidate>
+  <div class="f"><label for="f-name">Ad soyad</label><input class="inp" id="f-name" autocomplete="off" value="${esc(v.name || '')}">${err.name ? `<div class="err">${err.name}</div>` : ''}</div>
+  <div class="f"><label for="f-phone">Telefon</label><input class="inp" id="f-phone" inputmode="tel" placeholder="05xx xxx xx xx" value="${esc(v.phone || '')}">${err.phone ? `<div class="err">${err.phone}</div>` : ''}</div>
+  <div class="f"><label>Bölge</label><div class="seg">${REGIONS.map((x) => `<button type="button" class="${form.region === x.id ? 'on' : ''}" data-act="fr" data-v="${x.id}">${x.name}</button>`).join('')}</div></div>
+  <div class="f"><label>${r.type === 'b' ? 'Hisse' : 'Hayvan'}</label><div class="stepper"><button type="button" data-act="fs" data-v="-1" aria-label="Azalt">−</button><span>${form.shares}</span><button type="button" data-act="fs" data-v="1" aria-label="Artır">+</button></div></div>
+  <div class="f"><label for="f-reason">Sebep</label><select id="f-reason">${REASONS.map((x) => `<option ${v.reason === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+  <div class="f"><label for="f-adina">Adına <span class="opt">· isteğe bağlı</span></label><textarea class="inp" id="f-adina" placeholder="Her satıra bir isim">${esc(v.adina || '')}</textarea></div>
+  <div class="sum"><span>Tutar</span><b>${money(form.shares * state.prices[r.id])}</b></div>
+  <button class="btn lg" style="width:100%" type="submit">Kaydet</button></form></div>`);
 }
 function regDone(r) {
-  layer(`<div class="drawer" role="dialog" aria-modal="true" aria-label="Kayıt alındı"><div class="dh"><h2>Kayıt alındı</h2><button class="x" data-act="close" aria-label="Kapat">×</button></div>
-   <div class="total" style="background:var(--gsoft)"><span><b style="color:var(--green)">✓ ${esc(r.name)}</b><br><span class="mut">${region(r.region).name} · ${r.shares} ${r.type === 'b' ? 'hisse' : 'hayvan'}</span></span><b class="code" style="font-size:28px">${r.code}</b></div>
-   <p class="mut">Bağışçıya şu mesaj gider. WhatsApp Business bağlanınca kendiliğinden; o zamana kadar tek dokunuşla.</p>
-   <div class="wabox"><div class="msg">${esc(waText(r)).replace(/\n/g, '<br>')}<time>${now()} ✓✓</time></div></div>
-   <div class="tools" style="margin-top:14px"><button class="btn gh" data-act="copywa" data-code="${r.code}">${ic('copy')}Mesajı kopyala</button><a class="btn" href="#odemeler" data-act="close">Ödemelere git →</a></div>
-   <p class="mut" style="margin-top:18px">Ödeme gelince sistem bu kodu ekstrede bulur ve hisseyi gruba ekler.</p></div>`, '');
+  layer(`<div class="drawer" role="dialog" aria-modal="true" aria-label="Kayıt alındı">${dh('')}<div class="done"><p>${esc(r.name)} · ödeme kodu</p><span class="code">${r.code}</span></div>
+  <div class="wabox"><div class="msg">${esc(waText(r)).replace(/\n/g, '<br>')}<time>${now()}</time></div></div>
+  <div style="display:flex;gap:10px;margin-top:20px"><button class="btn sec" data-act="copywa" data-code="${r.code}">${ic('copy')}Kopyala</button><button class="btn" style="flex:1" data-act="close">Tamam</button></div></div>`);
 }
 function openReg(code) {
   const r = state.regs.find((x) => x.code === code); if (!r) return;
-  layer(`<div class="drawer" role="dialog" aria-modal="true" aria-label="Kayıt ${r.code}"><div class="dh"><h2>${esc(r.name)}</h2><button class="x" data-act="close" aria-label="Kapat">×</button></div>
-  <div class="tools">${status(r)}<span class="code">${r.code}</span></div>
-  <dl class="kv"><dt>Telefon</dt><dd>${fmtPhone(r.phone)}</dd><dt>Bölge</dt><dd>${region(r.region).name} · ${r.type === 'b' ? 'büyükbaş' : 'küçükbaş'}</dd><dt>${r.type === 'b' ? 'Hisse' : 'Hayvan'}</dt><dd>${r.shares}</dd><dt>Tutar</dt><dd>${money(r.amount)}</dd><dt>Sebep</dt><dd>${esc(r.reason)}</dd><dt>Adına</dt><dd>${r.adina.map(esc).join('<br>')}</dd><dt>Ödeme</dt><dd>${r.status === 'paid' ? ({ kod: 'Kodla eşleşti', isim: 'İsim ve tutarla, ekip onayladı', nakit: 'Nakit, ofiste' }[r.via] || '—') : 'Bekleniyor'}</dd><dt>Grup</dt><dd>${groupsOf(r).map((g) => g.id || 'açık grup').join(', ') || '—'}</dd></dl>
-  <div class="wabox"><div class="msg">${esc(waText(r)).replace(/\n/g, '<br>')}<time>✓✓</time></div></div>
-  <div class="tools" style="margin-top:14px"><button class="btn gh" data-act="copywa" data-code="${r.code}">${ic('copy')}Mesajı kopyala</button>${r.status === 'paid' ? '' : `<button class="btn gh" data-act="cash" data-code="${r.code}">Nakit alındı</button>`}<button class="btn" data-act="seedonor" data-code="${r.code}">Bağışçının telefonunda gör</button></div></div>`, '');
+  layer(`<div class="drawer" role="dialog" aria-modal="true" aria-label="${r.code}">${dh(esc(r.name))}<dl class="kv"><dt>Kod</dt><dd class="code">${r.code}</dd><dt>Durum</dt><dd>${stDot(r)}</dd><dt>Telefon</dt><dd>${fmtPhone(r.phone)}</dd><dt>Bölge</dt><dd>${region(r.region).name}</dd><dt>${r.type === 'b' ? 'Hisse' : 'Hayvan'}</dt><dd>${r.shares}</dd><dt>Tutar</dt><dd>${money(r.amount)}</dd><dt>Sebep</dt><dd>${esc(r.reason)}</dd><dt>Adına</dt><dd>${r.adina.map(esc).join('<br>')}</dd><dt>Kurban</dt><dd>${groupsOf(r).map((g) => g.id ? `<span class="gid">${g.id}</span>` : 'grup doluyor').join(', ') || '—'}</dd></dl>
+  <div style="display:flex;gap:10px">${r.status === 'paid' ? '' : `<button class="btn sec" data-act="cash" data-code="${r.code}">Nakit alındı</button>`}<button class="btn" style="flex:1" data-act="seedonor" data-code="${r.code}">Bağışçının telefonunda gör</button></div></div>`);
+}
+function openGroup(i) {
+  const g = state.groups[+i]; if (!g) return;
+  layer(`<div class="drawer" role="dialog" aria-modal="true" aria-label="Grup">${dh(g.id ? `<span class="gid">${g.id}</span> · ${region(g.region).name}` : 'Doluyor · ' + region(g.region).name)}
+  ${g.video ? `<div class="player" data-act="play" data-g="${g.id}" style="cursor:pointer;position:relative;margin-bottom:20px">${poster(g.id, g.type, 3)}<span class="play"><i></i></span></div>` : ''}
+  <div class="list">${g.slots.map((x, n) => `<div class="row" style="min-height:48px"><span class="num" style="font-size:14px;color:var(--faint)">${n + 1}</span><div class="main">${esc(x.name)}</div><span class="code">${x.code}</span></div>`).join('')}${g.type === 'b' ? Array.from({ length: 7 - g.slots.length }, (_, n) => `<div class="row" style="min-height:48px;color:var(--faint)"><span class="num" style="font-size:14px">${g.slots.length + n + 1}</span><div class="main">Boş hisse</div></div>`).join('') : ''}</div></div>`);
 }
 function playG(id, file) {
+  const v = file ? state.videos.find((x) => x.file === file) : null;
   const g = state.groups.find((x) => x.id === id);
-  const real = id || (state.videos.find((v) => v.file === file) || {}).real;
-  const kind = g ? g.type : region((state.videos.find((v) => v.file === file) || { region: 'td' }).region).type;
-  const names = g ? [...new Set(g.slots.map((x) => x.name))] : [];
-  layer(`<div class="dlg" role="dialog" aria-modal="true" aria-label="Video"><div class="dh"><h2>${id ? `<span class="gid">${esc(id)}</span> kesim videosu` : esc(file)}</h2><button class="x" data-act="close" aria-label="Kapat">×</button></div>
-   <div class="player">${poster(real, kind, 3)}</div><div class="ctrl"><button class="btn sm" id="pp" data-act="pp">Oynat</button><div class="pb"><i id="pbar"></i></div><span class="mut" id="ptime">0:00 / 0:48</span></div>
-   ${names.length ? `<p class="mut" style="margin:14px 0 0"><b style="color:var(--ink)">Videoda okunan isimler:</b> ${names.map(esc).join(', ')}</p>` : '<p class="mut" style="margin:14px 0 0">Etiketteki numaraya bakıp grubu seçin.</p>'}
-   <p class="mut" style="font-size:12px">Demo: gerçek video yerine çizim gösterilir.</p></div>`);
+  const kind = g ? g.type : region(v.region).type;
+  layer(`<div class="dlg" role="dialog" aria-modal="true" aria-label="Video">${dh(id ? `<span class="gid">${esc(id)}</span>` : `<span class="mono">${esc(file)}</span>`)}<div class="player">${poster(id || v.real, kind, 3)}</div>
+  <div class="ctrl"><button class="btn sm" id="pp" data-act="pp">Oynat</button><div class="pb"><i id="pbar"></i></div><span id="pt">0:00 / 0:48</span></div>
+  ${g ? `<p class="names">${[...new Set(g.slots.map((x) => esc(x.name)))].join(', ')}</p>` : ''}</div>`, 'c');
 }
-let ptimer = null;
+let pt = null;
 function pp() {
-  const bar = document.getElementById('pbar'); const t = document.getElementById('ptime'); const b = document.getElementById('pp'); if (!bar) return;
-  if (ptimer) { clearInterval(ptimer); ptimer = null; b.textContent = 'Oynat'; return; }
-  let p = parseFloat(bar.style.width) || 0; if (p >= 100) p = 0; b.textContent = 'Duraklat';
-  ptimer = setInterval(() => { if (!document.getElementById('pbar')) { clearInterval(ptimer); ptimer = null; return; } p = Math.min(100, p + 2); bar.style.width = p + '%'; const sec = Math.round(p / 100 * 48); t.textContent = `0:${String(sec).padStart(2, '0')} / 0:48`; if (p >= 100) { clearInterval(ptimer); ptimer = null; b.textContent = 'Tekrar'; } }, 120);
+  const bar = document.getElementById('pbar'), t = document.getElementById('pt'), b = document.getElementById('pp'); if (!bar) return;
+  if (pt) { clearInterval(pt); pt = null; b.textContent = 'Oynat'; return; }
+  let p = parseFloat(bar.style.width) || 0; if (p >= 100) p = 0; b.textContent = 'Durdur';
+  pt = setInterval(() => { if (!document.getElementById('pbar')) { clearInterval(pt); pt = null; return; } p = Math.min(100, p + 2); bar.style.width = p + '%'; t.textContent = `0:${String(Math.round(p * .48)).padStart(2, '0')} / 0:48`; if (p >= 100) { clearInterval(pt); pt = null; b.textContent = 'Tekrar'; } }, 120);
 }
 function vekalet() {
-  state.flags.docs = true; save(); renderNav();
+  state.flags.docs = true; save(); renderShell();
   const r = region(ui.gr); const gs = state.groups.filter((g) => g.region === r.id && g.id);
-  const text = gs.map((g) => g.id + ': ' + g.slots.map((x) => x.name).join(', ')).join('\n');
-  layer(`<div class="dlg" role="dialog" aria-modal="true" aria-label="Vekalet listesi"><div class="dh"><h2>Vekalet listesi · ${r.name}</h2><button class="x" data-act="close" aria-label="Kapat">×</button></div>
-   <div class="sheet"><h4>İyilikte Öncü · Kurban 2027 vekalet listesi</h4><div class="mut" style="margin-bottom:10px">${r.name} · ${gs.length} ${r.type === 'b' ? 'büyükbaş (7 hisse)' : 'küçükbaş'} · kesim öncesi isimler okunur</div>
-   <div style="overflow-x:auto"><table><thead><tr><th>No</th><th>Adına kesilecekler</th><th>Sebep</th></tr></thead><tbody>${gs.map((g) => `<tr><td><b class="gid">${g.id}</b></td><td>${g.slots.map((x) => esc(x.name)).join(', ')}</td><td>${[...new Set(g.slots.map((x) => esc((state.regs.find((y) => y.code === x.code) || {}).reason)))].join(', ')}</td></tr>`).join('')}</tbody></table></div></div>
-   <div class="tools" style="margin-top:14px"><button class="btn gh" data-act="copytext" data-text="${esc(text)}">${ic('copy')}Listeyi kopyala</button><span class="mut">Gerçek sistemde PDF olarak indirilir ve sahaya gönderilir.</span></div></div>`);
+  layer(`<div class="dlg" role="dialog" aria-modal="true" aria-label="Vekalet">${dh('Vekalet listesi · ' + r.name)}<div class="sheet"><table><tbody>${gs.map((g) => `<tr><td style="width:80px"><span class="gid">${g.id}</span></td><td>${g.slots.map((x) => esc(x.name)).join(', ')}</td></tr>`).join('')}</tbody></table></div>
+  <div style="display:flex;gap:10px;margin-top:20px"><button class="btn sec" data-act="copyvek">${ic('copy')}Kopyala</button><button class="btn" data-act="close">Tamam</button></div></div>`, 'c');
 }
 function labels() {
-  state.flags.docs = true; save(); renderNav();
   const r = region(ui.gr); const gs = state.groups.filter((g) => g.region === r.id && g.id);
-  layer(`<div class="dlg" role="dialog" aria-modal="true" aria-label="Etiketler"><div class="dh"><h2>Etiketler · ${r.name}</h2><button class="x" data-act="close" aria-label="Kapat">×</button></div>
-  <p class="mut" style="margin-top:0">Her hayvana bir etiket. Kesimde kamerada görünür; videodaki numara buradan okunur.</p>
-  <div class="labels">${gs.map((g) => `<div class="lab">${qr(g.id)}<div><b>${g.id}</b><span>${r.name} · ${g.type === 'b' ? '7 hisse' : 'küçükbaş'}<br>Kurban 2027</span></div></div>`).join('')}</div>
-  <p class="mut" style="margin:14px 0 0">Gerçek sistemde A4'e yazdırılacak PDF olarak indirilir.</p></div>`);
+  layer(`<div class="dlg" role="dialog" aria-modal="true" aria-label="Etiketler">${dh('Etiketler · ' + r.name)}<div class="labels">${gs.map((g) => `<div class="lab">${qr(g.id)}<b>${g.id}</b></div>`).join('')}</div></div>`, 'c');
 }
 
-/* ---------- actions ---------- */
-const A = {};
-A.reset = () => { state = fresh(); ui = { ...ui, q: '', f: 'all', donor: null, ptab: 'wa' }; save(); location.hash = '#panel'; render(); toast('Demo baştan başladı'); };
-A.new = () => { form = { region: 'td', shares: 1 }; newForm(); };
-A.close = () => close();
-A['close-bg'] = (el, e) => { if (e.target === el) close(); };
-A['f-region'] = (el) => { const v = collect(); form.region = el.dataset.v; form.shares = 1; newForm({}, v); };
-A.filter = (el) => { ui.f = el.dataset.v; render(); };
-A.region = (el) => { ui.gr = el.dataset.v; render(); };
-A.mtab = (el) => { ui.mt = el.dataset.v; render(); };
-A.ptab = (el) => { ui.ptab = el.dataset.v; render(); };
-A.open = (el) => openReg(el.dataset.code);
-A.seedonor = (el) => { ui.donor = el.dataset.code; close(); location.hash = '#bagisci'; };
-A.vekalet = () => vekalet();
-A.labels = () => labels();
-A.play = (el) => playG(el.dataset.g);
-A.playv = (el) => playG(null, el.dataset.f);
-A.pp = () => pp();
-A.copywa = (el) => copy(waText(state.regs.find((x) => x.code === el.dataset.code)));
-A.copytext = (el) => copy(el.dataset.text);
-A.copylink = () => copy('iyilikteoncu.com/u/Xk3p9QaR2mT7 (örnek link)');
-A.walink = () => toast('WhatsApp açılır; link saha ekibine gönderilir (demo)');
-A.remind = (el) => { const r = state.regs.find((x) => x.code === el.dataset.code); logx(`${r.name}: ödeme hatırlatması gönderildi`); save(); toast(`${r.name}: IBAN ve ${r.code} kodu tekrar gönderildi`); };
-A.askfield = (el) => toast(`${el.dataset.g} için saha ekibine soruldu (demo)`);
-A.phones = () => act('Telefon listesi okundu: 612 eşleşti, 2 kişi kontrol bekliyor', () => { state.flags.phones = true; logx('Telefon listesi yüklendi: 612 eşleşme'); });
-A.cash = (el) => { const r = state.regs.find((x) => x.code === el.dataset.code); close(); act(`${r.name}: nakit ödeme kaydedildi`, () => pay(r, 'nakit')); };
-A.approve = (el) => { const r = state.regs.find((x) => x.code === el.dataset.code); act(`${r.name}: ödeme onaylandı`, () => pay(r, 'isim')); };
-A.reject = (el) => { const r = state.regs.find((x) => x.code === el.dataset.code); act(`${r.name}: eşleşme reddedildi, ödeme bekleniyor`, () => { r.status = 'waiting'; logx(`${r.name}: önerilen eşleşme reddedildi`); }); };
-A.stmt = () => {
-  act('Ekstre okundu', () => {
-    const rows = [];
-    state.regs.filter((r) => r.stmt === 'code' && r.status === 'waiting').forEach((r) => { pay(r, 'kod'); rows.push({ text: `FAST ${r.name.toLocaleUpperCase('tr')} KURBAN ${r.code}`, amount: r.amount, res: `<span class="pill p-g">✓ ${r.code} ile eşleşti</span>` }); });
-    state.regs.filter((r) => r.stmt === 'name' && r.status === 'waiting').forEach((r) => { r.status = 'check'; r.matchText = `"${r.name.toLocaleUpperCase('tr')}" · ${money(r.amount)}`; rows.push({ text: `EFT ${r.name.toLocaleUpperCase('tr')} KURBAN BEDELI`, amount: r.amount, res: `<span class="pill p-b">Kod yok · ${r.code} önerildi</span>` }); });
-    rows.push({ text: 'FAST SELIM ACAR GAZZE ICIN', amount: 600, res: '<span class="pill p-n">Kurban değil · basit kayıt (Filistin)</span>' });
-    state.stmtRows = rows; state.flags.stmt = true; logx(`Ekstre okundu: ${rows.length} hareket`);
-  });
-};
-A.upload = () => startUpload();
-A.assign = (el) => {
-  const f = el.dataset.f; const sel = document.getElementById('sel-' + f); const id = sel && sel.value;
-  if (!id) { toast('Önce videodaki etiketteki grubu seçin'); return; }
-  const v = state.videos.find((x) => x.file === f);
-  act(`${f} → ${id} olarak kaydedildi`, () => { v.group = id; v.auto = false; state.groups.find((g) => g.id === id).video = f; logx(`${f}: ekip ${id} olarak eşleştirdi`); });
-};
-A.send = () => startSend();
-A.sms = () => act('SMS ile tekrar gönderildi', () => { Object.keys(state.msgs).forEach((k) => { if (state.msgs[k] === 'fail') state.msgs[k] = 'sms'; }); logx('İletilemeyenler SMS ile gönderildi'); });
-
-function collect() { const g = (i) => (document.getElementById(i) || {}).value || ''; return { name: g('f-name'), phone: g('f-phone'), reason: g('f-reason'), adina: g('f-adina') }; }
 function pay(r, via) {
   r.status = 'paid'; r.via = via; delete r.matchText;
   const done = allocate(state, r, false);
-  logx(`${r.name}: ödeme alındı (${{ kod: 'kodla', isim: 'ekip onayıyla', nakit: 'nakit' }[via]})`);
-  done.forEach((id) => { const g = state.groups.find((x) => x.id === id); g.flash = true; if (g.type === 'b') { logx(`${id} doldu: 7/7, kurban numarası verildi`); setTimeout(() => toast(`${id} tamamlandı · 7/7 hisse · numara verildi`), 400); } });
+  logx(`${r.name}: ödeme alındı`);
+  done.forEach((id) => { const g = state.groups.find((x) => x.id === id); g.flash = true; if (g.type === 'b') setTimeout(() => toast(`${id} doldu · 7/7`), 300); });
 }
-function copy(text) {
-  try { navigator.clipboard.writeText(text).then(() => toast('Kopyalandı'), () => toast('Kopyalanamadı; metni seçip kopyalayın')); } catch (e) { toast('Kopyalanamadı; metni seçip kopyalayın'); }
-}
+function copy(text) { try { navigator.clipboard.writeText(text).then(() => toast('Kopyalandı'), () => toast('Kopyalanamadı')); } catch (e) { toast('Kopyalanamadı'); } }
+function collect() { const g = (i) => (document.getElementById(i) || {}).value || ''; return { name: g('f-name'), phone: g('f-phone'), reason: g('f-reason'), adina: g('f-adina') }; }
 
 function startUpload() {
   if (ui.uploading || state.flags.field) return; ui.uploading = true;
   const R = rng(516);
   const full = state.groups.filter((g) => g.id && !g.video);
-  const skip = new Set(full.filter((_, n) => n % 9 === 4).slice(0, 3).map((g) => g.id));
-  const unnamed = full.filter((g) => !skip.has(g.id)).filter((_, n) => n === 6 || n === 15).map((g) => g.id);
-  const list = full.filter((g) => !skip.has(g.id)).map((g, n) => { const size = 70 + Math.floor(R() * 60); const nm = unnamed.includes(g.id); return { file: nm ? `VID_20270516_09${String(12 + n).padStart(2, '0')}.mp4` : g.id + '.mp4', size, small: Math.round(size / (5 + R() * 1.5)), real: g.id, region: g.region, group: nm ? null : g.id, auto: !nm, state: 'up' }; });
-  const box = document.getElementById('ups'); const drop = document.querySelector('.drop'); if (drop) drop.outerHTML = `<div class="mut" style="margin:4px 0 6px;font-weight:600">${list.length} video seçildi · yükleniyor…</div>`;
-  const shown = list.slice(0, 8);
-  box.innerHTML = shown.map((v, n) => `<div class="up"><div class="l"><span class="fn">${esc(v.file)}</span><span class="mut" id="us${n}">${v.size} MB</span></div><div class="pb"><i id="ub${n}"></i></div></div>`).join('') + (list.length > 8 ? `<p class="mut">ve ${list.length - 8} video daha</p>` : '');
-  let p = 0;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const unnamed = full.filter((_, n) => n === 6 || n === 15).map((g) => g.id);
+  const list = full.map((g, n) => { const size = 70 + Math.floor(R() * 60); const nm = unnamed.includes(g.id); return { file: nm ? `VID_0516_${String(912 + n)}.mp4` : g.id + '.mp4', size, small: Math.round(size / (5 + R() * 1.5)), real: g.id, region: g.region, group: nm ? null : g.id, auto: !nm, state: 'ready' }; });
+  const drop = document.querySelector('.drop'); if (drop) drop.remove();
+  const box = document.getElementById('ups'); const shown = list.slice(0, 7);
+  box.innerHTML = shown.map((v, n) => `<div class="up"><div class="l"><span class="mono">${esc(v.file)}</span><span id="us${n}">${v.size} MB</span></div><div class="pb"><i id="ub${n}"></i></div></div>`).join('') + `<p style="color:var(--mut);font-size:13px;margin-top:10px">+ ${list.length - shown.length} video</p>`;
+  let p = 0; const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const tick = setInterval(() => {
-    p += reduce ? 100 : 6;
-    shown.forEach((v, n) => { const b = document.getElementById('ub' + n); const sp = document.getElementById('us' + n); if (!b) return; const w = Math.min(100, Math.max(0, p * 1.4 - n * 11)); b.style.width = w + '%'; if (w >= 100) { b.classList.add('ok'); sp.innerHTML = `${v.size} → <b>${v.small} MB</b> ✓`; } });
-    if (p >= 140 || !document.getElementById('ups')) {
+    p += reduce ? 200 : 7;
+    shown.forEach((v, n) => { const b = document.getElementById('ub' + n), sp = document.getElementById('us' + n); if (!b) return; const w = Math.min(100, Math.max(0, p * 1.5 - n * 12)); b.style.width = w + '%'; if (w >= 100 && !b.classList.contains('ok')) { b.classList.add('ok'); sp.textContent = `${v.size} → ${v.small} MB`; } });
+    if (p >= 130 || !document.getElementById('ups')) {
       clearInterval(tick); ui.uploading = false;
-      act(`${list.length} video yüklendi ve küçültüldü`, () => {
-        list.forEach((v) => { v.state = 'ready'; state.videos.push(v); if (v.group) state.groups.find((g) => g.id === v.group).video = v.file; });
-        state.flags.field = true; ui.mt = 'check';
-        logx(`Saha: ${list.length} video yüklendi, ${list.filter((v) => v.group).length} tanesi numarayla eşleşti`);
-      });
+      act(`${list.length} video yüklendi`, () => { list.forEach((v) => { state.videos.push(v); if (v.group) state.groups.find((g) => g.id === v.group).video = v.file; }); state.flags.field = true; logx('Saha videoları yüklendi'); });
     }
-  }, 120);
+  }, 110);
 }
 function startSend() {
   const ready = stats().donorsReady; if (!ready.length || ui.sending) return; ui.sending = true;
-  const prev = JSON.stringify(state);
-  const btn = document.querySelector('[data-act="send"]'); if (btn) btn.disabled = true;
-  let i = 0; const total = ready.length; const fails = new Set(ready.filter((_, n) => n % 17 === 9).slice(0, 3).map((r) => r.code));
+  const prev = JSON.stringify(state); const btn = document.querySelector('[data-act="send"]'); if (btn) btn.disabled = true;
+  const total = ready.length; const fails = new Set(ready.filter((_, n) => n % 17 === 9).slice(0, 3).map((r) => r.code)); let i = 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const step = () => {
-    const n = reduce ? total : Math.min(total, i + Math.ceil(total / 25));
-    for (; i < n; i++) { const r = ready[i]; state.msgs[r.code] = fails.has(r.code) ? 'fail' : 'ok'; }
-    const ok = Object.values(state.msgs).filter((m) => m === 'ok' || m === 'sms').length; const fl = Object.values(state.msgs).filter((m) => m === 'fail').length;
+    const n = reduce ? total : Math.min(total, i + Math.ceil(total / 30));
+    for (; i < n; i++) state.msgs[ready[i].code] = fails.has(ready[i].code) ? 'fail' : 'ok';
     const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
-    set('r-ok', ok); set('r-fail', fl); set('r-wait', total - i);
-    const bar = document.getElementById('sendbar'); if (bar) bar.style.width = (i / total * 100) + '%';
-    set('sendtxt', `${i} / ${total} bağışçıya gönderildi…`);
-    if (i < total) setTimeout(step, 90);
-    else {
-      ui.sending = false; state.flags.sent = true; logx(`Videolar gönderildi: ${ok} iletildi, ${fl} iletilemedi`); save(); render();
-      toast(`${total} bağışçıya kendi videosu gönderildi`, () => { state = JSON.parse(prev); save(); render(); });
-    }
+    set('rok', Object.values(state.msgs).filter((m) => m !== 'fail').length); set('rfail', Object.values(state.msgs).filter((m) => m === 'fail').length); set('sbig', total - i);
+    const bar = document.getElementById('sbar'); if (bar) bar.style.width = (i / total * 100) + '%';
+    if (i < total) setTimeout(step, 80);
+    else { ui.sending = false; state.flags.sent = true; logx('Videolar gönderildi'); save(); setTimeout(() => { render(); toast(`${total} bağışçıya gönderildi`, () => { state = JSON.parse(prev); save(); render(); }); }, 350); }
   };
   step();
 }
 
-document.addEventListener('click', (e) => {
-  const el = e.target.closest('[data-act]'); if (!el) return;
-  const fnc = A[el.dataset.act]; if (!fnc) return;
-  if (el.tagName === 'BUTTON' || el.getAttribute('role') === 'button') e.preventDefault();
-  fnc(el, e);
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') close();
-  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-act],[role=button][data-act]')) { e.preventDefault(); e.target.click(); }
-});
-document.addEventListener('input', (e) => {
-  if (e.target.id === 'q') { ui.q = e.target.value; const pos = e.target.selectionStart; render(); const q = document.getElementById('q'); if (q) { q.focus(); q.setSelectionRange(pos, pos); } }
-});
+const A = {
+  reset: () => { state = fresh(); ui.q = ''; ui.f = 'all'; ui.donor = null; ui.ptab = 'wa'; ui.guide = true; save(); location.hash = '#genel'; render(); },
+  new: () => { form = { region: 'td', shares: 1 }; newForm(); },
+  close: () => close(),
+  bg: (el, e) => { if (e.target === el) close(); },
+  fr: (el) => { const v = collect(); form.region = el.dataset.v; form.shares = 1; newForm({}, v); },
+  fs: (el) => { const v = collect(); const max = region(form.region).type === 'b' ? 7 : 10; form.shares = Math.min(max, Math.max(1, form.shares + +el.dataset.v)); newForm({}, v); },
+  filter: (el) => { ui.f = el.dataset.v; render(); },
+  region: (el) => { ui.gr = el.dataset.v; render(); },
+  ptab: (el) => { ui.ptab = el.dataset.v; render(); },
+  open: (el) => openReg(el.dataset.code),
+  group: (el) => openGroup(el.dataset.i),
+  seedonor: (el) => { ui.donor = el.dataset.code; location.hash = '#bagisci'; },
+  vekalet: () => vekalet(), labels: () => labels(),
+  play: (el) => playG(el.dataset.g), playv: (el) => playG(null, el.dataset.f), pp: () => pp(),
+  copywa: (el) => copy(waText(state.regs.find((x) => x.code === el.dataset.code))),
+  copyvek: () => { const r = region(ui.gr); copy(state.groups.filter((g) => g.region === r.id && g.id).map((g) => g.id + ': ' + g.slots.map((x) => x.name).join(', ')).join('\n')); },
+  copylink: () => copy('iyilikteoncu.com/u/Xk3p9QaR2mT7'),
+  remind: (el) => { const r = state.regs.find((x) => x.code === el.dataset.code); toast(`${r.name}: hatırlatma gönderildi`); },
+  phones: () => act('Telefon listesi yüklendi', () => { state.flags.phones = true; }),
+  cash: (el) => { const r = state.regs.find((x) => x.code === el.dataset.code); close(); act(`${r.name}: nakit alındı`, () => pay(r, 'nakit')); },
+  approve: (el) => { const r = state.regs.find((x) => x.code === el.dataset.code); act(`${r.name}: onaylandı`, () => pay(r, 'isim')); },
+  reject: (el) => { const r = state.regs.find((x) => x.code === el.dataset.code); act(`${r.name}: eşleşme kaldırıldı`, () => { r.status = 'waiting'; }); },
+  stmt: () => act('Banka hareketleri okundu', () => {
+    const rows = [];
+    state.regs.filter((r) => r.stmt === 'code' && r.status === 'waiting').forEach((r) => { pay(r, 'kod'); rows.push({ k: 'ok', text: `FAST ${r.name.toLocaleUpperCase('tr')} ${r.code}`, amount: r.amount, res: `<span class="st ok">${r.code}</span>` }); });
+    state.regs.filter((r) => r.stmt === 'name' && r.status === 'waiting').forEach((r) => { r.status = 'check'; rows.push({ k: 'chk', text: `EFT ${r.name.toLocaleUpperCase('tr')} KURBAN`, amount: r.amount, res: '<span class="st chk">Onay</span>' }); });
+    rows.push({ k: 'x', text: 'FAST SELIM ACAR GAZZE ICIN', amount: 600, res: '<span class="st" style="color:var(--mut)">Kurban değil</span>' });
+    state.stmtRows = rows; state.flags.stmt = true;
+  }),
+  upload: () => startUpload(),
+  assign: (el) => { const f = el.dataset.f; const sel = document.getElementById('sel-' + f); const id = sel && sel.value; if (!id) { sel && sel.focus(); return; } const v = state.videos.find((x) => x.file === f); act(`${f} → ${id}`, () => { v.group = id; v.auto = false; state.groups.find((g) => g.id === id).video = f; }); },
+  send: () => startSend(),
+  sms: () => act('SMS gönderildi', () => { Object.keys(state.msgs).forEach((k) => { if (state.msgs[k] === 'fail') state.msgs[k] = 'sms'; }); }),
+  gclose: () => { ui.guide = false; renderShell(); },
+  guide: () => { const [, , to, sel] = guideStep(); const hit = () => { const el = document.querySelector(sel); if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.remove('hl'); void el.offsetWidth; el.classList.add('hl'); } }; if (route !== to) { location.hash = '#' + to; setTimeout(hit, 80); } else hit(); }
+};
+
+document.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (!el || !A[el.dataset.act]) return; if (el.tagName === 'BUTTON') e.preventDefault(); A[el.dataset.act](el, e); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-act],[role=button][data-act]')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('input', (e) => { if (e.target.id === 'q') { ui.q = e.target.value; const p = e.target.selectionStart; render(); const q = document.getElementById('q'); q.focus(); q.setSelectionRange(p, p); } });
 document.addEventListener('change', (e) => {
   const t = e.target;
-  if (t.id === 'f-shares') { const v = collect(); form.shares = +t.value; newForm({}, v); }
   if (t.id === 'donor') { ui.donor = t.value; render(); }
-  if (t.id === 'thr') { const n = parseInt(t.value.replace(/\D/g, ''), 10); if (n > 0) { state.rules.threshold = n; save(); toast(`Sınır ${money(n)} olarak kaydedildi`); } render(); }
-  if (t.dataset.price) { const n = parseInt(t.value.replace(/\D/g, ''), 10); if (n > 0) { state.prices[t.dataset.price] = n; save(); toast(`${region(t.dataset.price).name} fiyatı ${money(n)}`); } render(); }
+  if (t.id === 'thr') { const n = parseInt(t.value.replace(/\D/g, ''), 10); if (n > 0) { state.rules.threshold = n; save(); toast('Kaydedildi'); } render(); }
+  if (t.dataset.price) { const n = parseInt(t.value.replace(/\D/g, ''), 10); if (n > 0) { state.prices[t.dataset.price] = n; save(); toast('Kaydedildi'); } render(); }
 });
 document.addEventListener('submit', (e) => {
   if (e.target.id !== 'regform') return; e.preventDefault();
   const v = collect(); const err = {};
-  if (v.name.trim().length < 3) err.name = 'Ad soyad yazın.';
-  const phone = normPhone(v.phone); if (!phone) err.phone = 'Geçerli bir cep telefonu yazın (05xx xxx xx xx).';
+  if (v.name.trim().length < 3) err.name = 'Ad soyad yazın';
+  const phone = normPhone(v.phone); if (!phone) err.phone = 'Geçerli bir cep telefonu yazın';
   if (Object.keys(err).length) { newForm(err, v); return; }
-  const r = region(form.region);
-  const names = v.adina.split(/\n|,/).map((x) => x.trim()).filter(Boolean);
-  const adina = Array.from({ length: form.shares }, (_, n) => names[n] || v.name.trim());
-  const reg = { code: 'K' + String(++state.seq).padStart(4, '0'), name: v.name.trim().replace(/\s+/g, ' '), phone, region: r.id, type: r.type, shares: form.shares, reason: v.reason, adina, amount: state.prices[r.id] * form.shares, status: 'waiting', via: null, day: 0, stmt: null };
-  state.regs.push(reg); state.flags.newReg = true; logx(`${reg.name}: yeni kurban kaydı ${reg.code}`); save(); render(); regDone(reg);
+  const r = region(form.region); const names = v.adina.split(/\n|,/).map((x) => x.trim()).filter(Boolean);
+  const reg = { code: 'K' + String(++state.seq).padStart(4, '0'), name: v.name.trim().replace(/\s+/g, ' '), phone, region: r.id, type: r.type, shares: form.shares, reason: v.reason, adina: Array.from({ length: form.shares }, (_, n) => names[n] || v.name.trim()), amount: state.prices[r.id] * form.shares, status: 'waiting', via: null, day: 0, stmt: null };
+  state.regs.push(reg); state.flags.newReg = true; save(); render(); regDone(reg);
 });
 
-function start(saved) {
-  state = (saved && saved.regs) ? saved : (load() || fresh());
-  addEventListener('hashchange', go); go();
-}
+function start(saved) { state = (saved && saved.regs) ? saved : (load() || fresh()); addEventListener('hashchange', go); go(); }
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => state);
 if (hot && hot.ready) hot.ready((d) => start(d)); else start(hot && hot.data);
