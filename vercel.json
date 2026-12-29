@@ -68,6 +68,14 @@
       "destination": "/forms/index.html"
     },
     {
+      "source": "/kurban",
+      "destination": "/kurban/index.html"
+    },
+    {
+      "source": "/kurban/",
+      "destination": "/kurban/index.html"
+    },
+    {
       "source": "/kawho",
       "destination": "/kawho/index.html"
     },
